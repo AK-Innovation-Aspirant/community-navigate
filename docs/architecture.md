@@ -27,6 +27,7 @@ Python runs during data preparation. The deployed app only needs static hosting.
 | [community.ts](../src/community.ts) | Defines the data types, fetches the package by community slug and searches villa IDs |
 | [routing.ts](../src/routing.ts) | Converts coordinates to local metre offsets, builds directed paths and generates written instructions |
 | [positioning.ts](../src/positioning.ts) | Checks fixes, matches roads and updates progress, rerouting and arrival |
+| [navigation-session.ts](../src/navigation-session.ts) | Acquires the first reliable road match and starts live routing from it |
 | [main.tsx](../src/main.tsx) | Connects search, selection, route preview, GPS permissions, simulation and navigation UI |
 | [MapView.tsx](../src/MapView.tsx) | Renders local geometry, category colours, labels, route and the raw GPS dot and accuracy circle |
 
@@ -39,7 +40,7 @@ The [Sterling package](../public/communities/sterling-villa-grande/) separates t
 - `footprints.geojson` contains the displayed provisional building associations. `plots.geojson` contains estimated fallbacks. These control how a villa is drawn.
 - `approaches.geojson` contains provisional road points. `verified-arrivals.geojson` is the corresponding field-verified layer. `map.geojson` contains contextual geometry, road labels, facilities and the barrier markers.
 
-The Python exporter checks that a motor road segment stays within the mapped community perimeter, interprets access and one-way tags, and excludes segments with applicable obstacle conflicts. Unknown and denied permissions are ineligible in the runtime. An admitted visitor may use eligible private roads. The preview assumes admission, and live mode asks the visitor to acknowledge it. Sterling has one physical entrance represented by two mapped barrier nodes. The inbound node is the preview origin.
+The Python exporter checks that a motor road segment stays within the mapped community perimeter, interprets access and one-way tags, and excludes segments with applicable obstacle conflicts. Unknown and denied permissions are ineligible in the runtime. An admitted visitor may use eligible private roads. Both the preview and live routing assume visitor admission. Sterling has one physical entrance represented by two mapped barrier nodes. The inbound node is the preview origin.
 
 An inherited approach is checked against a reachable edge on its mapped road branch. The point must be within 1.5 m of that edge. The displayed villa geometry must lie on the expected side, and its representative point must be within 32 m of the inherited approach. The exporter projects the approach onto the edge and saves the edge ID and its fractional position. These checks establish consistency with the mapped data. The distance to a displayed building is geometric evidence, so the route ends on the road even when the building is offset from it.
 
@@ -96,7 +97,7 @@ The instruction builder skips changes below 55° when the road name stays the sa
 
 ## 3. Primitive flow for live GPS
 
-After the visitor starts live navigation, the browser’s `watchPosition` supplies longitude, latitude, timestamp, accuracy and optional heading and speed. The simulator supplies objects of the same shape. The app displays the raw GPS point and accuracy; the internal matched road position drives guidance.
+After the visitor starts live navigation, the browser’s `watchPosition` supplies longitude, latitude, timestamp, accuracy and optional heading and speed. The simulator supplies objects of the same shape. The first reliable road match sets the starting point for live routing. The interface shows the location marker and its accuracy ring when a usable position is available. The internal matched road position drives guidance.
 
 | Stage | What the code does |
 | --- | --- |
@@ -114,7 +115,7 @@ For progress, a leg starting 80 m into a route and 40 m long gives a station of 
 
 ### Arrival and simulation
 
-Arrival requires two consecutive qualifying fixes. Each must report accuracy at most 10 m, be within 12 m of the target, and leave at most 8 m of route. The matched road must be the approach edge or meet the target at its mapped junction, with a nearby projection. For example, a fix reporting ±6 m that is 7 m from the target, with 5 m of route remaining on the correct road, counts once. The next qualifying fix marks arrival and ends GPS watching. The on-screen instruction asks the visitor to confirm the villa on site.
+Arrival requires two consecutive qualifying fixes. Each must report accuracy at most 10 m, be within 12 m of the target, and leave at most 8 m of route. The matched road must be the approach edge or meet the target at its mapped junction, with a nearby projection. For example, a fix reporting ±6 m that is 7 m from the target, with 5 m of route remaining on the correct road, counts once. The next qualifying fix marks arrival and ends GPS watching. The interface reports that the visitor is near the destination. Provisional approaches carry a reminder to confirm the villa on arrival.
 
 The standard simulator advances 8 route metres each second. It finds the relevant route leg, interpolates a coordinate on it, and supplies a timestamp, nominal 3 m accuracy and a heading along the leg. The navigation state machine treats those observations like ordinary fixes. Automated tests also inject noise, ambiguous parallel lanes, stale fixes and off-route points.
 

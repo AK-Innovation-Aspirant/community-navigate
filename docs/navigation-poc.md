@@ -30,7 +30,7 @@ npm run dev
 
 If a WSL terminal has not initialized Conda's shell support, first run `source "$(conda info --base)/etc/profile.d/conda.sh"`.
 
-Open [the Sterling community URL](http://localhost:5173/sterling-villa-grande/). The root lists available communities. The app sends no GPS requests to a mapping provider. Location is used in memory while live navigation is running and cleared when you stop or switch destinations. It is paused while the page is hidden.
+Open [the Sterling community URL](http://localhost:5173/sterling-villa-grande/). The root lists available communities. Search for a villa and press Enter or select a suggestion to see the route and distance from the main gate. Tap Start navigation to share your location and route from your actual position. End navigation returns to the gate preview. The app sends no GPS requests to a mapping provider. Location is used in memory while live navigation is running and cleared when you stop or switch destinations. It is paused while the page is hidden.
 
 To regenerate the geographic package, use the same activated environment:
 
@@ -44,9 +44,9 @@ The source extract is documented in [research setup](../research/README.md). The
 
 React manages search, route preview and live guidance. MapLibre renders the local vectors, collision-aware labels and optional heading view. Its WebGL requirement and download size are higher than Leaflet’s. A north-up-only map could use the simpler Leaflet path. For this POC, optional heading and rendering consistent layers without hosted basemaps justified MapLibre. The map is loaded separately from the planner. Text directions remain available if map initialization fails. [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/), [Leaflet](https://leafletjs.com/reference.html).
 
-The routing engine in `src/routing.ts` uses ngraph directed A* with metric weights, temporary road positions and a zero heuristic. Only allowed and admitted-visitor edges are eligible. The prototype gives a preview assuming admission, and asks the driver to confirm they have permission before starting live use. The import excludes unsupported access tags, conditional restrictions and footways from motor routing. It stops if it sees a relevant OSM turn-restriction relation that needs manual treatment. Named instructions are derived from the road crosswalk and heading changes. [ngraph.path](https://github.com/anvaka/ngraph.path).
+The routing engine in `src/routing.ts` uses ngraph directed A* with metric weights, temporary road positions and a zero heuristic. Only allowed and admitted-visitor edges are eligible. The routes assume the visitor has permission to enter. The import excludes unsupported access tags, conditional restrictions and footways from motor routing. It stops if it sees a relevant OSM turn-restriction relation that needs manual treatment. Named instructions are derived from the road crosswalk and heading changes. [ngraph.path](https://github.com/anvaka/ngraph.path).
 
-The positioning module uses foreground [browser watchPosition](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/watchPosition). It checks accuracy, freshness, plausible movement, road proximity and compatible direction. If nearby roads cannot be distinguished, the interface shows raw position and uncertainty and pauses guidance. Rerouting takes three consecutive consistent off-route observations. Arrival requires two good observations close to the chosen road approach. Simulation feeds the same state machine with deterministic observations.
+The positioning module uses foreground [browser watchPosition](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/watchPosition). It checks accuracy, freshness, plausible movement, road proximity and compatible direction. Live guidance starts from the first reliable road match. If nearby roads cannot be distinguished, the app pauses guidance and shows a short status message. Rerouting takes three consecutive consistent off-route observations. Arrival requires two good observations close to the chosen road approach. Simulation feeds the same state machine with deterministic observations. It is available on the Vite development server or by appending `?dev=1` to a community URL.
 
 ## Community package
 
@@ -75,7 +75,7 @@ npm run build
 npm run preview
 ```
 
-Unit and integration tests cover dataset integrity, all Sterling route endpoints, admitted access, one-way routing, villa search, simulated arrivals, jumps, ambiguous locations and deviation-triggered reroutes. The browser suite uses phone-sized Chromium viewports and exercises direct URLs, rendering, search, simulation and mocked geolocation. It does not validate handset sensors or physical road conditions.
+Unit and integration tests cover dataset integrity, all Sterling route endpoints, admitted access, one-way routing, villa search, simulated arrivals, jumps, ambiguous locations and deviation-triggered reroutes. The browser suite uses phone-sized Chromium viewports and exercises direct URLs, rendering, Enter and suggestion-based search, gate preview without GPS, denial, poor accuracy, an off-gate start, rerouting, ending navigation and developer simulation. It does not validate handset sensors or physical road conditions.
 
 Production preview uses `http://localhost:4173/community-navigate/`, with community pages at `/community-navigate/<slug>/`. The production preview has SPA fallback disabled to exercise the generated directory index pages. See [the deployment guide](github-pages.md) for publication steps, the data review and the exact QR command.
 

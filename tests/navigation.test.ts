@@ -6,6 +6,7 @@ import type {Arrival,Coord,Manifest,Network,Road} from '../src/community.ts';
 import {resolveCommunitySlug,searchVillas} from '../src/community.ts';
 import {calculateRoute,distance} from '../src/routing.ts';
 import {advance,roadMatch,simulatedFix,startNavigation} from '../src/positioning.ts';
+import {receiveLocation} from '../src/navigation-session.ts';
 
 const bundle = new URL('../public/communities/sterling-villa-grande/',import.meta.url);
 const read = <T>(path:string):T => JSON.parse(readFileSync(new URL(path,bundle),'utf8'));
@@ -135,4 +136,18 @@ test('noise-free simulation reaches every published Sterling approach',()=>{
     }
     assert.equal(state.status,'arrived',approach.id);
   }
+});
+
+test('live acquisition waits for a usable fix and starts the route at the matched road position',()=>{
+  let session=receiveLocation({},network,destination,{coord:xy(20,0),accuracy:4,at:1000},14000);
+  assert.equal(session.status,'uncertain');
+  assert.equal(session.nav,undefined);
+  session=receiveLocation(session,network,destination,{coord:xy(20,0),accuracy:30,at:14000},14000);
+  assert.equal(session.status,'uncertain');
+  assert.equal(session.nav,undefined);
+  session=receiveLocation(session,network,destination,{coord:xy(20,0),accuracy:4,at:15000},15000);
+  assert.equal(session.nav?.status,'following');
+  assert.equal(session.nav?.match?.edge,'east');
+  assert.equal(session.nav?.route.length,50);
+  assert.deepEqual(session.nav?.route.coordinates[0],xy(20,0));
 });

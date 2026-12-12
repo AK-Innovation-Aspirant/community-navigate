@@ -8,7 +8,7 @@ import type {Route} from './routing.ts';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
 type Props = { community:Community; selected?:string; route:Route|null; fix?:Fix; course?:number;
-  heading:boolean; arrival?:Coord; onSelect:(id:string)=>void };
+  heading:boolean; onHeadingToggle:()=>void; arrival?:Coord; onSelect:(id:string)=>void };
 const category:ExpressionSpecification = ['match',['get','category'],'A','#83c9b7','B','#f2c16d','C','#a5bcec','D','#c6a5ed','#dedfd7'];
 function collection(features:Feature[] = []):FeatureCollection { return {type:'FeatureCollection',features}; }
 function point(coordinates:Position, properties:Record<string,unknown> = {}):Feature {
@@ -68,13 +68,20 @@ export default function MapView(props:Props) {
   const [failed,setFailed]=useState(false);
   const { community,selected,route,fix,course,heading,arrival } = props;
 
-  const fit = (path?:Coord[]) => {
+  const fit = (path?:Coord[], villa?:string) => {
     const map=mapRef.current;
     if (!map) return;
-    const extents = path?.length ? path : community.info.bounds;
+    const feature = villa && [...community.footprints.features,...community.plots.features].find(feature =>
+      feature.properties?.id === villa && ['Polygon','MultiPolygon','Point'].includes(feature.geometry.type));
+    const shape = feature && feature.geometry;
+    const destination = shape && (shape.type==='Polygon' ? shape.coordinates[0]
+      : shape.type==='MultiPolygon' ? shape.coordinates.flatMap(polygon=>polygon[0])
+        : shape.type==='Point' ? [shape.coordinates] : []);
+    const extents = [...(path ?? []),...(destination || [])];
+    map.resize();
     const bounds = new maplibre.LngLatBounds();
-    extents.forEach(p=>bounds.extend(p));
-    map.fitBounds(bounds,{padding:64,duration:420,maxZoom:19});
+    (extents.length ? extents : community.info.bounds).forEach(([lng,lat])=>bounds.extend([lng,lat]));
+    map.fitBounds(bounds,{padding:Math.min(64,map.getContainer().clientHeight/5),duration:420,maxZoom:19});
   };
 
   function update(map:MapInstance, current:Props) {
@@ -174,7 +181,7 @@ export default function MapView(props:Props) {
   },[community]);
 
   useEffect(()=>{if (ready && mapRef.current) update(mapRef.current,latest.current);},[ready,selected,route,fix,arrival]);
-  useEffect(()=>{if (ready && route) fit(route.coordinates);},[ready,route]);
+  useEffect(()=>{if (ready) fit(route?.coordinates,selected);},[ready,route,selected]);
   useEffect(()=>{
     if (ready && heading && fix && course !== undefined) {
       mapRef.current?.easeTo({center:fix.coord,bearing:course,duration:350});
@@ -189,7 +196,9 @@ export default function MapView(props:Props) {
       <button aria-label="Zoom in" onClick={()=>mapRef.current?.zoomIn()} disabled={!ready}>+</button>
       <button aria-label="Zoom out" onClick={()=>mapRef.current?.zoomOut()} disabled={!ready}>−</button>
       <button aria-label="Recenter map" onClick={()=>fix ? mapRef.current?.easeTo({center:fix.coord}) : fit()} disabled={!ready}>◎</button>
-      <button aria-label="Fit route" disabled={!ready || !route} onClick={()=>fit(route?.coordinates)}><span className="fit-icon" aria-hidden="true"/></button>
+      <button aria-label="Fit route" disabled={!ready || !route} onClick={()=>fit(route?.coordinates,selected)}><span className="fit-icon" aria-hidden="true"/></button>
+      {(course!==undefined || heading) && <button aria-label="Follow direction of travel" aria-pressed={heading}
+        onClick={props.onHeadingToggle} disabled={!ready}>↑</button>}
     </div>
     <div className="map-key" aria-label="Villa categories">
       {['A','B','C','D'].map(letter=><span key={letter}><i className={`type-${letter}`}/>{letter}</span>)}

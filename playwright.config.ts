@@ -9,7 +9,7 @@ export default defineConfig({
     launchOptions:{args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']},
   },
   projects:[
-    {name:'phone',use:{viewport:{width:390,height:844},isMobile:true,hasTouch:true}},
+    {name:'phone',use:{viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true}},
     {name:'small-phone',use:{viewport:{width:320,height:650},isMobile:true,hasTouch:true}},
   ],
   webServer:{command:'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',url:'http://127.0.0.1:4173'},

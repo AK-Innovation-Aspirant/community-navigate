@@ -27,20 +27,28 @@ export function roadMatch(network: Network, fix: Fix, admitted: boolean, course?
   return best;
 }
 
-export function advance(state: Navigation, network: Network, destination: Arrival, fix: Fix,
-                        now: number, admitted: boolean): Navigation {
-  if (state.status === 'arrived' || (state.last && fix.at <= state.last.at)) return state;
-  const pause = {...state,status:'uncertain' as const,offCount:0,arrivals:0,match:undefined,course:undefined};
-  if (now-fix.at > 12000 || fix.at > now+1000 || !fix.coord.every(Number.isFinite)) return pause;
-  const last = state.last;
+export function assessFix(network: Network, fix: Fix, last: Fix | undefined, now: number, admitted: boolean):
+  {kind:'ignored'|'rejected'|'unmatched'} | {kind:'matched'; match:Match; course?:number} {
+  if (last && fix.at <= last.at) return {kind:'ignored'};
+  if (now-fix.at > 12000 || fix.at > now+1000 || !fix.coord.every(Number.isFinite)) return {kind:'rejected'};
   const moved = last ? distance(last.coord,fix.coord) : 0;
   const elapsed = last ? (fix.at-last.at)/1000 : 0;
-  if (last && elapsed < 6 && moved > 18*elapsed+last.accuracy+fix.accuracy) return pause;
+  if (last && elapsed < 6 && moved > 18*elapsed+last.accuracy+fix.accuracy) return {kind:'rejected'};
   const course = fix.heading !== undefined && (fix.speed ?? 0) > 1.3 ? fix.heading
     : last && moved > Math.max(6,(last.accuracy+fix.accuracy)*.7) && elapsed <= 8
       ? bearing(last.coord,fix.coord) : undefined;
   const match = roadMatch(network,fix,admitted,course);
-  if (!match) return {...pause,last:fix};
+  return match ? {kind:'matched',match,course} : {kind:'unmatched'};
+}
+
+export function advance(state: Navigation, network: Network, destination: Arrival, fix: Fix,
+                        now: number, admitted: boolean): Navigation {
+  if (state.status === 'arrived') return state;
+  const assessment = assessFix(network,fix,state.last,now,admitted);
+  if (assessment.kind === 'ignored') return state;
+  const pause = {...state,status:'uncertain' as const,offCount:0,arrivals:0,match:undefined,course:undefined};
+  if (assessment.kind !== 'matched') return assessment.kind === 'unmatched' ? {...pause,last:fix} : pause;
+  const {match,course} = assessment;
   const common = {...state,last:fix,match,course};
   const route = state.route;
   const onRoute = route.legs.flatMap(leg => {

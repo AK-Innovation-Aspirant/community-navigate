@@ -1,4 +1,60 @@
-import {test,expect} from '@playwright/test';
+import {test,expect,type Page} from '@playwright/test';
+import {mkdirSync,readFileSync} from 'node:fs';
+import type {Arrival,Manifest,Network} from '../../src/community.ts';
+import {calculateRoute,bearing,interpolate} from '../../src/routing.ts';
+import {roadMatch,simulatedFix,type Fix} from '../../src/positioning.ts';
+
+const communityPath='/community-navigate/sterling-villa-grande/';
+const bundle=new URL('../../public/communities/sterling-villa-grande/',import.meta.url);
+const read=<T>(file:string):T=>JSON.parse(readFileSync(new URL(file,bundle),'utf8'));
+const network=read<Network>('network.json');
+const entrance=read<Manifest>('community.json').entranceNode;
+const arrival=read<{features:{properties:Arrival}[]}>('approaches.geojson').features
+  .find(feature=>feature.properties.id==='B73')!.properties;
+const preview=calculateRoute(network,entrance,arrival,true)!;
+const startFix=simulatedFix(preview,85,0);
+const startMatch=roadMatch(network,startFix,true,startFix.heading)!;
+const liveRoute=calculateRoute(network,startMatch,arrival,true)!;
+const deviation=network.edges.flatMap(edge=>{
+  if (liveRoute.legs.some(leg=>leg.edge.id===edge.id)) return [];
+  const a=network.nodes[edge.a],b=network.nodes[edge.b];
+  const fix:Fix={coord:interpolate(a,b,.5),accuracy:3,at:0,speed:4,heading:edge.ab?bearing(a,b):bearing(b,a)};
+  const match=roadMatch(network,fix,true,fix.heading);
+  const route=match?.edge===edge.id && calculateRoute(network,match,arrival,true);
+  return route && Math.round(route.length)!==Math.round(liveRoute.length) ? [{fix,route}] : [];
+})[0];
+
+async function mockLocation(page:Page) {
+  await page.addInitScript(()=>{
+    document.addEventListener('DOMContentLoaded',()=>{
+      document.documentElement.dataset.watchCount='0';
+      document.documentElement.dataset.clearCount='0';
+    });
+    Object.defineProperties(navigator.geolocation,{
+      watchPosition:{value:(success:PositionCallback,failure:PositionErrorCallback)=>{
+        document.documentElement.dataset.watchCount='1';
+        window.addEventListener('test-fix',event=>{
+          const fix=(event as CustomEvent<Fix>).detail;
+          const [longitude,latitude]=fix.coord;
+          success({coords:{longitude,latitude,accuracy:fix.accuracy,heading:fix.heading,speed:fix.speed},timestamp:fix.at} as GeolocationPosition);
+        });
+        window.addEventListener('test-denial',()=>failure({code:1} as GeolocationPositionError),{once:true});
+        return 7;
+      }},
+      clearWatch:{value:()=>{document.documentElement.dataset.clearCount='1';}},
+    });
+  });
+}
+
+async function sendFix(page:Page,fix:Fix) {
+  await page.evaluate(fix=>window.dispatchEvent(new CustomEvent('test-fix',{detail:fix})),fix);
+}
+
+async function selectByEnter(page:Page) {
+  const input=page.getByRole('combobox',{name:'Destination'});
+  await input.fill('B73');
+  await input.press('Enter');
+}
 
 test('production homepage lists communities and opens a refreshable navigation page',async({page,request})=>{
   const root='/community-navigate/';
@@ -28,56 +84,103 @@ test('production homepage lists communities and opens a refreshable navigation p
   expect((await map.json()).type).toBe('FeatureCollection');
 });
 
-test('direct community URL, rendered map, unresolved villa and simulated preview',async({page})=>{
-  await page.goto('/community-navigate/sterling-villa-grande/');
+test('direct community URL shows the map, and search previews a route without GPS',async({page})=>{
+  await mockLocation(page);
+  await page.goto(communityPath);
   await expect(page.getByRole('heading',{name:'Sterling Villa Grande'})).toBeVisible();
-  await expect(page.locator('.map-canvas')).toHaveAttribute('data-ready','true',{timeout:20_000});
-  await expect(page.locator('.map-canvas')).toBeVisible();
-  expect((await page.locator('.map-canvas').boundingBox())!.height).toBeGreaterThan(300);
+  const canvas=page.locator('.map-canvas');
+  await expect(canvas).toHaveAttribute('data-ready','true',{timeout:20_000});
+  expect((await canvas.boundingBox())!.height).toBeGreaterThan(300);
   const input=page.getByRole('combobox',{name:'Destination'});
   await input.fill('C122');
   await page.getByRole('option',{name:/C122/}).click();
-  await expect(page.getByText(/Navigation unavailable/)).toBeVisible();
-  await input.fill('B73');
-  await input.press('Enter');
+  await expect(page.getByText('Navigation unavailable for this villa.')).toBeVisible();
+  await input.fill('B7');
+  await page.getByRole('option',{name:/B73/}).click();
   await expect(page.getByRole('heading',{name:'Villa B73'})).toBeVisible();
-  await expect(page.getByRole('button',{name:'Start live navigation'})).toBeDisabled();
-  await page.getByRole('button',{name:'Fit route'}).click();
-  await page.getByRole('button',{name:'Simulate GPS'}).click();
-  await expect(page.getByText('GPS simulation')).toBeVisible();
-  await expect(page.getByText(/Reported accuracy/)).toBeVisible();
-  await page.getByRole('button',{name:'Stop simulation'}).click();
-  await expect(page.getByRole('button',{name:'Simulate GPS'})).toBeVisible();
+  await page.getByRole('button',{name:'Clear destination'}).click();
+  await selectByEnter(page);
+  await expect(page.getByRole('heading',{name:'Villa B73'})).toBeVisible();
+  await expect(page.locator('.distance strong')).toHaveText(`${Math.round(preview.length)} m`);
+  await expect(page.getByRole('button',{name:'Start navigation'})).toBeEnabled();
+  await expect(page.getByRole('button',{name:'Simulate GPS'})).toHaveCount(0);
+  await expect(page.locator('details.map-info')).toHaveJSProperty('open',false);
+  await expect(page.locator('html')).toHaveAttribute('data-watch-count','0');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
 });
 
-test('permission denial preserves route preview',async({page})=>{
-  await page.addInitScript(()=>{
-    Object.defineProperty(navigator.geolocation,'watchPosition',{value:(_ok:unknown, fail:(error:{code:number})=>void)=>{
-      setTimeout(()=>fail({code:1}),0);
-      return 7;
-    }});
-  });
-  await page.goto('/community-navigate/sterling-villa-grande/');
-  const input=page.getByRole('combobox',{name:'Destination'});
-  await input.fill('B73');
-  await input.press('Enter');
-  await page.getByRole('checkbox',{name:/permission to enter/}).check();
-  await page.getByRole('button',{name:'Start live navigation'}).click();
-  await expect(page.getByRole('alert')).toContainText('permission was denied');
-  await expect(page.getByText('Route steps')).toBeVisible();
+test('permission denial keeps the gate preview available',async({page})=>{
+  await mockLocation(page);
+  await page.goto(communityPath);
+  await selectByEnter(page);
+  await page.getByRole('button',{name:'Start navigation'}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-watch-count','1');
+  await expect(page.getByRole('status')).toHaveText('Finding your location...');
+  await page.evaluate(()=>window.dispatchEvent(new Event('test-denial')));
+  await expect(page.getByRole('alert')).toHaveText('Enable location access to start navigation.');
+  await expect(page.getByText('from main gate')).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-clear-count','1');
 });
 
-test('accepted pilot can receive a live browser location',async({page,context})=>{
-  await context.grantPermissions(['geolocation']);
-  await context.setGeolocation({longitude:77.759538,latitude:13.0112977,accuracy:4});
-  await page.goto('/community-navigate/sterling-villa-grande/');
-  const input=page.getByRole('combobox',{name:'Destination'});
-  await input.fill('B73');
-  await input.press('Enter');
-  await page.getByRole('checkbox',{name:/permission to enter/}).check();
-  await page.getByRole('button',{name:'Start live navigation'}).click();
-  await expect(page.getByText('Reported accuracy ±4 m')).toBeVisible();
-  await page.getByRole('button',{name:'Stop navigation'}).click();
-  await expect(page.getByRole('button',{name:'Start live navigation'})).toBeVisible();
+test('live GPS waits for accuracy, starts away from the gate, reroutes and ends',async({page},testInfo)=>{
+  const screenshots=process.env.CAPTURE_NAVIGATION==='1' && testInfo.project.name==='phone';
+  async function capture(name:string) {
+    if (!screenshots) return;
+    await expect(page.locator('.map-canvas')).toHaveAttribute('data-ready','true',{timeout:20_000});
+    await page.waitForTimeout(650);
+    const folder='test-results/navigation-screenshots';
+    mkdirSync(folder,{recursive:true});
+    await page.screenshot({path:`${folder}/${name}.png`});
+  }
+  await mockLocation(page);
+  await page.goto(communityPath);
+  await capture('01-initial-map');
+  await selectByEnter(page);
+  await capture('02-route-preview');
+  await page.getByRole('button',{name:'Start navigation'}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-watch-count','1');
+  const time=Date.now();
+  await sendFix(page,{...startFix,accuracy:60,at:time-8500});
+  await expect(page.getByRole('status')).toHaveText('Location uncertain. Move to an open area.');
+  await sendFix(page,{...startFix,at:time-8000});
+  await expect(page.locator('.distance strong')).toHaveText(`${Math.round(liveRoute.length)} m`);
+  await expect(page.getByRole('status')).toContainText(/main drive/i);
+  await expect(page.getByText(/reported accuracy/i)).toHaveCount(0);
+  await capture('03-active-navigation');
+  for (let i=0;i<3;i++) {
+    await sendFix(page,{...deviation.fix,at:time-1000+i*100});
+    if (i<2) await expect(page.getByRole('status')).toHaveText('Updating your route...');
+  }
+  await expect(page.locator('.distance strong')).toHaveText(`${Math.round(deviation.route.length)} m`);
+  await page.getByRole('button',{name:'End navigation'}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-clear-count','1');
+  await expect(page.getByRole('button',{name:'Start navigation'})).toBeVisible();
+  await expect(page.locator('.distance strong')).toHaveText(`${Math.round(preview.length)} m`);
+});
+
+test('developer mode retains GPS simulation',async({page})=>{
+  await page.goto(communityPath+'?dev=1');
+  await selectByEnter(page);
+  await page.getByRole('button',{name:'Simulate GPS'}).click();
+  await expect(page.getByText('GPS simulation')).toBeVisible();
+  await page.getByRole('button',{name:'Stop simulation'}).click();
+  await expect(page.getByRole('button',{name:'Simulate GPS'})).toBeVisible();
+});
+
+test('live arrival reports proximity and stops watching',async({page})=>{
+  await mockLocation(page);
+  await page.goto(communityPath);
+  await selectByEnter(page);
+  await page.getByRole('button',{name:'Start navigation'}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-watch-count','1');
+  const time=Date.now()-3000;
+  const near=simulatedFix(preview,preview.length-5,time);
+  const target=simulatedFix(preview,preview.length,time+1000);
+  await sendFix(page,near);
+  await expect(page.getByText('remaining')).toBeVisible();
+  await sendFix(page,target);
+  await expect(page.getByText("You're near your destination.")).toHaveCount(0);
+  await sendFix(page,{...target,at:time+2000});
+  await expect(page.getByRole('status')).toHaveText("You're near your destination.");
+  await expect(page.locator('html')).toHaveAttribute('data-clear-count','1');
 });
