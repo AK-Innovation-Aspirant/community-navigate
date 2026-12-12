@@ -1,0 +1,138 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import test from 'node:test';
+import type {FeatureCollection,Point} from 'geojson';
+import type {Arrival,Coord,Manifest,Network,Road} from '../src/community.ts';
+import {resolveCommunitySlug,searchVillas} from '../src/community.ts';
+import {calculateRoute,distance} from '../src/routing.ts';
+import {advance,roadMatch,simulatedFix,startNavigation} from '../src/positioning.ts';
+
+const bundle = new URL('../public/communities/sterling-villa-grande/',import.meta.url);
+const read = <T>(path:string):T => JSON.parse(readFileSync(new URL(path,bundle),'utf8'));
+const community=read<Manifest>('community.json');
+const sterling=read<Network>('network.json');
+const approaches=read<FeatureCollection<Point,Arrival>>('approaches.geojson').features;
+const xy=(x:number,y:number):Coord=>[x/111320,y/110630];
+const road=(id:string,a:string,b:string,options:Partial<Road>={}):Road=>
+  ({id,way:id,a,b,length:40,name:`Lane ${id}`,access:'allowed',ab:true,ba:true,...options});
+const network:Network={
+  nodes:{a:xy(0,0),b:xy(40,0),c:xy(80,0),d:xy(40,40),e:xy(80,40)},
+  edges:[road('east','a','b',{ab:true,ba:false}),road('last','b','c'),
+    road('deviation','b','d'),road('north','d','e'),road('return','e','c')],
+};
+const destination:Arrival={id:'A1',edge:'last',fraction:.75,status:'provisional',source:'Test'};
+
+test('Sterling package keeps source geometry, approaches, gates and unresolved villas separate',()=>{
+  assert.equal(community.physicalEntrances,1);
+  assert.notEqual(community.entranceNode,community.exitNode);
+  assert.equal(community.villas.length,246);
+  assert.equal(new Set(community.villas.map(v=>v.id)).size,246);
+  assert.equal(new Set(community.villas.map(v=>v.road)).size,17);
+  assert.equal(read<FeatureCollection>('footprints.geojson').features.length,184);
+  assert.equal(read<FeatureCollection>('plots.geojson').features.length,60);
+  assert.equal(read<FeatureCollection>('verified-arrivals.geojson').features.length,0);
+  assert.ok(approaches.length > 200);
+  assert.equal(community.signage.length,0);
+  const ids = new Set(approaches.map(f=>f.properties.id));
+  for (const v of community.villas) assert.equal(Boolean(v.approach),ids.has(v.id));
+  for (const id of ['A19','C122','B63','B83']) assert.ok(!ids.has(id));
+  for (const segment of sterling.edges) {
+    assert.ok(segment.length > 0 && sterling.nodes[segment.a] && sterling.nodes[segment.b]);
+  }
+});
+
+test('each published Sterling approach is reachable and the route ends on its coordinate',()=>{
+  for (const f of approaches) {
+    const result=calculateRoute(sterling,community.entranceNode,f.properties,true);
+    assert.ok(result, f.properties.id);
+    assert.ok(distance(result!.coordinates.at(-1)!,f.geometry.coordinates as Coord)<.15);
+    assert.ok(result!.legs.every(l=>l.edge.access==='allowed'||l.edge.access==='admitted'));
+  }
+});
+
+test('community routes resolve under the Pages base and local development root',()=>{
+  assert.equal(resolveCommunitySlug('/community-navigate/','/community-navigate/','default-village'),'default-village');
+  assert.equal(resolveCommunitySlug('/community-navigate/future-community/','/community-navigate/','default-village'),'future-community');
+  assert.equal(resolveCommunitySlug('/future-community','/','default-village'),'future-community');
+  assert.equal(resolveCommunitySlug('/community-navigate-other/future-community/','/community-navigate/','default-village'),'');
+  assert.equal(resolveCommunitySlug('/community-navigate/a/b/','/community-navigate/','default-village'),'');
+});
+
+test('villa search finds exact, formatted and unresolved villa IDs',()=>{
+  assert.equal(searchVillas(community.villas,' villa a-19 ')[0]?.id,'A19');
+  assert.equal(searchVillas(community.villas,'c122')[0]?.approach,null);
+  assert.deepEqual(searchVillas(community.villas,'invalid'),[]);
+});
+
+test('directed shortest path accounts for partial edges and access',()=>{
+  const result=calculateRoute(network,'a',destination,true)!;
+  assert.equal(result.length,70);
+  assert.deepEqual(result.legs.map(l=>l.edge.id),['east','last']);
+  assert.equal(calculateRoute(network,'b',{edge:'east',fraction:.4},true),null);
+  assert.equal(calculateRoute(network,{edge:'east',fraction:.8},{edge:'east',fraction:.2},true),null);
+  assert.ok(Math.abs(calculateRoute(network,{edge:'east',fraction:.2},{edge:'east',fraction:.8},true)!.length-24)<.001);
+  for (const access of ['unknown','denied','admitted'] as const) {
+    const gated={...network,edges:network.edges.map(e=>e.id==='east'?{...e,access}:e)};
+    assert.equal(calculateRoute(gated,'a',destination,false),null);
+    assert.equal(Boolean(calculateRoute(gated,'a',destination,true)),access==='admitted');
+  }
+});
+
+test('right or left guidance uses road direction and cannot traverse disconnected nodes',()=>{
+  const directed=calculateRoute(network,'a',{edge:'deviation',fraction:.5},true)!;
+  assert.equal(directed.instructions[1]?.kind,'left');
+  assert.equal(calculateRoute({...network,nodes:{...network.nodes,z:xy(8,5)}},'z',destination,true),null);
+});
+
+test('nearby parallel roads and coarse accuracy remain ambiguous',()=>{
+  const close={nodes:{a:xy(0,0),b:xy(40,0),c:xy(0,8),d:xy(40,8)},
+    edges:[road('first','a','b'),road('second','c','d')]};
+  assert.equal(roadMatch(close,{coord:xy(15,4),accuracy:9,at:0},true),undefined);
+  assert.equal(roadMatch(close,{coord:xy(15,0),accuracy:35,at:0},true),undefined);
+  assert.equal(roadMatch(close,{coord:xy(15,1),accuracy:3,at:0},true)?.edge,'first');
+});
+
+test('simulation progresses and needs two good arrival observations',()=>{
+  const route=calculateRoute(network,'a',destination,true)!;
+  let state=startNavigation(route);
+  let clock=0;
+  for (let metres=0;metres<=56;metres+=8) {
+    clock+=1000;
+    state=advance(state,network,destination,simulatedFix(route,metres,clock),clock,true);
+  }
+  assert.ok(state.progress>=55);
+  state=advance(state,network,destination,simulatedFix(route,69,clock+1000),clock+1000,true);
+  assert.notEqual(state.status,'arrived');
+  state=advance(state,network,destination,simulatedFix(route,70,clock+2000),clock+2000,true);
+  assert.equal(state.status,'arrived');
+});
+
+test('bad fixes suppress guidance, and three stable off-route observations reroute',()=>{
+  const original=calculateRoute(network,'a',destination,true)!;
+  let state=startNavigation(original);
+  state=advance(state,network,destination,{coord:xy(7,0),accuracy:4,at:1000},1000,true);
+  state=advance(state,network,destination,{coord:xy(100,100),accuracy:4,at:2000},2000,true);
+  assert.equal(state.status,'uncertain');
+  state=advance(state,network,destination,{coord:xy(10,0),accuracy:4,at:3000},23000,true);
+  assert.equal(state.status,'uncertain');
+  for (let i=0;i<3;i++) {
+    const time=24000+i*1000;
+    state=advance(state,network,destination,{coord:xy(40,15+i*3),accuracy:3,at:time},time,true);
+    assert.equal(state.status,i<2?'off-route':'rerouted');
+  }
+  assert.notEqual(state.route,original);
+  assert.equal(state.changes,1);
+});
+
+test('noise-free simulation reaches every published Sterling approach',()=>{
+  for (const {properties:approach} of approaches) {
+    const route=calculateRoute(sterling,community.entranceNode,approach,true)!;
+    let state=startNavigation(route);
+    let timestamp=1000;
+    for (let metres=0;metres<route.length+35;metres+=5) {
+      state=advance(state,sterling,approach,simulatedFix(route,metres,timestamp),timestamp,true);
+      timestamp+=1000;
+    }
+    assert.equal(state.status,'arrived',approach.id);
+  }
+});

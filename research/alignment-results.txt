@@ -1,0 +1,22 @@
+Similarity · fit ['lake center', 'gate midpoint'] · holdout RMS 17.1 m
+  lake center    fit       0.0 m
+  gate midpoint  fit       0.0 m
+  lane 11        holdout  22.5 m
+  lane 12        holdout  18.0 m
+  lane 13        holdout  17.7 m
+  lane 14        holdout  18.8 m
+  lane 15        holdout  16.4 m
+  lane 16        holdout  13.9 m
+  lane 17        holdout  13.9 m
+  lane 18        holdout  13.4 m
+Affine · fit ['lake center', 'gate midpoint', 'lane 11', 'lane 18'] · holdout RMS 1.8 m
+  lake center    fit       3.2 m
+  gate midpoint  fit       3.0 m
+  lane 11        fit       2.7 m
+  lane 12        holdout   2.0 m
+  lane 13        holdout   1.1 m
+  lane 14        holdout   1.1 m
+  lane 15        holdout   0.8 m
+  lane 16        holdout   2.6 m
+  lane 17        holdout   2.1 m
+  lane 18        fit       2.4 m

@@ -1,0 +1,5 @@
+overture: 390 inside; 188 with <20% of detection area overlapping OSM; 58 of those overlap southern estimates; 39 distinct southern plot IDs touched.
+overture source records by dataset (can overlap): {'Google Open Buildings': 188, 'OpenStreetMap': 202}
+microsoft: 0 inside; 0 with <20% of detection area overlapping OSM; 0 of those overlap southern estimates; 0 distinct southern plot IDs touched.
+Microsoft tile features scanned: 1063849; nearest first vertex to perimeter bbox centre: 1.73 km.
+google: 666 inside; 250 with <20% of detection area overlapping OSM; 70 of those overlap southern estimates; 40 distinct southern plot IDs touched.

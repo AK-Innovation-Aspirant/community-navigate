@@ -1,0 +1,4 @@
+provider,site_polygons,eligible_footprints,assigned,southern_assigned,historically_estimated_matched,shared_osm_villas,shared_osm_geometry_iou_at_least_half
+osm,202,201,155,0,1,155,155
+overture,390,389,189,30,39,150,140
+google,666,388,167,28,51,114,18

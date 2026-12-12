@@ -1,0 +1,247 @@
+id,category,image_x,image_y,source_label,road,model_spread_m,status,osm_way,lon,lat,candidate_count,nearest_any_building_m,apparent_footprint_gap,reason
+A1,A,225.76,497.55,A1,Inner radial,1.05,Inferred,1431895788,77.7566184,13.0131936,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+A2,A,235.44,478.62,A2,Inner radial,1.52,Inferred,1431895789,77.7567606,13.0132785,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+A3,A,256.37,455.62,A3,Inner radial,1.95,Inferred,1431895790,77.7569188,13.0133322,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+A4,A,275.24,444.11,A4,Inner radial,1.87,Inferred,1431895791,77.7570717,13.013357,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+A5,A,299.84,431.22,A5,Inner radial,1.63,Unmatched,,,,0,0.0,False,No admissible candidate
+A6,A,422.82,431.52,A6,Inner radial,3.2,Inferred,1431895787,77.7579816,13.0130171,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+A7,A,447.01,443.8,A7,Inner radial,3.86,Inferred,1431895783,77.7581074,13.0128171,1,0.56,False,One-to-one OSM footprint candidate; identity and entrance unverified
+A8,A,466.29,456.26,A8,Inner radial,3.95,Inferred,1431895786,77.7581212,13.01269,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+A9,A,487.96,479.41,A9,Inner radial,2.83,Inferred,1431895784,77.7581973,13.0125066,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+A10,A,495.92,497.95,A10,Inner radial,1.63,Inferred,1431895785,77.7581821,13.0123455,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+A11,A,473.03,608.94,A11,Inner radial,2.69,Inferred,1431895763,77.7576848,13.0118505,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+A12,A,444.65,625.93,A12,Inner radial,2.18,Inferred,1431895769,77.7574403,13.0118344,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+A13,A,425.21,635.74,A13,Inner radial,1.67,Inferred,1431895764,77.7573549,13.0118436,1,0.43,False,One-to-one OSM footprint candidate; identity and entrance unverified
+A14,A,399.8,642.5,A14,Inner radial,0.83,Inferred,1431895770,77.7571323,13.0118921,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+A15,A,377.86,644.52,A15,Inner radial,0.56,Inferred,1431895765,77.7570585,13.0119175,1,1.86,False,One-to-one OSM footprint candidate; identity and entrance unverified
+A16,A,350.58,645.01,A16,Inner radial,0.72,Inferred,1431895771,77.7568579,13.0120297,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+A17,A,328.37,641.96,A17,Inner radial,1.43,Inferred,1431895766,77.7567898,13.0120802,1,2.85,False,One-to-one OSM footprint candidate; identity and entrance unverified
+A18,A,303.44,636.48,A18,Inner radial,2.67,Inferred,1431895772,77.7566197,13.0122308,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+A19,A,283.2,626.56,A19,Inner radial,2.21,Inferred,1431895767,77.7565522,13.012309,1,2.71,False,One-to-one OSM footprint candidate; identity and entrance unverified
+A20,A,259.47,611.72,A20,Inner radial,1.78,Inferred,1431895773,77.7564261,13.0124879,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+A21,A,655.05,440.06,A21,18,2.68,Unresolved,,,,2,1.96,False,Footprint association is ambiguous or alignment-sensitive
+A22,A,654.22,420.21,A22,18,2.32,Inferred,1278979373,77.7593198,13.0122715,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+A23,A,653.56,398.0,A23,18,1.87,Unresolved,,,,2,2.96,False,Footprint association is ambiguous or alignment-sensitive
+A24,A,653.6,377.68,A24,18,1.46,Inferred,1278979375,77.7594603,13.0125163,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+A25,A,653.42,355.47,A25,18,1.04,Unresolved,,,,2,3.23,False,Footprint association is ambiguous or alignment-sensitive
+A26,A,652.82,333.61,A26,18,0.74,Unresolved,,,,2,0.0,False,Footprint association is ambiguous or alignment-sensitive
+A27,A,654.93,310.91,A27,18,0.66,Unresolved,,,,2,2.1,False,Footprint association is ambiguous or alignment-sensitive
+A28,A,652.5,290.72,A28,18,0.75,Unresolved,,,,2,0.97,False,Footprint association is ambiguous or alignment-sensitive
+A29,A,652.78,267.89,A29,18,0.95,Unresolved,,,,2,3.15,False,Footprint association is ambiguous or alignment-sensitive
+A30,A,653.85,248.08,A30,18,1.14,Unresolved,,,,2,0.0,False,Footprint association is ambiguous or alignment-sensitive
+A31,A,653.6,225.29,A31,18,1.34,Unresolved,,,,2,2.7,False,Footprint association is ambiguous or alignment-sensitive
+A32,A,244.59,593.05,A32,Inner radial,1.75,Unresolved,,,,1,3.79,False,Footprint association is ambiguous or alignment-sensitive
+A33,A,226.95,566.73,A33,Inner radial,1.92,Inferred,1431895774,77.7564054,13.0128304,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B1,B,199.27,497.59,B1,Outer radial,1.08,Inferred,1431895799,77.7564706,13.0133006,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B2,B,207.51,476.37,B2,Outer radial,1.64,Inferred,1431895798,77.7565849,13.0133818,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B3,B,223.25,456.25,B3,Outer radial,2.27,Inferred,1431895797,77.756731,13.0134628,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B4,B,236.63,439.43,B4,Outer radial,2.63,Inferred,1431895796,77.7568745,13.0135099,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B5,B,257.2,423.92,B5,Outer radial,2.58,Inferred,1431895795,77.7570355,13.0135308,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B6,B,276.74,415.57,B6,Outer radial,2.27,Inferred,1431895794,77.7571777,13.013532,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B7,B,299.82,404.84,B7,Outer radial,2.66,Inferred,1431895793,77.7573278,13.0135242,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B8,B,423.32,404.85,B8,Outer radial,4.82,Inferred,1431895779,77.7580476,13.0131322,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B9,B,446.39,415.2,B9,Outer radial,4.25,Inferred,1431895778,77.7581663,13.0129611,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B10,B,466.79,425.89,B10,Outer radial,3.67,Inferred,1431895780,77.7582007,13.0128632,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B11,B,486.38,439.96,B11,Outer radial,3.1,Inferred,1431895777,77.7582974,13.0127021,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B12,B,499.06,457.7,B12,Outer radial,2.88,Inferred,1431895781,77.7582981,13.0125385,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B13,B,514.96,477.93,B13,Outer radial,2.54,Inferred,1431895776,77.7583073,13.0124319,3,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B14,B,523.44,497.67,B14,Outer radial,2.59,Inferred,1431895782,77.7583335,13.0122993,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B15,B,450.97,650.61,B15,Outer radial,4.06,Inferred,1431895756,77.7574432,13.0116278,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B16,B,426.99,659.38,B16,Outer radial,3.13,Inferred,1431895755,77.7572236,13.0116426,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B17,B,406.44,666.63,B17,Outer radial,2.47,Inferred,1431895757,77.7571318,13.0116709,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B18,B,380.85,670.47,B18,Outer radial,1.83,Inferred,1431895754,77.7569424,13.0117584,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B19,B,359.44,669.92,B19,Outer radial,1.3,Inferred,1431895758,77.7568543,13.0117931,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B20,B,336.01,669.47,B20,Outer radial,0.81,Inferred,1431895753,77.7567246,13.0119344,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B21,B,315.43,664.25,B21,Outer radial,0.75,Inferred,1431895759,77.7566084,13.0119725,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B22,B,293.88,659.4,B22,Outer radial,1.68,Inferred,1431895752,77.7564891,13.0121212,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B23,B,272.46,650.11,B23,Outer radial,1.51,Inferred,1431895760,77.7564078,13.0121901,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B24,B,252.32,636.76,B24,Outer radial,1.1,Inferred,1431895751,77.7563257,13.012361,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B25,B,234.13,623.51,B25,Outer radial,0.8,Inferred,1431895761,77.7562912,13.0124777,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B26,B,220.28,601.46,B26,Outer radial,0.82,Inferred,1431895750,77.7562347,13.0126421,2,0.58,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B27,B,312.94,358.31,B27,13,4.36,Unmatched,,,,1,3.74,False,Candidate competes for a footprint
+B28,B,312.92,334.1,B28,13,3.1,Unresolved,,,,2,2.35,False,Footprint association is ambiguous or alignment-sensitive
+B29,B,313.34,313.08,B29,13,2.17,Inferred,1278979458,77.7576699,13.0138486,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B30,B,312.64,290.67,B30,13,1.21,Unresolved,,,,2,2.69,False,Footprint association is ambiguous or alignment-sensitive
+B31,B,313.14,270.07,B31,13,0.8,Unresolved,,,,2,0.15,False,Footprint association is ambiguous or alignment-sensitive
+B32,B,312.77,247.55,B32,13,1.33,Unresolved,,,,2,2.57,False,Footprint association is ambiguous or alignment-sensitive
+B33,B,337.7,246.03,B33,14,1.12,Inferred,1278979456,77.7580292,13.0143032,4,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B34,B,339.15,270.01,B34,14,1.2,Unresolved,,,,4,0.0,False,Footprint association is ambiguous or alignment-sensitive
+B35,B,337.53,291.3,B35,14,1.85,Inferred,1278979455,77.7578203,13.013944,4,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B36,B,338.34,312.91,B36,14,2.58,Inferred,1278979452,77.7577691,13.0138398,4,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B37,B,337.74,332.86,B37,14,3.41,Unresolved,,,,4,0.0,False,Footprint association is ambiguous or alignment-sensitive
+B38,B,337.83,355.57,B38,14,4.67,Unmatched,,,,2,2.0,False,Candidate competes for a footprint
+B39,B,384.96,356.25,B39,14,4.59,Unresolved,,,,1,2.51,False,Footprint association is ambiguous or alignment-sensitive
+B40,B,384.97,332.89,B40,14,4.15,Unresolved,,,,2,2.51,False,Footprint association is ambiguous or alignment-sensitive
+B41,B,384.91,312.51,B41,14,3.4,Unresolved,,,,2,0.0,False,Footprint association is ambiguous or alignment-sensitive
+B42,B,384.98,289.56,B42,14,2.55,Unresolved,,,,2,3.72,False,Footprint association is ambiguous or alignment-sensitive
+B43,B,385.21,268.63,B43,14,1.76,Unresolved,,,,2,0.0,False,Footprint association is ambiguous or alignment-sensitive
+B44,B,384.78,245.76,B44,14,0.9,Unresolved,,,,2,4.17,False,Footprint association is ambiguous or alignment-sensitive
+B45,B,409.8,245.76,B45,15,0.85,Inferred,1278979446,77.7584515,13.0140726,4,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B46,B,411.38,269.51,B46,15,1.77,Unresolved,,,,4,0.0,False,Footprint association is ambiguous or alignment-sensitive
+B47,B,410.13,289.68,B47,15,2.54,Unresolved,,,,4,0.0,False,Footprint association is ambiguous or alignment-sensitive
+B48,B,410.72,311.73,B48,15,3.31,Unresolved,,,,4,0.0,False,Footprint association is ambiguous or alignment-sensitive
+B49,B,410.08,332.52,B49,15,3.48,Unresolved,,,,4,0.0,False,Footprint association is ambiguous or alignment-sensitive
+B50,B,410.37,355.37,B50,15,3.81,Unresolved,,,,2,1.79,False,Footprint association is ambiguous or alignment-sensitive
+B51,B,212.32,660.9,B51,08,2.41,Unmatched,,,,0,18.32,True,No admissible candidate
+B52,B,220.57,680.7,B52,08,2.69,Unmatched,,,,0,25.94,True,No admissible candidate
+B53,B,228.4,701.0,B53,08,2.97,Unmatched,,,,0,34.78,True,No admissible candidate
+B54,B,237.04,719.73,B54,08,3.06,Unmatched,,,,0,40.27,True,No admissible candidate
+B55,B,245.69,740.66,B55,08,3.18,Unmatched,,,,0,50.26,True,No admissible candidate
+B56,B,252.81,759.66,B56,08,3.28,Unmatched,,,,0,60.53,True,No admissible candidate
+B57,B,279.4,821.18,B57,08,3.1,Unmatched,,,,0,94.01,True,No admissible candidate
+B58,B,288.53,838.42,B58,08,3.26,Unmatched,,,,0,103.88,True,No admissible candidate
+B59,B,296.65,859.69,B59,08,3.6,Unmatched,,,,0,116.87,True,No admissible candidate
+B60,B,306.55,879.38,B60,08,3.58,Unmatched,,,,0,129.2,True,No admissible candidate
+B61,B,319.71,849.0,B61,07,1.89,Unmatched,,,,0,108.27,True,No admissible candidate
+B62,B,311.28,828.5,B62,07,1.85,Unmatched,,,,0,94.76,True,No admissible candidate
+B63,B,303.44,811.61,B83,07,1.79,Unresolved,,,,0,84.13,False,Two source plots appear to print B83; B63 is inferred from sequence.
+B64,B,276.95,748.9,B64,07,1.56,Unmatched,,,,0,48.93,True,No admissible candidate
+B65,B,268.68,730.63,B65,07,1.32,Unmatched,,,,0,38.77,True,No admissible candidate
+B66,B,260.24,710.74,B66,07,1.24,Unmatched,,,,0,27.72,True,No admissible candidate
+B67,B,252.45,690.92,B67,07,1.12,Unmatched,,,,0,17.97,True,No admissible candidate
+B68,B,498.7,603.91,B68,03,3.52,Inferred,1278979354,77.7578448,13.0117642,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B69,B,519.52,603.13,B69,03,2.39,Inferred,1278979352,77.7579193,13.0117277,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B70,B,541.76,602.56,B70,03,1.28,Inferred,1278979360,77.7580934,13.0116298,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B71,B,563.1,601.66,B71,03,1.27,Inferred,1278979358,77.7581678,13.0115932,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B72,B,584.46,602.56,B72,03,1.14,Inferred,1278979356,77.7583443,13.0114985,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B73,B,584.72,577.29,B73,Main drive,1.9,Inferred,1278979355,77.758431,13.011651,2,1.67,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B74,B,561.74,577.38,B74,Main drive,1.91,Inferred,1278979357,77.7582557,13.0117478,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B75,B,540.2,577.36,B75,Main drive,1.8,Inferred,1278979359,77.7581801,13.0117824,2,2.15,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B76,B,517.87,577.71,B76,Main drive,2.79,Inferred,1278979351,77.7580071,13.0118823,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B77,B,497.01,577.38,B77,Main drive,1.86,Inferred,1278979353,77.7579314,13.0119168,1,1.74,False,One-to-one OSM footprint candidate; identity and entrance unverified
+B78,B,451.82,697.77,B78,05,3.14,Unmatched,,,,0,16.14,True,No admissible candidate
+B79,B,460.81,720.19,B79,05,2.33,Unmatched,,,,0,30.39,True,No admissible candidate
+B80,B,422.73,757.06,B80,05,3.31,Unmatched,,,,0,40.69,True,No admissible candidate
+B81,B,414.41,737.11,B81,05,1.78,Unmatched,,,,0,30.32,True,No admissible candidate
+B82,B,405.51,715.02,B82,05,1.63,Unmatched,,,,0,18.15,True,No admissible candidate
+B83,B,296.01,792.37,B83,07,1.64,Unresolved,,,,0,72.45,False,Two source plots appear to print B83; B63 is inferred from sequence.
+B84,B,286.77,769.83,B84,07,1.49,Unmatched,,,,0,59.4,True,No admissible candidate
+B85,B,269.78,802.02,B85,08,3.23,Unmatched,,,,0,83.9,True,No admissible candidate
+B86,B,261.45,780.33,B86,08,3.26,Unmatched,,,,0,72.13,True,No admissible candidate
+B87,B,203.26,587.77,B87,Outer radial,0.49,Unresolved,,,,2,2.83,False,Footprint association is ambiguous or alignment-sensitive
+B88,B,195.31,562.29,B88,Outer radial,0.98,Inferred,1431895749,77.7562723,13.0129302,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C1,C,150.61,499.94,C1,Outer radial,1.1,Inferred,1235776045,77.7561887,13.013432,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C2,C,157.45,476.21,C2,Outer radial,1.41,Inferred,1235776044,77.7563037,13.0135428,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C3,C,138.62,435.79,C3,11,2.06,Inferred,1235776075,77.7563106,13.0138221,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C4,C,138.95,413.0,C4,11,2.31,Inferred,1235776077,77.7563841,13.0139523,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C5,C,138.99,393.07,C5,11,2.27,Inferred,1235776076,77.7564504,13.0140708,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C6,C,139.04,373.2,C6,11,2.01,Unresolved,,,,2,0.0,False,Footprint association is ambiguous or alignment-sensitive
+C7,C,138.83,350.42,C7,11,1.52,Inferred,1235776078,77.7565818,13.0143067,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C8,C,138.82,329.63,C8,11,1.07,Inferred,1235776081,77.7566503,13.0144253,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C9,C,138.53,306.98,C9,11,0.79,Inferred,1235776080,77.7567166,13.0145439,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C10,C,138.52,287.46,C10,11,0.83,Unresolved,,,,2,1.28,False,Footprint association is ambiguous or alignment-sensitive
+C11,C,138.42,263.7,C11,11,1.07,Unresolved,,,,2,0.16,False,Footprint association is ambiguous or alignment-sensitive
+C12,C,181.51,260.19,C12,11,1.2,Unresolved,,,,2,0.26,False,Footprint association is ambiguous or alignment-sensitive
+C13,C,181.06,282.33,C13,11,1.28,Unresolved,,,,2,0.62,False,Footprint association is ambiguous or alignment-sensitive
+C14,C,181.38,304.23,C14,11,2.11,Unresolved,,,,2,0.0,False,Footprint association is ambiguous or alignment-sensitive
+C15,C,181.3,326.14,C15,11,1.26,Unresolved,,,,2,0.0,False,Footprint association is ambiguous or alignment-sensitive
+C16,C,181.14,347.85,C16,11,1.66,Unresolved,,,,2,0.08,False,Footprint association is ambiguous or alignment-sensitive
+C17,C,180.54,370.02,C17,11,2.39,Unresolved,,,,2,0.0,False,Footprint association is ambiguous or alignment-sensitive
+C18,C,181.35,389.66,C18,11,2.84,Unresolved,,,,2,0.0,False,Footprint association is ambiguous or alignment-sensitive
+C19,C,181.86,410.12,C19,11,2.99,Unresolved,,,,2,0.0,False,Footprint association is ambiguous or alignment-sensitive
+C20,C,182.31,432.47,C20,11,2.73,Inferred,1235776066,77.7565581,13.0137233,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C21,C,205.25,410.36,C21,12,3.17,Unresolved,,,,1,0.0,False,Footprint association is ambiguous or alignment-sensitive
+C22,C,205.68,388.3,C22,12,2.98,Unresolved,,,,2,0.0,False,Footprint association is ambiguous or alignment-sensitive
+C23,C,205.01,368.74,C23,12,2.68,Unresolved,,,,2,0.0,False,Footprint association is ambiguous or alignment-sensitive
+C24,C,204.64,346.91,C24,12,2.64,Unresolved,,,,2,0.0,False,Footprint association is ambiguous or alignment-sensitive
+C25,C,204.99,326.63,C25,12,2.03,Unresolved,,,,2,0.0,False,Footprint association is ambiguous or alignment-sensitive
+C26,C,204.69,303.95,C26,12,1.32,Unresolved,,,,2,0.25,False,Footprint association is ambiguous or alignment-sensitive
+C27,C,205.14,284.39,C27,12,0.76,Unresolved,,,,2,0.0,False,Footprint association is ambiguous or alignment-sensitive
+C28,C,204.64,259.79,C28,12,1.33,Unresolved,,,,2,0.03,False,Footprint association is ambiguous or alignment-sensitive
+C29,C,244.86,253.99,C29,12,1.57,Inferred,1235776057,77.757489,13.0145099,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C30,C,244.29,277.52,C30,12,0.99,Unresolved,,,,2,1.09,False,Footprint association is ambiguous or alignment-sensitive
+C31,C,245.21,298.19,C31,12,0.68,Unresolved,,,,2,1.0,False,Footprint association is ambiguous or alignment-sensitive
+C32,C,245.42,319.7,C32,12,1.39,Unresolved,,,,2,1.05,False,Footprint association is ambiguous or alignment-sensitive
+C33,C,244.92,340.5,C33,12,2.04,Inferred,1235776052,77.7572214,13.0140275,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C34,C,245.21,364.3,C34,12,2.89,Unresolved,,,,1,0.14,False,Footprint association is ambiguous or alignment-sensitive
+C35,C,268.74,364.6,C35,13,3.6,Unresolved,,,,2,0.68,False,Footprint association is ambiguous or alignment-sensitive
+C36,C,269.13,340.39,C36,13,2.57,Inferred,1235776050,77.7573517,13.0139601,4,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C37,C,269.1,319.29,C37,13,1.78,Unresolved,,,,4,1.12,False,Footprint association is ambiguous or alignment-sensitive
+C38,C,268.76,297.21,C38,13,1.01,Unresolved,,,,4,0.71,False,Footprint association is ambiguous or alignment-sensitive
+C39,C,268.25,276.72,C39,13,0.95,Unresolved,,,,4,1.29,False,Footprint association is ambiguous or alignment-sensitive
+C40,C,268.52,253.49,C40,13,1.53,Inferred,1235776046,77.7576194,13.0144425,4,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C41,C,455.41,235.96,C41,15,1.25,Inferred,1278979433,77.7587674,13.0139179,2,2.1,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C42,C,455.15,258.61,C42,15,1.15,Inferred,1278979432,77.7586875,13.0137859,2,0.09,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C43,C,454.86,279.0,C43,15,1.6,Unresolved,,,,2,2.27,False,Footprint association is ambiguous or alignment-sensitive
+C44,C,454.31,302.37,C44,15,1.84,Unresolved,,,,2,0.66,False,Footprint association is ambiguous or alignment-sensitive
+C45,C,455.04,323.01,C45,15,2.03,Unresolved,,,,2,1.73,False,Footprint association is ambiguous or alignment-sensitive
+C46,C,455.3,344.87,C46,15,2.32,Unresolved,,,,2,0.0,False,Footprint association is ambiguous or alignment-sensitive
+C47,C,455.92,366.1,C47,15,2.66,Unresolved,,,,1,1.22,False,Footprint association is ambiguous or alignment-sensitive
+C48,C,479.9,365.78,C48,16,1.85,Inferred,1278979415,77.7584681,13.0132181,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C49,C,479.7,344.06,C49,16,1.52,Inferred,1278979439,77.7585185,13.0133166,4,0.01,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C50,C,479.05,322.1,C50,16,1.23,Inferred,1278979438,77.7585997,13.0134478,4,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C51,C,478.22,301.44,C51,16,1.0,Inferred,1278979437,77.7586524,13.0135514,4,0.74,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C52,C,479.08,278.99,C52,16,0.81,Inferred,1278979436,77.7587336,13.0136827,4,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C53,C,479.19,258.74,C53,16,1.09,Inferred,1278979435,77.7587848,13.0137767,4,0.05,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C54,C,478.5,235.96,C54,16,1.39,Inferred,1278979434,77.7588659,13.0139079,4,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C55,C,519.7,229.92,C55,16,1.58,Inferred,1278979421,77.7591465,13.0137643,2,0.65,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C56,C,519.12,253.0,C56,16,1.32,Unresolved,,,,2,0.61,False,Footprint association is ambiguous or alignment-sensitive
+C57,C,519.32,273.58,C57,16,1.06,Unresolved,,,,2,1.41,False,Footprint association is ambiguous or alignment-sensitive
+C58,C,519.96,295.46,C58,16,0.76,Unresolved,,,,2,1.56,False,Footprint association is ambiguous or alignment-sensitive
+C59,C,519.44,316.61,C59,16,0.5,Unresolved,,,,2,1.04,False,Footprint association is ambiguous or alignment-sensitive
+C60,C,519.36,338.27,C60,16,0.52,Unresolved,,,,2,1.27,False,Footprint association is ambiguous or alignment-sensitive
+C61,C,519.09,358.44,C61,16,0.63,Inferred,1278979411,77.7587532,13.0130623,2,1.95,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C62,C,519.01,381.34,C62,16,0.85,Unresolved,,,,2,0.11,False,Footprint association is ambiguous or alignment-sensitive
+C63,C,519.26,402.23,C63,16,1.16,Inferred,1278979408,77.7586177,13.0128362,1,1.32,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C64,C,542.47,426.02,C64,17,1.68,Unresolved,,,,1,1.2,False,Footprint association is ambiguous or alignment-sensitive
+C65,C,542.92,402.43,C65,17,1.29,Unresolved,,,,3,0.0,False,Footprint association is ambiguous or alignment-sensitive
+C66,C,543.16,381.49,C66,17,0.92,Unresolved,,,,4,0.19,False,Footprint association is ambiguous or alignment-sensitive
+C67,C,543.57,358.76,C67,17,0.7,Inferred,1278979410,77.7588519,13.0130522,4,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C68,C,542.93,338.69,C68,17,0.6,Unresolved,,,,4,1.53,False,Footprint association is ambiguous or alignment-sensitive
+C69,C,542.84,316.58,C69,17,0.53,Unresolved,,,,4,0.45,False,Footprint association is ambiguous or alignment-sensitive
+C70,C,543.47,295.93,C70,17,0.79,Unresolved,,,,3,1.58,False,Footprint association is ambiguous or alignment-sensitive
+C71,C,543.11,272.86,C71,17,1.08,Inferred,1278979424,77.7591142,13.0135293,4,0.12,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C72,C,542.55,252.48,C72,17,1.33,Unresolved,,,,4,0.79,False,Footprint association is ambiguous or alignment-sensitive
+C73,C,543.05,228.48,C73,17,1.58,Inferred,1278979422,77.7592453,13.0137552,3,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C74,C,584.25,223.04,C74,17,1.54,Inferred,1278979406,77.7595345,13.0135976,2,0.95,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C75,C,584.11,245.91,C75,17,1.32,Unresolved,,,,2,0.66,False,Footprint association is ambiguous or alignment-sensitive
+C76,C,583.76,266.46,C76,17,1.11,Unresolved,,,,2,1.51,False,Footprint association is ambiguous or alignment-sensitive
+C77,C,583.98,288.82,C77,17,0.85,Unresolved,,,,2,1.64,False,Footprint association is ambiguous or alignment-sensitive
+C78,C,583.42,309.52,C78,17,0.76,Unresolved,,,,2,1.34,False,Footprint association is ambiguous or alignment-sensitive
+C79,C,583.12,332.53,C79,17,0.85,Unresolved,,,,2,1.67,False,Footprint association is ambiguous or alignment-sensitive
+C80,C,584.08,353.23,C80,17,0.9,Unresolved,,,,2,1.51,False,Footprint association is ambiguous or alignment-sensitive
+C81,C,583.27,374.93,C81,17,0.98,Inferred,1278979391,77.7590621,13.0127631,2,0.06,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C82,C,583.16,394.87,C82,17,1.37,Inferred,1278979390,77.7590018,13.0126603,2,1.49,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C83,C,583.88,417.66,C83,17,1.84,Inferred,1278979387,77.7589226,13.0125278,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C84,C,583.44,438.53,C84,17,2.23,Inferred,1278979386,77.758872,13.012419,2,2.26,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C85,C,583.83,463.08,C85,17,2.63,Inferred,1278979383,77.7587928,13.0122864,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C86,C,606.95,462.26,C86,18,2.79,Inferred,1278979384,77.7588904,13.0122771,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C87,C,606.92,438.83,C87,18,2.4,Inferred,1278979385,77.7589708,13.0124088,3,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C88,C,607.64,417.35,C88,18,1.99,Inferred,1278979388,77.7590201,13.0125185,4,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C89,C,607.07,395.13,C89,18,1.52,Inferred,1278979389,77.7591006,13.0126503,4,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C90,C,607.28,374.11,C90,18,1.1,Inferred,1278979392,77.7591596,13.0127537,4,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C91,C,607.31,351.97,C91,18,0.88,Inferred,1278979393,77.75924,13.0128854,4,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C92,C,606.93,331.92,C92,18,0.85,Unresolved,,,,4,1.24,False,Footprint association is ambiguous or alignment-sensitive
+C93,C,607.13,309.87,C93,18,0.79,Unresolved,,,,4,0.3,False,Footprint association is ambiguous or alignment-sensitive
+C94,C,607.85,288.94,C94,18,0.81,Unresolved,,,,4,1.59,False,Footprint association is ambiguous or alignment-sensitive
+C95,C,608.22,266.07,C95,18,1.06,Inferred,1278979401,77.7595023,13.0133624,4,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C96,C,608.27,245.61,C96,18,1.26,Unresolved,,,,4,0.65,False,Footprint association is ambiguous or alignment-sensitive
+C97,C,607.24,222.07,C97,18,1.48,Inferred,1278979405,77.7596333,13.0135885,4,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C98,C,644.61,589.29,C98,02,1.25,Inferred,1278979364,77.7586888,13.0114346,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C99,C,645.73,612.89,C99,02,2.16,Unresolved,,,,2,0.0,False,Footprint association is ambiguous or alignment-sensitive
+C100,C,644.12,633.27,C100,02,2.54,Unmatched,,,,1,0.0,False,Candidate competes for a footprint
+C101,C,620.78,634.23,C101,02,1.74,Inferred,1278979366,77.7585109,13.0112879,1,0.21,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C102,C,621.11,612.84,C102,02,2.17,Unmatched,,,,2,4.04,False,Candidate competes for a footprint
+C103,C,621.31,588.17,C103,02,1.77,Inferred,1278979365,77.7586032,13.011464,2,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C104,C,407.52,779.37,C104,06,3.69,Unmatched,,,,0,55.65,True,No admissible candidate
+C105,C,396.75,760.68,C105,06,2.3,Unmatched,,,,0,43.95,True,No admissible candidate
+C106,C,386.54,738.12,C106,06,1.35,Unmatched,,,,0,30.26,True,No admissible candidate
+C107,C,338.33,721.99,C107,06,1.94,Unmatched,,,,0,22.47,True,No admissible candidate
+C108,C,364.76,779.69,C108,06,1.53,Unmatched,,,,0,56.97,True,No admissible candidate
+C109,C,372.99,802.53,C109,06,2.45,Unmatched,,,,0,71.22,True,No admissible candidate
+C110,C,360.24,829.54,C110,06,1.95,Unmatched,,,,0,90.26,True,No admissible candidate
+C111,C,350.34,810.43,C111,07,2.14,Unmatched,,,,0,78.49,True,No admissible candidate
+C112,C,343.9,790.26,C112,07,1.89,Unmatched,,,,0,66.19,True,No admissible candidate
+C113,C,317.01,731.77,C113,07,0.86,Unmatched,,,,0,29.51,True,No admissible candidate
+C114,C,309.65,709.77,C114,07,0.96,Unmatched,,,,0,16.04,True,No admissible candidate
+C115,C,324.97,750.45,C115,07,1.09,Unmatched,,,,0,41.88,True,No admissible candidate
+C116,C,331.5,771.32,C116,07,1.34,Unmatched,,,,0,55.8,True,No admissible candidate
+C117,C,355.71,760.67,C117,06,2.01,Unmatched,,,,0,45.3,True,No admissible candidate
+C118,C,348.83,740.35,C118,06,2.48,Unmatched,,,,0,33.47,True,No admissible candidate
+C119,C,379.76,715.3,C119,06,1.31,Unmatched,,,,0,16.1,True,No admissible candidate
+C120,C,617.47,565.87,C120,02,2.14,Unresolved,,,,1,4.46,False,Footprint association is ambiguous or alignment-sensitive
+C121,C,645.47,566.83,C121,02,1.98,Inferred,1278979361,77.7587257,13.011506,1,0.37,False,One-to-one OSM footprint candidate; identity and entrance unverified
+C122,C,185.29,651.29,C122,08,0.33,Unmatched,,,,0,28.39,True,No admissible candidate
+C123,C,179.38,635.54,C123,08,0.08,Unmatched,,,,0,24.83,True,No admissible candidate
+C124,C,151.0,526.21,C124,Main drive,1.06,Inferred,1431895775,77.7560908,13.0132827,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified
+D1,D,650.42,467.29,D1,18,3.07,Inferred,1278979371,77.7591403,13.0120794,1,0.0,False,One-to-one OSM footprint candidate; identity and entrance unverified

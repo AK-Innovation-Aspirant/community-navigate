@@ -1,0 +1,45 @@
+{
+  "excluded": {
+    "overture: clubhouse overlap": 1,
+    "google: below area/confidence floors": 274,
+    "google: clubhouse overlap": 4
+  },
+  "multiple_candidates": {
+    "osm": 42,
+    "overture": 85,
+    "google": 98
+  },
+  "close_nonoverlapping_pairs": {
+    "osm": 40,
+    "overture": 81,
+    "google": 95
+  },
+  "preferred_status": {
+    "Provisional footprint": 184,
+    "Estimated plot": 60,
+    "Unplaced": 2
+  },
+  "preferred_providers": {
+    "overture": 169,
+    "osm": 15
+  },
+  "rescued_by_probe": [
+    "A2",
+    "A3",
+    "B9"
+  ],
+  "remaining_unplaced": [
+    "A19",
+    "C122"
+  ],
+  "southern_preferred_footprints": 23,
+  "historical_estimated_replaced": 27,
+  "historical_footprint_now_plot": 4,
+  "unplaced_probe_candidates_by_id": {
+    "A2": 5,
+    "A3": 4,
+    "A19": 6,
+    "B9": 5
+  },
+  "filtered_overture_small_detections": 19
+}

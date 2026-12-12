@@ -1,0 +1,34 @@
+Plot methods: {'Road-relative': 239, 'Affine fallback': 2}
+Overall: {'OSM footprint inferred': 158, 'Unresolved': 5, 'Estimated plot': 83}
+Estimated plots available (including beneath matched footprints): 241
+Road labels: 17; source villa-to-road associations: 246
+Candidate approaches: 233; field-verified entrances: 0
+Previous footprint matches: 112
+Retained same footprint: 95
+Changed footprints: 2
+New footprint associations: 61
+Southern lanes: {'Estimated plot': 43, 'Unresolved': 1}
+Validation n=48 (median, RMS, p90, max in metres)
+affine_m: [5.91, 5.89, 7.61, 8.0]
+regional_m: [6.23, 6.15, 6.99, 7.59]
+piecewise_m: [6.52, 6.32, 7.67, 8.9]
+road_m: [5.51, 5.83, 7.31, 13.15]
+Lane 11: n=7, road errors [3.88, 4.09, 5.55, 5.71], side 7/7, inversions 0
+Lane 12: n=2, road errors [5.95, 6.28, 7.55, 7.95], side 2/2, inversions 0
+Lane 13: n=3, road errors [6.3, 6.05, 6.31, 6.31], side 3/3, inversions 0
+Lane 14: n=3, road errors [3.99, 5.49, 7.43, 8.29], side 3/3, inversions 0
+Lane 15: n=3, road errors [7.28, 7.19, 7.37, 7.4], side 3/3, inversions 0
+Lane 16: n=10, road errors [5.97, 6.99, 8.55, 13.15], side 10/10, inversions 0
+Lane 17: n=9, road errors [5.55, 5.37, 6.24, 7.05], side 9/9, inversions 0
+Lane 18: n=11, road errors [5.25, 5.51, 6.91, 6.92], side 11/11, inversions 0
+Road side correct 48/48
+Plots intersect withheld footprint 47/48; contain its centroid 38/48
+Median fraction of each reference footprint covered: 0.52
+Output polygon pairs with overlap >0.05 m²: 0; road/landmark exclusion violations: 0
+Final plot representative points on intended side: 241/241
+Large model disagreement (>12 m from affine): A4, A8, C123
+A2 (Inner radial): Neighbour overlap cannot be resolved without losing most of the plot
+A3 (Inner radial): Neighbour overlap cannot be resolved without losing most of the plot
+A19 (Inner radial): Neighbour overlap cannot be resolved without losing most of the plot
+B9 (Outer radial): Neighbour overlap cannot be resolved without losing most of the plot
+C122 (08): Road, landmark or boundary conflict removes most of the plot

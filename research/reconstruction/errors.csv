@@ -1,0 +1,26 @@
+control,region,inside_training_hull,Affine,Regional,Piecewise
+Lane 11 tip,North,False,1.63,2.02,1.63
+Lane 12 tip,North,True,3.98,3.29,2.52
+Lane 13 tip,North,True,3.59,2.35,1.61
+Lane 14 tip,North,True,1.43,1.43,1.75
+Lane 15 tip,North,True,1.5,0.21,1.06
+Lane 16 tip,North,True,3.0,1.57,1.22
+Lane 17 tip,North,True,2.05,0.29,0.37
+Lane 18 tip,North,False,1.7,0.36,1.7
+Lane 12 junction,North,True,8.51,8.6,9.44
+Lane 14 junction,North,True,7.67,7.65,7.62
+Clubhouse centre,Centre,True,2.11,2.93,3.36
+Lake centre,Centre,True,7.08,8.27,8.55
+West radial crossing,Centre,False,2.09,4.55,2.09
+East radial and main drive,Centre,True,4.87,3.07,2.96
+Entrance barrier pair midpoint,East,False,4.52,2.56,4.52
+Lane 02 west junction,East,True,5.2,3.04,2.37
+Lane 02 east junction,East,True,5.57,3.01,1.86
+Lane 02 east tip,East,False,7.11,8.77,7.11
+Lane 07 north junction,South,True,2.0,2.36,4.17
+Lane 06 north junction,South,True,4.24,4.69,2.69
+Lane 05 north junction,South,True,5.83,7.78,6.36
+Lane 05 southeast bend,South,True,13.72,10.28,5.49
+Lane 06 south junction,South,True,9.85,5.84,5.65
+Lane 07 south junction,South,False,5.08,5.06,5.08
+Lane 08 southwest bend,South,False,12.05,12.87,12.05

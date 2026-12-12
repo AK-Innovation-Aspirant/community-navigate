@@ -1,0 +1,198 @@
+import { useEffect,useRef,useState } from 'react';
+import maplibre from 'maplibre-gl';
+import type {ExpressionSpecification,FilterSpecification,GeoJSONSource,Map as MapInstance} from 'maplibre-gl';
+import type {Feature,FeatureCollection,Position} from 'geojson';
+import type {Community,Coord} from './community.ts';
+import type {Fix} from './positioning.ts';
+import type {Route} from './routing.ts';
+import 'maplibre-gl/dist/maplibre-gl.css';
+
+type Props = { community:Community; selected?:string; route:Route|null; fix?:Fix; course?:number;
+  heading:boolean; arrival?:Coord; onSelect:(id:string)=>void };
+const category:ExpressionSpecification = ['match',['get','category'],'A','#83c9b7','B','#f2c16d','C','#a5bcec','D','#c6a5ed','#dedfd7'];
+function collection(features:Feature[] = []):FeatureCollection { return {type:'FeatureCollection',features}; }
+function point(coordinates:Position, properties:Record<string,unknown> = {}):Feature {
+  return {type:'Feature',geometry:{type:'Point',coordinates},properties};
+}
+function line(coordinates:Position[]):Feature {
+  return {type:'Feature',geometry:{type:'LineString',coordinates},properties:{}};
+}
+function labelPosition(f:Feature):Position | undefined {
+  const shape = f.geometry;
+  if (shape.type === 'Point') return shape.coordinates;
+  const ring = shape.type === 'Polygon' ? shape.coordinates[0]
+    : shape.type === 'MultiPolygon' ? shape.coordinates[0][0] : undefined;
+  if (!ring?.length) return;
+  return [ring.reduce((sum,p)=>sum+p[0],0)/ring.length,ring.reduce((sum,p)=>sum+p[1],0)/ring.length];
+}
+
+function accuracyCircle(fix:Fix):Feature {
+  const [x,y] = fix.coord;
+  const radius = Math.max(1,fix.accuracy);
+  const ring = Array.from({length:49},(_,i)=>{
+    const theta = i/48*Math.PI*2;
+    return [x+radius*Math.cos(theta)/(111320*Math.cos(y*Math.PI/180)),y+radius*Math.sin(theta)/110630];
+  });
+  ring[48] = ring[0];
+  return {type:'Feature',geometry:{type:'Polygon',coordinates:[ring]},properties:{}};
+}
+
+function addLabel(map:MapInstance, label:string, villa:boolean):string {
+  const id = (villa ? 'villa:' : 'feature:')+label;
+  if (map.hasImage(id)) return id;
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d')!;
+  const font = villa ? 'bold 22px system-ui' : 'bold 24px system-ui';
+  ctx.font=font;
+  canvas.width=Math.ceil(ctx.measureText(label).width)+12;
+  canvas.height=36;
+  ctx.font=font;
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  ctx.strokeStyle='#fffcf4';
+  ctx.lineWidth=4;
+  ctx.lineJoin='round';
+  ctx.fillStyle='#18322a';
+  ctx.strokeText(label,canvas.width/2,canvas.height/2);
+  ctx.fillText(label,canvas.width/2,canvas.height/2);
+  map.addImage(id,ctx.getImageData(0,0,canvas.width,canvas.height),{pixelRatio:2});
+  return id;
+}
+
+export default function MapView(props:Props) {
+  const container = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<MapInstance|null>(null);
+  const latest = useRef(props);
+  latest.current=props;
+  const [ready,setReady]=useState(false);
+  const [failed,setFailed]=useState(false);
+  const { community,selected,route,fix,course,heading,arrival } = props;
+
+  const fit = (path?:Coord[]) => {
+    const map=mapRef.current;
+    if (!map) return;
+    const extents = path?.length ? path : community.info.bounds;
+    const bounds = new maplibre.LngLatBounds();
+    extents.forEach(p=>bounds.extend(p));
+    map.fitBounds(bounds,{padding:64,duration:420,maxZoom:19});
+  };
+
+  function update(map:MapInstance, current:Props) {
+    const source = (id:string) => map.getSource<GeoJSONSource>(id);
+    source('route')?.setData(collection(current.route && current.route.coordinates.length > 1 ? [line(current.route.coordinates)] : []));
+    const fixFeatures = current.fix && current.fix.coord.every(Number.isFinite)
+      ? [point(current.fix.coord)] : [];
+    if (fixFeatures.length && current.fix && Number.isFinite(current.fix.accuracy) && current.fix.accuracy > 0) {
+      fixFeatures.unshift(accuracyCircle(current.fix));
+    }
+    source('fix')?.setData(collection(fixFeatures));
+    source('arrival')?.setData(collection(current.arrival ? [point(current.arrival)] : []));
+    if (map.getLayer('selection')) map.setFilter('selection',['==',['get','id'],current.selected ?? '']);
+  }
+
+  useEffect(()=>{
+    if (!container.current) return;
+    let map:MapInstance;
+    setReady(false);
+    setFailed(false);
+    try {
+      map = new maplibre.Map({container:container.current,style:{version:8,sources:{},layers:[
+        {id:'background',type:'background',paint:{'background-color':'#f0eee3'}},
+      ]},bounds:community.info.bounds,fitBoundsOptions:{padding:42},maxZoom:21,minZoom:14,
+        pitchWithRotate:false,dragRotate:false,attributionControl:false,maxPitch:0});
+    } catch {
+      setFailed(true);
+      return;
+    }
+    mapRef.current=map;
+    map.addControl(new maplibre.AttributionControl({compact:true,customAttribution:[
+      '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>',
+      '<a href="https://docs.overturemaps.org/attribution/">Overture Maps Foundation</a>',
+    ]}),'bottom-right');
+    map.once('load',()=>{
+      const display=collection([...community.footprints.features,...community.plots.features]);
+      map.addSource('geo',{type:'geojson',data:community.geography});
+      map.addSource('villas',{type:'geojson',data:display});
+      for (const id of ['route','fix','arrival']) map.addSource(id,{type:'geojson',data:collection()});
+      map.addLayer({id:'grounds',type:'fill',source:'geo',filter:['==',['get','kind'],'boundary'],
+        paint:{'fill-color':'#e1e8d7','fill-outline-color':'#a9b8a3'}});
+      map.addLayer({id:'lake',type:'fill',source:'geo',filter:['==',['get','kind'],'lake'],
+        paint:{'fill-color':'#97cdda','fill-outline-color':'#6ba4b2'}});
+      map.addLayer({id:'club',type:'fill',source:'geo',filter:['==',['get','kind'],'building'],
+        paint:{'fill-color':'#e7a095','fill-outline-color':'#a86c61'}});
+      const roads:FilterSpecification = ['==',['geometry-type'],'LineString'];
+      map.addLayer({id:'road-border',type:'line',source:'geo',filter:roads,
+        layout:{'line-cap':'round','line-join':'round'},
+        paint:{'line-color':'#a1a89a','line-width':['interpolate',['linear'],['zoom'],15,1,19,14]}});
+      map.addLayer({id:'roads',type:'line',source:'geo',filter:roads,
+        layout:{'line-cap':'round','line-join':'round'},
+        paint:{'line-color':'#fffdf5','line-width':['interpolate',['linear'],['zoom'],15,.6,19,11]}});
+      map.addLayer({id:'villa-fill',type:'fill',source:'villas',paint:{'fill-color':category,'fill-opacity':.87}});
+      map.addLayer({id:'villa-edges',type:'line',source:'villas',paint:{'line-color':'#526458','line-opacity':.55,'line-width':.8}});
+      map.addLayer({id:'selection',type:'line',source:'villas',filter:['==',['get','id'],''],
+        paint:{'line-color':'#173d34','line-width':3}});
+      map.addLayer({id:'route-padding',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},
+        paint:{'line-color':'#fff','line-width':9}});
+      map.addLayer({id:'route-line',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},
+        paint:{'line-color':'#3067bf','line-width':5}});
+      map.addLayer({id:'gates',type:'circle',source:'geo',filter:['has','physicalGate'],
+        paint:{'circle-color':'#264638','circle-radius':4,'circle-stroke-color':'#fff','circle-stroke-width':1.4}});
+      const villaLabels=display.features.flatMap(f=>{
+        const coord=labelPosition(f);
+        return coord && f.properties?.id ? [point(coord,{icon:addLabel(map,String(f.properties.id),true)})] : [];
+      });
+      const otherLabels=community.geography.features.flatMap(f=>{
+        if (!f.properties?.label || f.properties.role === 'exit') return [];
+        const coord=labelPosition(f);
+        const label=f.properties.role === 'entry' ? 'Main gate' : String(f.properties.label);
+        return coord ? [point(coord,{icon:addLabel(map,label,false)})] : [];
+      });
+      map.addSource('features-text',{type:'geojson',data:collection(otherLabels)});
+      map.addSource('villa-text',{type:'geojson',data:collection(villaLabels)});
+      map.addLayer({id:'places',type:'symbol',source:'features-text',layout:{'icon-image':['get','icon'],'icon-padding':3}});
+      map.addLayer({id:'villa-labels',type:'symbol',source:'villa-text',minzoom:17,
+        layout:{'icon-image':['get','icon'],'icon-padding':1}});
+      map.addLayer({id:'accuracy',type:'fill',source:'fix',filter:['==',['geometry-type'],'Polygon'],
+        paint:{'fill-color':'#3067bf','fill-opacity':.15,'fill-outline-color':'#3067bf'}});
+      map.addLayer({id:'location',type:'circle',source:'fix',filter:['==',['geometry-type'],'Point'],
+        paint:{'circle-color':'#2863c5','circle-radius':6,'circle-stroke-color':'#fff','circle-stroke-width':2}});
+      map.addLayer({id:'approach',type:'circle',source:'arrival',
+        paint:{'circle-color':'#d28745','circle-radius':6,'circle-stroke-color':'#fff','circle-stroke-width':2}});
+      map.on('click','villa-fill',event=>{
+        const id=event.features?.[0]?.properties?.id;
+        if (id) latest.current.onSelect(String(id));
+      });
+      map.on('mouseenter','villa-fill',()=>{map.getCanvas().style.cursor='pointer';});
+      map.on('mouseleave','villa-fill',()=>{map.getCanvas().style.cursor='';});
+      update(map,latest.current);
+      setReady(true);
+    });
+    map.on('webglcontextlost',()=>{setReady(false);setFailed(true);});
+    const observer=new ResizeObserver(()=>map.resize());
+    observer.observe(container.current);
+    return ()=>{observer.disconnect();map.remove();mapRef.current=null;};
+  },[community]);
+
+  useEffect(()=>{if (ready && mapRef.current) update(mapRef.current,latest.current);},[ready,selected,route,fix,arrival]);
+  useEffect(()=>{if (ready && route) fit(route.coordinates);},[ready,route]);
+  useEffect(()=>{
+    if (ready && heading && fix && course !== undefined) {
+      mapRef.current?.easeTo({center:fix.coord,bearing:course,duration:350});
+    }
+  },[ready,heading,fix,course]);
+  useEffect(()=>{if (!heading) mapRef.current?.rotateTo(0,{duration:240});},[heading]);
+
+  return <section className="map-panel" aria-label="Community map">
+    <div className="map-canvas" ref={container} data-ready={ready}/>
+    {!ready && <div className="map-message">{failed ? 'Interactive map unavailable. You can still use the route steps.' : 'Loading the community map…'}</div>}
+    <div className="map-controls">
+      <button aria-label="Zoom in" onClick={()=>mapRef.current?.zoomIn()} disabled={!ready}>+</button>
+      <button aria-label="Zoom out" onClick={()=>mapRef.current?.zoomOut()} disabled={!ready}>−</button>
+      <button aria-label="Recenter map" onClick={()=>fix ? mapRef.current?.easeTo({center:fix.coord}) : fit()} disabled={!ready}>◎</button>
+      <button aria-label="Fit route" disabled={!ready || !route} onClick={()=>fit(route?.coordinates)}><span className="fit-icon" aria-hidden="true"/></button>
+    </div>
+    <div className="map-key" aria-label="Villa categories">
+      {['A','B','C','D'].map(letter=><span key={letter}><i className={`type-${letter}`}/>{letter}</span>)}
+    </div>
+  </section>;
+}

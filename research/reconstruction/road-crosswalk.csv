@@ -1,0 +1,18 @@
+schematic_road,osm_ways,status,topology_note
+11,759785459 759785460,Candidate,
+12,759785461,Candidate,
+13,759785462,Candidate,
+14,759785468,Candidate,
+15,759785469,Candidate,
+16,759785470,Candidate,
+17,759785471,Candidate,
+18,759785472,Candidate,
+02,719349573 719349572 791378205 791378210,Discrepancy to review,Printed twice. East leg ends in OSM; west leg continues into lane 03.
+03,791378210,Candidate,
+05,791378207 791378206,Discrepancy to review,Short mapped spur east of the main lane requires inspection.
+06,791378208,Candidate,
+07,791378209,Candidate,
+08,791378207,Discrepancy to review,"OSM west segment ends near the southern plots, leaving an apparent gap to the radial road."
+Inner radial,719349575,Candidate,
+Outer radial,759785458 759785464 759785465 759785466 759785467 759785477 759785478 759785479 791378210 1278979349,Candidate,
+Main drive,719349576 719349577 719349578 1278979349,Candidate,

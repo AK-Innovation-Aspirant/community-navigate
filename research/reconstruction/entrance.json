@@ -1,0 +1,27 @@
+{
+  "id": "main-gate",
+  "label": "Main gate",
+  "physical_entrances": 1,
+  "verification": "Confirmed by project owner",
+  "barrier_roles": "Inferred from OSM one-way direction; operation unverified",
+  "barriers": [
+    {
+      "osm_node": "6753244888",
+      "osm_way": "719349578",
+      "candidate_role": "Entry",
+      "coordinates": [
+        77.759538,
+        13.0112977
+      ]
+    },
+    {
+      "osm_node": "11171843916",
+      "osm_way": "719349576",
+      "candidate_role": "Exit",
+      "coordinates": [
+        77.759593,
+        13.0113813
+      ]
+    }
+  ]
+}

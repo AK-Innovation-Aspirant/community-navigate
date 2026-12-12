@@ -1,0 +1,37 @@
+Villa match counts: {'Inferred': 112, 'Unmatched': 47, 'Unresolved': 87}
+Verified villa identities: 0
+Unassigned mapped building rings excluding clubhouse: 89
+Apparent footprint gaps (visual follow-up): B51, B52, B53, B54, B55, B56, B57, B58, B59, B60, B61, B62, B64, B65, B66, B67, B78, B79, B80, B81, B82, B84, B85, B86, C104, C105, C106, C107, C108, C109, C110, C111, C112, C113, C114, C115, C116, C117, C118, C119, C122, C123
+Barrier spacing: 11.0 m
+All    Affine    n=25 RMS   6.0 m  max  13.7 m
+All    Regional  n=25 RMS   5.6 m  max  12.9 m
+All    Piecewise n=25 RMS   5.1 m  max  12.1 m
+North  Affine    n=10 RMS   4.3 m  max   8.5 m
+North  Regional  n=10 RMS   4.0 m  max   8.6 m
+North  Piecewise n=10 RMS   4.1 m  max   9.4 m
+Centre Affine    n= 4 RMS   4.5 m  max   7.1 m
+Centre Regional  n= 4 RMS   5.2 m  max   8.3 m
+Centre Piecewise n= 4 RMS   4.9 m  max   8.6 m
+East   Affine    n= 4 RMS   5.7 m  max   7.1 m
+East   Regional  n= 4 RMS   5.0 m  max   8.8 m
+East   Piecewise n= 4 RMS   4.5 m  max   7.1 m
+South  Affine    n= 7 RMS   8.6 m  max  13.7 m
+South  Regional  n= 7 RMS   7.7 m  max  12.9 m
+South  Piecewise n= 7 RMS   6.5 m  max  12.1 m
+Piecewise holdouts using affine fallback: 7
+Held out entire North: Affine RMS 4.5 m, Regional RMS 5.4 m, Piecewise RMS 4.5 m
+Held out entire Centre: Affine RMS 4.5 m, Regional RMS 5.8 m, Piecewise RMS 7.4 m
+Held out entire East: Affine RMS 6.1 m, Regional RMS 4.2 m, Piecewise RMS 6.1 m
+Held out entire South: Affine RMS 8.1 m, Regional RMS 8.6 m, Piecewise RMS 8.1 m
+Type A: {'Inferred': 22, 'Unmatched': 1, 'Unresolved': 10}
+Type B: {'Inferred': 42, 'Unmatched': 26, 'Unresolved': 20}
+Type C: {'Inferred': 47, 'Unresolved': 57, 'Unmatched': 20}
+Type D: {'Inferred': 1}
+Lane 11 ordering: 15 inferred same-side pairs, 0 inversions []
+Lane 12 ordering: 1 inferred same-side pairs, 0 inversions []
+Lane 13 ordering: 1 inferred same-side pairs, 0 inversions []
+Lane 14 ordering: 3 inferred same-side pairs, 0 inversions []
+Lane 15 ordering: 1 inferred same-side pairs, 0 inversions []
+Lane 16 ordering: 24 inferred same-side pairs, 0 inversions []
+Lane 17 ordering: 18 inferred same-side pairs, 0 inversions []
+Lane 18 ordering: 31 inferred same-side pairs, 0 inversions []

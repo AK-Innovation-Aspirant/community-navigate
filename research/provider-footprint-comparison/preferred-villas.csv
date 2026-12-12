@@ -1,0 +1,247 @@
+id,road,category,status,provider,footprint_id,method,verified,source_id_conflict,blocker,osm_match,overture_match,google_match
+A1,Inner radial,A,Provisional footprint,overture,2dcbd629-ffdb-4799-9def-57f1e41b1103,Sequence match,False,False,,1431895788,2dcbd629-ffdb-4799-9def-57f1e41b1103,7J5V2Q74+8J44
+A2,Inner radial,A,Provisional footprint,overture,7ffad25b-5a01-44ee-922a-f2ee0579a0a4,Unplaced-cell probe,False,False,Neighbour overlap cannot be resolved without losing most of the plot,,,
+A3,Inner radial,A,Provisional footprint,overture,593a8f09-e230-4acc-9503-018102f50a51,Unplaced-cell probe,False,False,Neighbour overlap cannot be resolved without losing most of the plot,,,
+A4,Inner radial,A,Estimated plot,,,,False,False,,,,
+A5,Inner radial,A,Provisional footprint,overture,6c804558-197c-4ba8-8d34-deb93e64406d,Sequence match,False,False,,1431895792,6c804558-197c-4ba8-8d34-deb93e64406d,7J5V2Q74+9W26
+A6,Inner radial,A,Estimated plot,,,,False,False,,,,7J5V2Q75+55VM
+A7,Inner radial,A,Estimated plot,,,,False,False,,,,
+A8,Inner radial,A,Provisional footprint,overture,fba9a514-7140-42a2-8e46-6a0ae6f6e48f,Sequence match,False,False,,1431895786,fba9a514-7140-42a2-8e46-6a0ae6f6e48f,7J5V2Q75+37JX
+A9,Inner radial,A,Provisional footprint,overture,100713b1-d9bd-4c06-8034-de8e970e5a15,Sequence match,False,False,,1431895784,100713b1-d9bd-4c06-8034-de8e970e5a15,7J5V2Q75+2788
+A10,Inner radial,A,Estimated plot,,,,False,False,,,,7J5V2Q65+W7WM
+A11,Inner radial,A,Provisional footprint,overture,34449fc7-84d2-45fe-82af-98456b04b0c0,Sequence match,False,False,,1431895763,34449fc7-84d2-45fe-82af-98456b04b0c0,7J5V2Q65+P3FP
+A12,Inner radial,A,Provisional footprint,overture,7e43994f-ce24-4cc8-a050-a8610032dad0,Sequence match,False,False,,1431895769,7e43994f-ce24-4cc8-a050-a8610032dad0,7J5V2Q64+PX8W
+A13,Inner radial,A,Provisional footprint,overture,b9086ab6-c21f-4448-b31c-c3620dda059f,Sequence match,False,False,,1431895764,b9086ab6-c21f-4448-b31c-c3620dda059f,
+A14,Inner radial,A,Provisional footprint,overture,4a881d02-dae9-43e3-9444-21e756b65f9d,Sequence match,False,False,,1431895770,4a881d02-dae9-43e3-9444-21e756b65f9d,7J5V2Q64+PVJR
+A15,Inner radial,A,Estimated plot,,,,False,False,,,,7J5V2Q64+QQ8W
+A16,Inner radial,A,Provisional footprint,overture,b1255ba4-c2a0-40cf-a2a3-7f6915cdb508,Sequence match,False,False,,1431895771,b1255ba4-c2a0-40cf-a2a3-7f6915cdb508,7J5V2Q64+QPW3
+A17,Inner radial,A,Estimated plot,,,,False,False,,,,7J5V2Q64+RMGG
+A18,Inner radial,A,Provisional footprint,overture,f19e18af-2421-400c-a68d-b53d54344312,Sequence match,False,False,,1431895767,f19e18af-2421-400c-a68d-b53d54344312,7J5V2Q64+WH9Q
+A19,Inner radial,A,Unplaced,,,,False,False,Neighbour overlap cannot be resolved without losing most of the plot,,,
+A20,Inner radial,A,Provisional footprint,overture,23bde9fe-4a54-4a8b-b63a-3f55713ad2fc,Sequence match,False,False,,1431895773,23bde9fe-4a54-4a8b-b63a-3f55713ad2fc,7J5V2Q74+2H82
+A21,18,A,Provisional footprint,osm,1278979372,OSM fallback,False,False,,1278979372,f4c6153f-d7e3-45b6-9991-3db1fe9bcb9e,
+A22,18,A,Provisional footprint,overture,e8e9f461-2ee2-4d82-bdef-1df0910f3973,Sequence match,False,False,,1278979373,e8e9f461-2ee2-4d82-bdef-1df0910f3973,7J5V2Q65+WPF2
+A23,18,A,Provisional footprint,overture,67c96807-c27b-46ca-9d51-a28a8193f05c,Sequence match,False,False,,1278979374,67c96807-c27b-46ca-9d51-a28a8193f05c,7J5V2Q65+XPCH
+A24,18,A,Provisional footprint,overture,aa75d731-ef52-42ba-b03e-514405b9a6ca,Sequence match,False,False,,1278979375,aa75d731-ef52-42ba-b03e-514405b9a6ca,
+A25,18,A,Estimated plot,,,,False,False,,,0aa19011-4aa8-417b-b597-8dafb8287e68,7J5V2Q75+3Q2W
+A26,18,A,Provisional footprint,overture,a0ce73d3-add4-40c4-8c12-9920cffed13a,Sequence match,False,False,,1278979377,a0ce73d3-add4-40c4-8c12-9920cffed13a,7J5V2Q75+4RCR
+A27,18,A,Estimated plot,,,,False,False,,,,7J5V2Q75+5R7F
+A28,18,A,Estimated plot,,,,False,False,,,,
+A29,18,A,Estimated plot,,,,False,False,,,,
+A30,18,A,Provisional footprint,overture,ea46f2ee-e644-43e6-b96f-2d515d27d5d4,Sequence match,False,False,,1278979379,ea46f2ee-e644-43e6-b96f-2d515d27d5d4,
+A31,18,A,Estimated plot,,,,False,False,,,e96eac30-1bdf-43c8-a0df-fd50656b5d26,7J5V2Q75+8W98
+A32,Inner radial,A,Provisional footprint,overture,a93295a3-1ade-44f9-8ae2-0316f7263f77,Sequence match,False,False,,1431895768,a93295a3-1ade-44f9-8ae2-0316f7263f77,7J5V2Q74+3G54
+A33,Inner radial,A,Provisional footprint,overture,14e04fd7-e158-43a3-aa3b-1890d7d99d4c,Sequence match,False,False,,1431895774,14e04fd7-e158-43a3-aa3b-1890d7d99d4c,7J5V2Q74+4HJJ
+B1,Outer radial,B,Provisional footprint,overture,74266c2a-604e-49a6-ac36-e980babb9214,Sequence match,False,False,,1431895799,74266c2a-604e-49a6-ac36-e980babb9214,
+B2,Outer radial,B,Provisional footprint,overture,4d718ecd-20bb-4280-b0ee-6987a730eadd,Sequence match,False,False,,1431895798,4d718ecd-20bb-4280-b0ee-6987a730eadd,7J5V2Q74+9J47
+B3,Outer radial,B,Estimated plot,,,,False,False,,,,7J5V2Q74+8MQC
+B4,Outer radial,B,Provisional footprint,overture,cbd3aa9a-9c56-48a0-8be8-5f3cfbc2fafb,Sequence match,False,False,,1431895797,cbd3aa9a-9c56-48a0-8be8-5f3cfbc2fafb,7J5V2Q74+9MQW
+B5,Outer radial,B,Provisional footprint,overture,aa1f69ff-396b-48a8-8e59-a03528a2df2f,Sequence match,False,False,,1431895795,aa1f69ff-396b-48a8-8e59-a03528a2df2f,7J5V2Q74+CR76
+B6,Outer radial,B,Provisional footprint,overture,1c555310-a0ec-4afc-8a74-7d257116992f,Sequence match,False,False,,1431895794,1c555310-a0ec-4afc-8a74-7d257116992f,7J5V2Q74+CV6G
+B7,Outer radial,B,Provisional footprint,overture,54f6bb55-2b18-4bd6-877e-6dc7d22c3cbc,Sequence match,False,False,,1431895793,54f6bb55-2b18-4bd6-877e-6dc7d22c3cbc,7J5V2Q74+9WV9
+B8,Outer radial,B,Provisional footprint,overture,043eca95-68f9-4ead-864e-fd45bcd502a5,Sequence match,False,False,,1431895787,043eca95-68f9-4ead-864e-fd45bcd502a5,7J5V2Q75+6557
+B9,Outer radial,B,Provisional footprint,overture,a07065f1-4632-4e3e-935e-c52abd94b323,Unplaced-cell probe,False,False,Neighbour overlap cannot be resolved without losing most of the plot,,,
+B10,Outer radial,B,Estimated plot,,,,False,False,,,,
+B11,Outer radial,B,Provisional footprint,overture,fcb5ded1-2593-48dc-8d6c-b3dce7b25066,Sequence match,False,False,,1431895777,fcb5ded1-2593-48dc-8d6c-b3dce7b25066,7J5V2Q75+38JW
+B12,Outer radial,B,Provisional footprint,overture,e7ccea43-945a-4d4d-8400-0236128b2112,Sequence match,False,False,,1431895781,e7ccea43-945a-4d4d-8400-0236128b2112,7J5V2Q75+28W6
+B13,Outer radial,B,Provisional footprint,overture,b51b4bd0-1284-40e8-92e0-7dc836d178c9,Sequence match,False,False,,1431895776,b51b4bd0-1284-40e8-92e0-7dc836d178c9,7J5V2Q65+W8WV
+B14,Outer radial,B,Provisional footprint,overture,9a7f4fb0-e071-41ca-9d97-4c9aa7f59030,Sequence match,False,False,,1431895782,9a7f4fb0-e071-41ca-9d97-4c9aa7f59030,
+B15,Outer radial,B,Estimated plot,,,,False,False,,,,
+B16,Outer radial,B,Provisional footprint,overture,9136940e-e364-4fb8-a357-1156dbf219bb,Sequence match,False,False,,1431895755,9136940e-e364-4fb8-a357-1156dbf219bb,7J5V2Q64+MVQ7
+B17,Outer radial,B,Provisional footprint,overture,72f92f81-5260-46c7-95fe-751c5d8092d2,Sequence match,False,False,,1431895757,72f92f81-5260-46c7-95fe-751c5d8092d2,7J5V2Q64+MRXP
+B18,Outer radial,B,Provisional footprint,overture,15cda502-420c-40e5-a3f8-fc421e3aa2f9,Sequence match,False,False,,1431895754,15cda502-420c-40e5-a3f8-fc421e3aa2f9,7J5V2Q64+PQ8X
+B19,Outer radial,B,Provisional footprint,overture,3a577d7d-73dd-4edd-be0d-9b1439a13e56,Sequence match,False,False,,1431895758,3a577d7d-73dd-4edd-be0d-9b1439a13e56,7J5V2Q64+PPWQ
+B20,Outer radial,B,Provisional footprint,overture,b233a73c-d696-476e-93a2-8f8c924ea538,Sequence match,False,False,,1431895753,b233a73c-d696-476e-93a2-8f8c924ea538,7J5V2Q64+QMGX
+B21,Outer radial,B,Provisional footprint,overture,c8227255-3e97-4d74-9b93-de9989005467,Sequence match,False,False,,1431895759,c8227255-3e97-4d74-9b93-de9989005467,7J5V2Q64+RJ9F
+B22,Outer radial,B,Provisional footprint,overture,4f89db59-1720-4df2-b25e-abd041875128,Sequence match,False,False,,1431895752,4f89db59-1720-4df2-b25e-abd041875128,7J5V2Q64+VJ2J
+B23,Outer radial,B,Provisional footprint,overture,80cf3a89-0620-4d6e-b358-8500e1f9d2d1,Sequence match,False,False,,1431895760,80cf3a89-0620-4d6e-b358-8500e1f9d2d1,7J5V2Q64+WH34
+B24,Outer radial,B,Provisional footprint,overture,0acbefb1-3c34-483d-a391-0e1ee0bb628a,Sequence match,False,False,,1431895751,0acbefb1-3c34-483d-a391-0e1ee0bb628a,7J5V2Q64+XG56
+B25,Outer radial,B,Provisional footprint,overture,93b7ef0d-ea00-47f0-a3cf-d54f401e6971,Sequence match,False,False,,1431895761,93b7ef0d-ea00-47f0-a3cf-d54f401e6971,
+B26,Outer radial,B,Provisional footprint,overture,7dbf404e-897c-4ea9-8861-ae161903b569,Sequence match,False,False,,1431895750,7dbf404e-897c-4ea9-8861-ae161903b569,7J5V2Q74+3G68
+B27,13,B,Estimated plot,,,,False,False,,,,7J5V2Q75+F2MJ
+B28,13,B,Provisional footprint,overture,817406dc-9b70-4924-894d-2a4d287e6122,Sequence match,False,False,,,817406dc-9b70-4924-894d-2a4d287e6122,7J5V2Q75+G2JX
+B29,13,B,Provisional footprint,overture,1ddfe070-d335-4443-9557-ebdb19585669,Sequence match,False,False,,1278979458,1ddfe070-d335-4443-9557-ebdb19585669,
+B30,13,B,Estimated plot,,,,False,False,,,fae79bc1-9cb9-43df-9a04-3527b1f0b2ea,7J5V2Q75+H3XW
+B31,13,B,Provisional footprint,overture,a3cbfd9e-25b0-4227-a677-11b8c62e87b5,Sequence match,False,False,,1278979462,a3cbfd9e-25b0-4227-a677-11b8c62e87b5,7J5V2Q75+M487
+B32,13,B,Provisional footprint,osm,1278979463,OSM fallback,False,False,,1278979463,6e7a5df2-69e4-4415-9c0b-5c33c60f1dda,7J5V2Q75+P5F8
+B33,14,B,Estimated plot,,,,False,False,,,,7J5V2Q75+M58G
+B34,14,B,Provisional footprint,overture,b49251a0-22a0-4d97-8618-32f2aba6aaec,Sequence match,False,False,,1278979454,b49251a0-22a0-4d97-8618-32f2aba6aaec,7J5V2Q75+J5CC
+B35,14,B,Provisional footprint,overture,eb8a2bcd-e7b1-4424-aebb-b090c917d2dc,Sequence match,False,False,,1278979455,eb8a2bcd-e7b1-4424-aebb-b090c917d2dc,7J5V2Q75+H48R
+B36,14,B,Provisional footprint,overture,6489b4f6-29b2-4a53-bc75-72d1e8b48aeb,Sequence match,False,False,,1278979452,6489b4f6-29b2-4a53-bc75-72d1e8b48aeb,7J5V2Q75+G4FW
+B37,14,B,Provisional footprint,overture,9dab3f07-7d51-4f73-8dfb-bed9f72616e9,Sequence match,False,False,,1278979453,9dab3f07-7d51-4f73-8dfb-bed9f72616e9,7J5V2Q75+F3F4
+B38,14,B,Estimated plot,,,,False,False,,,,
+B39,14,B,Estimated plot,,,,False,False,,,,
+B40,14,B,Provisional footprint,osm,1278979440,OSM fallback,False,False,,1278979440,,7J5V2Q75+C55G
+B41,14,B,Provisional footprint,overture,f1e848ca-b51a-44f4-9ed0-5ac551a012e3,Sequence match,False,False,,1278979441,f1e848ca-b51a-44f4-9ed0-5ac551a012e3,7J5V2Q75+F68C
+B42,14,B,Provisional footprint,overture,1f6b9c05-7717-4d7f-92d2-13ce0848d9bf,Sequence match,False,False,,1278979442,1f6b9c05-7717-4d7f-92d2-13ce0848d9bf,7J5V2Q75+G723
+B43,14,B,Provisional footprint,overture,c6641421-de13-42e8-a983-95117f394219,Sequence match,False,False,,1278979443,c6641421-de13-42e8-a983-95117f394219,7J5V2Q75+H78J
+B44,14,B,Estimated plot,,,,False,False,,,,
+B45,15,B,Provisional footprint,overture,e37db862-904d-4cde-a496-31be3476105c,Sequence match,False,False,,1278979446,e37db862-904d-4cde-a496-31be3476105c,7J5V2Q75+H9R3
+B46,15,B,Provisional footprint,overture,10169f99-8135-42c5-9b68-56a632262f9a,Sequence match,False,False,,1278979448,10169f99-8135-42c5-9b68-56a632262f9a,7J5V2Q75+G8W4
+B47,15,B,Provisional footprint,overture,ff70fa73-0a5c-4122-9a6a-0bc453336729,Sequence match,False,False,,1278979449,ff70fa73-0a5c-4122-9a6a-0bc453336729,7J5V2Q75+F7X9
+B48,15,B,Provisional footprint,overture,e6e40888-6f3c-49cf-bed4-01b93cc7a678,Sequence match,False,False,,1278979450,e6e40888-6f3c-49cf-bed4-01b93cc7a678,7J5V2Q75+C7VQ
+B49,15,B,Provisional footprint,overture,c0318be4-43b6-42a5-b2ae-a7c9b56abe63,Sequence match,False,False,,1278979451,c0318be4-43b6-42a5-b2ae-a7c9b56abe63,7J5V2Q75+96XM
+B50,15,B,Estimated plot,,,,False,False,,,,7J5V2Q75+96G9
+B51,08,B,Estimated plot,,,,False,False,,,,
+B52,08,B,Provisional footprint,overture,1aba93ed-f6a6-4c14-8cb2-83a6ab06e604,Sequence match,False,False,,,1aba93ed-f6a6-4c14-8cb2-83a6ab06e604,7J5V2Q64+W938
+B53,08,B,Provisional footprint,overture,3b15a606-8bed-4f2f-89ce-937a7450433c,Sequence match,False,False,,,3b15a606-8bed-4f2f-89ce-937a7450433c,7J5V2Q64+R9H7
+B54,08,B,Estimated plot,,,,False,False,,,b7abe02b-370f-4b3e-8e1c-1fc62dea97d3,
+B55,08,B,Provisional footprint,overture,7e0b9ede-8210-4353-b65b-0d6949afe0a7,Sequence match,False,False,,,7e0b9ede-8210-4353-b65b-0d6949afe0a7,7J5V2Q64+P95V
+B56,08,B,Estimated plot,,,,False,False,,,,
+B57,08,B,Provisional footprint,overture,e74f1f60-ab09-4d36-ad95-01437f2eef7f,Sequence match,False,False,,,e74f1f60-ab09-4d36-ad95-01437f2eef7f,7J5V2Q64+G925
+B58,08,B,Provisional footprint,overture,d976ffa9-eafe-40cf-aec7-d403cf89b969,Sequence match,False,False,,,d976ffa9-eafe-40cf-aec7-d403cf89b969,7J5V2Q64+F9FH
+B59,08,B,Estimated plot,,,,False,False,,,,
+B60,08,B,Provisional footprint,overture,a81e8f08-d346-4ce6-8eec-a0eb49637bc2,Sequence match,False,False,,,a81e8f08-d346-4ce6-8eec-a0eb49637bc2,7J5V2Q64+889V
+B61,07,B,Provisional footprint,overture,cd27e3c2-f527-47cd-af2b-97f9996dd0c2,Sequence match,False,False,,,cd27e3c2-f527-47cd-af2b-97f9996dd0c2,7J5V2Q64+CC8W
+B62,07,B,Provisional footprint,overture,6363600c-92ff-4369-94f8-196e627e84f7,Sequence match,False,False,,,6363600c-92ff-4369-94f8-196e627e84f7,7J5V2Q64+FCPW
+B63,07,B,Estimated plot,,,,False,True,,,,
+B64,07,B,Estimated plot,,,,False,False,,,7e61e9b1-e625-4ccc-9e26-756ae4ce17dc,
+B65,07,B,Provisional footprint,overture,23468844-104d-49a9-9846-72aa30dcd23a,Sequence match,False,False,,,23468844-104d-49a9-9846-72aa30dcd23a,7J5V2Q64+QF23
+B66,07,B,Estimated plot,,,,False,False,,,8d680438-d223-4bb0-8932-70141163314b,
+B67,07,B,Provisional footprint,overture,52860532-cac9-4167-bad0-67ecd6f89670,Sequence match,False,False,,,52860532-cac9-4167-bad0-67ecd6f89670,7J5V2Q64+RFG2
+B68,03,B,Provisional footprint,overture,d70d9ac7-e126-4f6e-b050-2f18795ad837,Sequence match,False,False,,1278979354,d70d9ac7-e126-4f6e-b050-2f18795ad837,7J5V2Q65+P45R
+B69,03,B,Provisional footprint,osm,1278979352,OSM fallback,False,False,,1278979352,739d0717-626e-4be1-b86c-31779c3e3a8c,
+B70,03,B,Provisional footprint,overture,65beb4ca-0ab3-40fd-9a1a-0df9da43bcca,Sequence match,False,False,,1278979360,65beb4ca-0ab3-40fd-9a1a-0df9da43bcca,7J5V2Q65+M65C
+B71,03,B,Provisional footprint,osm,1278979358,OSM fallback,False,False,,1278979358,,
+B72,03,B,Provisional footprint,osm,1278979356,OSM fallback,False,False,,1278979356,0700d877-712e-4943-ab73-9c9d545f221d,7J5V2Q65+J88X
+B73,Main drive,B,Provisional footprint,overture,72a93d0f-dff8-45f7-bfd2-4443ede95555,Sequence match,False,False,,1278979355,72a93d0f-dff8-45f7-bfd2-4443ede95555,7J5V2Q65+M92V
+B74,Main drive,B,Provisional footprint,overture,1be496d3-3ecd-4173-891b-42102162c1c6,Sequence match,False,False,,1278979357,1be496d3-3ecd-4173-891b-42102162c1c6,7J5V2Q65+M8JV
+B75,Main drive,B,Provisional footprint,overture,792d5e8b-aa6d-461e-860c-2bf3c7637986,Sequence match,False,False,,1278979359,792d5e8b-aa6d-461e-860c-2bf3c7637986,7J5V2Q65+P769
+B76,Main drive,B,Provisional footprint,overture,da922949-696e-4945-bfff-a0b5f59b237d,Sequence match,False,False,,1278979351,da922949-696e-4945-bfff-a0b5f59b237d,7J5V2Q65+P6R3
+B77,Main drive,B,Provisional footprint,overture,7bb2718e-9f76-45cd-bd66-7fc595ec831a,Sequence match,False,False,,1278979353,7bb2718e-9f76-45cd-bd66-7fc595ec831a,
+B78,05,B,Provisional footprint,overture,09c9ac19-7038-427b-ab0e-758b47ec8169,Sequence match,False,False,,,09c9ac19-7038-427b-ab0e-758b47ec8169,7J5V2Q64+HWC9
+B79,05,B,Provisional footprint,overture,208f582c-2fd0-4b0b-9df9-b8a28707af8f,Sequence match,False,False,,,208f582c-2fd0-4b0b-9df9-b8a28707af8f,7J5V2Q64+GWVP
+B80,05,B,Estimated plot,,,,False,False,,,,7J5V2Q64+FQRQ
+B81,05,B,Provisional footprint,overture,cb07f75f-0dea-47d9-a4b3-ff99b83945cf,Sequence match,False,False,,,cb07f75f-0dea-47d9-a4b3-ff99b83945cf,7J5V2Q64+HR32
+B82,05,B,Provisional footprint,overture,c557ca0b-12db-4936-b9cc-b52c400413c6,Sequence match,False,False,,,c557ca0b-12db-4936-b9cc-b52c400413c6,
+B83,07,B,Estimated plot,,,,False,True,,,,
+B84,07,B,Provisional footprint,overture,b985b5fd-66cf-40ad-8b9b-a1586dfc5110,Sequence match,False,False,,,b985b5fd-66cf-40ad-8b9b-a1586dfc5110,7J5V2Q64+JCX7
+B85,08,B,Estimated plot,,,,False,False,,,c3c67461-9628-4b93-9619-d603801f46d3,7J5V2Q64+G9MV
+B86,08,B,Provisional footprint,overture,ac72dd7a-80bb-4a64-8411-dde1911e1a7c,Sequence match,False,False,,,ac72dd7a-80bb-4a64-8411-dde1911e1a7c,7J5V2Q64+J9GJ
+B87,Outer radial,B,Provisional footprint,overture,ebc6def0-9cde-4f80-9265-5965b2fa169f,Sequence match,False,False,,1431895762,ebc6def0-9cde-4f80-9265-5965b2fa169f,
+B88,Outer radial,B,Provisional footprint,overture,abc87b69-7831-4f66-83b2-361113fc6cea,Sequence match,False,False,,1431895749,abc87b69-7831-4f66-83b2-361113fc6cea,7J5V2Q74+5GM4
+C1,Outer radial,C,Provisional footprint,overture,57bef870-c772-4565-b54e-cb4e58c35946,Sequence match,False,False,,1235776045,57bef870-c772-4565-b54e-cb4e58c35946,
+C2,Outer radial,C,Provisional footprint,overture,2d8e2013-5909-4a3b-b0e0-21cd2539c80d,Sequence match,False,False,,1235776044,2d8e2013-5909-4a3b-b0e0-21cd2539c80d,7J5V2Q74+CGJ5
+C3,11,C,Provisional footprint,overture,2a2c4772-dab5-4afa-a391-9174a1463fe8,Sequence match,False,False,,1235776075,2a2c4772-dab5-4afa-a391-9174a1463fe8,7J5V2Q74+GGMJ
+C4,11,C,Provisional footprint,overture,cdc638b8-c042-42a9-ba87-b853587430ce,Sequence match,False,False,,1235776077,cdc638b8-c042-42a9-ba87-b853587430ce,7J5V2Q74+HGQF
+C5,11,C,Provisional footprint,overture,3d91f592-9b2a-450b-bc29-44c34176f773,Sequence match,False,False,,1235776076,3d91f592-9b2a-450b-bc29-44c34176f773,7J5V2Q74+JHMQ
+C6,11,C,Provisional footprint,overture,b2ab290e-b9e9-4d8e-81e6-cc33f6dd435d,Sequence match,False,False,,1235776079,b2ab290e-b9e9-4d8e-81e6-cc33f6dd435d,7J5V2Q74+MHQ5
+C7,11,C,Provisional footprint,overture,e92ca92d-df83-4cfa-95e0-8747e46c7f5a,Sequence match,False,False,,1235776078,e92ca92d-df83-4cfa-95e0-8747e46c7f5a,
+C8,11,C,Provisional footprint,overture,614279df-195f-4d8d-865b-9f1a98500170,Sequence match,False,False,,1235776081,614279df-195f-4d8d-865b-9f1a98500170,7J5V2Q74+QJHQ
+C9,11,C,Provisional footprint,overture,507a3fcb-fc67-4b2e-b650-6abd19df4b47,Sequence match,False,False,,1235776080,507a3fcb-fc67-4b2e-b650-6abd19df4b47,
+C10,11,C,Estimated plot,,,,False,False,,,,
+C11,11,C,Provisional footprint,overture,9e656bea-d847-41f5-87d0-ff1031b3e75f,Sequence match,False,False,,1235776083,9e656bea-d847-41f5-87d0-ff1031b3e75f,7J5V2Q74+VPH6
+C12,11,C,Estimated plot,,,,False,False,,,,7J5V2Q74+RRF9
+C13,11,C,Estimated plot,,,,False,False,,,,7J5V2Q74+QQQ7
+C14,11,C,Provisional footprint,overture,a067e3a0-e240-4cd0-a1f1-8832a932decc,Sequence match,False,False,,1235776072,a067e3a0-e240-4cd0-a1f1-8832a932decc,
+C15,11,C,Provisional footprint,overture,ee60ad3d-100f-48b9-aa19-630a857ae483,Sequence match,False,False,,1235776071,ee60ad3d-100f-48b9-aa19-630a857ae483,7J5V2Q74+PQF2
+C16,11,C,Provisional footprint,overture,3d710932-eb22-405d-b781-b459a6d9facd,Sequence match,False,False,,1235776070,3d710932-eb22-405d-b781-b459a6d9facd,
+C17,11,C,Provisional footprint,overture,5cfd49ed-8d2e-4add-8ed9-dd81bfecb88a,Sequence match,False,False,,1235776069,5cfd49ed-8d2e-4add-8ed9-dd81bfecb88a,7J5V2Q74+JPCV
+C18,11,C,Provisional footprint,overture,6226afc0-dc14-472d-9822-b2f445190552,Sequence match,False,False,,1235776068,6226afc0-dc14-472d-9822-b2f445190552,
+C19,11,C,Provisional footprint,overture,cff1cea7-f8b9-4b70-a4ae-6bcccffbc076,Sequence match,False,False,,1235776067,cff1cea7-f8b9-4b70-a4ae-6bcccffbc076,7J5V2Q74+GMJ9
+C20,11,C,Provisional footprint,overture,8bb32637-dbb0-47a6-be1a-dfbdbabd5f2b,Sequence match,False,False,,1235776066,8bb32637-dbb0-47a6-be1a-dfbdbabd5f2b,
+C21,12,C,Estimated plot,,,,False,False,,,,
+C22,12,C,Provisional footprint,overture,99eaf6f7-4fff-4c6b-8e2c-064e806c501e,Sequence match,False,False,,1235776058,99eaf6f7-4fff-4c6b-8e2c-064e806c501e,
+C23,12,C,Provisional footprint,overture,ef626f81-142e-426f-a621-696f734ea5a4,Sequence match,False,False,,1235776059,ef626f81-142e-426f-a621-696f734ea5a4,
+C24,12,C,Provisional footprint,overture,bba86aec-e80d-4f35-be21-cf70b9b07eef,Sequence match,False,False,,1235776060,bba86aec-e80d-4f35-be21-cf70b9b07eef,7J5V2Q74+JP9Q
+C25,12,C,Provisional footprint,overture,bb902ffa-0cf3-4695-9cfb-b3f1adbd82d5,Sequence match,False,False,,1235776061,bb902ffa-0cf3-4695-9cfb-b3f1adbd82d5,7J5V2Q74+MQG4
+C26,12,C,Estimated plot,,,,False,False,,,eb1b0caf-f062-47d8-9b8c-897ce48333fd,
+C27,12,C,Provisional footprint,overture,50e01acc-b2b1-423e-b261-114e31a5fec2,Sequence match,False,False,,1235776063,50e01acc-b2b1-423e-b261-114e31a5fec2,7J5V2Q74+QV73
+C28,12,C,Provisional footprint,overture,3d316339-9f91-4991-99fa-67f6b23f8594,Sequence match,False,False,,1235776065,3d316339-9f91-4991-99fa-67f6b23f8594,7J5V2Q74+RW2V
+C29,12,C,Provisional footprint,overture,a6e0f930-c808-488e-ae1e-6ec5f77eb2c6,Sequence match,False,False,,1235776057,a6e0f930-c808-488e-ae1e-6ec5f77eb2c6,7J5V2Q74+QXVV
+C30,12,C,Estimated plot,,,,False,False,,,,7J5V2Q74+PX6C
+C31,12,C,Estimated plot,,,,False,False,,,,7J5V2Q74+MW3H
+C32,12,C,Estimated plot,,,,False,False,,,,7J5V2Q74+JW66
+C33,12,C,Estimated plot,,,,False,False,,,,7J5V2Q74+HV3V
+C34,12,C,Estimated plot,,,,False,False,,,,
+C35,13,C,Estimated plot,,,,False,False,,,,7J5V2Q74+GWR2
+C36,13,C,Provisional footprint,overture,2a05b96c-2171-4691-b630-527aa7f2812f,Sequence match,False,False,,1235776050,2a05b96c-2171-4691-b630-527aa7f2812f,
+C37,13,C,Provisional footprint,overture,aaddcba5-3df4-4d0e-bc8c-e2a44e01d9da,Sequence match,False,False,,1235776049,aaddcba5-3df4-4d0e-bc8c-e2a44e01d9da,
+C38,13,C,Provisional footprint,overture,81fc2b63-5ccb-4558-a265-b23a1739cb3d,Sequence match,False,False,,1235776048,81fc2b63-5ccb-4558-a265-b23a1739cb3d,7J5V2Q74+MXX6
+C39,13,C,Estimated plot,,,,False,False,,,,
+C40,13,C,Provisional footprint,overture,d53b4177-6e72-4bd1-84ed-5dd6aed71642,Sequence match,False,False,,1235776046,d53b4177-6e72-4bd1-84ed-5dd6aed71642,7J5V2Q75+Q2X7
+C41,15,C,Provisional footprint,osm,1278979433,OSM fallback,False,False,,1278979433,d5df68c4-50a5-41ac-bf15-cae6e5451d6d,7J5V2Q75+HF7W
+C42,15,C,Estimated plot,,,,False,False,,,,7J5V2Q75+GFP6
+C43,15,C,Provisional footprint,overture,a18922f6-e750-4b02-bac7-7013e7acf642,Sequence match,False,False,,,a18922f6-e750-4b02-bac7-7013e7acf642,7J5V2Q75+FCFF
+C44,15,C,Provisional footprint,overture,ccd63522-ae81-48b3-a1bb-96144885f500,Sequence match,False,False,,1278979429,ccd63522-ae81-48b3-a1bb-96144885f500,7J5V2Q75+9CR3
+C45,15,C,Provisional footprint,osm,1278979428,OSM fallback,False,False,,1278979428,8c17344c-7b76-4439-9052-e7fb988c12ca,
+C46,15,C,Provisional footprint,overture,f8dc9ef8-1f23-4b4e-ad95-6f821313b2bf,Sequence match,False,False,,1278979414,f8dc9ef8-1f23-4b4e-ad95-6f821313b2bf,7J5V2Q75+79R6
+C47,15,C,Estimated plot,,,,False,False,,,,
+C48,16,C,Estimated plot,,,,False,False,,,2970c01c-a453-4c42-8c05-a818f4d1f073,
+C49,16,C,Provisional footprint,overture,abc86934-3bb5-4dc9-9d34-d78c85220613,Sequence match,False,False,,1278979439,abc86934-3bb5-4dc9-9d34-d78c85220613,7J5V2Q75+8C6W
+C50,16,C,Provisional footprint,overture,862f226e-9250-4093-863e-aab151e1f6c6,Sequence match,False,False,,1278979438,862f226e-9250-4093-863e-aab151e1f6c6,
+C51,16,C,Provisional footprint,overture,8d6eb70a-f0b3-4527-b794-5a47969a8333,Sequence match,False,False,,1278979437,8d6eb70a-f0b3-4527-b794-5a47969a8333,
+C52,16,C,Provisional footprint,overture,47f157bf-3855-4638-8470-ed0659f6692e,Sequence match,False,False,,1278979436,47f157bf-3855-4638-8470-ed0659f6692e,
+C53,16,C,Provisional footprint,overture,073df3a6-01da-4241-a971-63e379c947d7,Sequence match,False,False,,1278979435,073df3a6-01da-4241-a971-63e379c947d7,
+C54,16,C,Provisional footprint,overture,f359052a-b5e4-45fb-986b-bf26b76f7c00,Sequence match,False,False,,1278979434,f359052a-b5e4-45fb-986b-bf26b76f7c00,
+C55,16,C,Provisional footprint,overture,c9bbe49c-7ba8-4479-b7e0-0b7cbbe7aea7,Sequence match,False,False,,1278979421,c9bbe49c-7ba8-4479-b7e0-0b7cbbe7aea7,
+C56,16,C,Provisional footprint,overture,6e773c32-3cca-4661-b99c-22c26068a532,Sequence match,False,False,,1278979420,6e773c32-3cca-4661-b99c-22c26068a532,7J5V2Q75+CJFM
+C57,16,C,Provisional footprint,osm,1278979419,OSM fallback,False,False,,1278979419,deced165-678c-4c64-95ec-c87884994001,
+C58,16,C,Provisional footprint,overture,53107e39-dd80-44a8-b4f5-a005f50f4e2c,Sequence match,False,False,,1278979418,53107e39-dd80-44a8-b4f5-a005f50f4e2c,
+C59,16,C,Provisional footprint,osm,1278979417,OSM fallback,False,False,,1278979417,,7J5V2Q75+8HCH
+C60,16,C,Provisional footprint,overture,b1ce83c3-5daa-46e5-b364-26154bb7a325,Sequence match,False,False,,1278979416,b1ce83c3-5daa-46e5-b364-26154bb7a325,7J5V2Q75+7GG7
+C61,16,C,Provisional footprint,osm,1278979411,OSM fallback,False,False,,1278979411,,7J5V2Q75+6GCR
+C62,16,C,Estimated plot,,,,False,False,,,,7J5V2Q75+5FFX
+C63,16,C,Estimated plot,,,,False,False,,,,
+C64,17,C,Provisional footprint,overture,96dd12af-1ac9-4ef4-a9de-ef4f0aed7c93,Sequence match,False,False,,1278979409,96dd12af-1ac9-4ef4-a9de-ef4f0aed7c93,
+C65,17,C,Provisional footprint,overture,993b6daf-1616-4f3a-be30-6935d7ab43ae,Sequence match,False,False,,1278979407,993b6daf-1616-4f3a-be30-6935d7ab43ae,7J5V2Q75+4G73
+C66,17,C,Provisional footprint,osm,1278979413,OSM fallback,False,False,,1278979413,,7J5V2Q75+4GPX
+C67,17,C,Provisional footprint,overture,760edae3-1ab3-4466-a6d9-128e3e1a91e8,Sequence match,False,False,,1278979410,760edae3-1ab3-4466-a6d9-128e3e1a91e8,7J5V2Q75+6H3W
+C68,17,C,Provisional footprint,overture,a950224c-8b42-4782-b126-55156207e8c9,Sequence match,False,False,,1278979427,a950224c-8b42-4782-b126-55156207e8c9,7J5V2Q75+6HPX
+C69,17,C,Provisional footprint,overture,53193f8c-383f-4f9f-b629-e90599691b65,Sequence match,False,False,,1278979426,53193f8c-383f-4f9f-b629-e90599691b65,7J5V2Q75+8H97
+C70,17,C,Provisional footprint,overture,3cf36400-0c8a-405e-9f38-08546afb3be9,Sequence match,False,False,,1278979425,3cf36400-0c8a-405e-9f38-08546afb3be9,7J5V2Q75+9J3J
+C71,17,C,Provisional footprint,overture,a9c777d1-ee80-4c3b-a6ab-484f01246687,Sequence match,False,False,,1278979424,a9c777d1-ee80-4c3b-a6ab-484f01246687,
+C72,17,C,Provisional footprint,overture,0106d9aa-614e-41dd-b629-5dbc5e1ef801,Sequence match,False,False,,1278979423,0106d9aa-614e-41dd-b629-5dbc5e1ef801,
+C73,17,C,Provisional footprint,overture,8480f8d3-3681-4a52-8af0-a71fb1fe5e86,Sequence match,False,False,,1278979422,8480f8d3-3681-4a52-8af0-a71fb1fe5e86,7J5V2Q75+CMVP
+C74,17,C,Provisional footprint,osm,1278979406,OSM fallback,False,False,,1278979406,41919154-3fa9-46cb-a18b-5756e1b8adc7,
+C75,17,C,Provisional footprint,overture,fe9e2b4c-3324-48df-92db-8166aa38c110,Sequence match,False,False,,1278979403,fe9e2b4c-3324-48df-92db-8166aa38c110,
+C76,17,C,Provisional footprint,osm,1278979402,OSM fallback,False,False,,1278979402,88d949b9-4fe6-43b7-8fba-ab6dfd2b109b,7J5V2Q75+8PV5
+C77,17,C,Provisional footprint,overture,f5053698-4077-40c4-8f40-255609dc1f49,Sequence match,False,False,,1278979399,f5053698-4077-40c4-8f40-255609dc1f49,7J5V2Q75+8P5J
+C78,17,C,Provisional footprint,overture,aa4ec357-8ea4-4b01-993c-d14dce82d3e5,Sequence match,False,False,,1278979398,aa4ec357-8ea4-4b01-993c-d14dce82d3e5,7J5V2Q75+7P73
+C79,17,C,Provisional footprint,overture,ca41f880-93d1-469f-b1f2-335c200c2a3e,Sequence match,False,False,,1278979395,ca41f880-93d1-469f-b1f2-335c200c2a3e,7J5V2Q75+6M5V
+C80,17,C,Provisional footprint,overture,f50579b9-6d3e-4bee-a4c5-fe447128087a,Sequence match,False,False,,1278979394,f50579b9-6d3e-4bee-a4c5-fe447128087a,7J5V2Q75+5M6Q
+C81,17,C,Provisional footprint,overture,3830e578-b739-4eeb-812d-d3d096c28edf,Sequence match,False,False,,1278979391,3830e578-b739-4eeb-812d-d3d096c28edf,7J5V2Q75+4J7Q
+C82,17,C,Provisional footprint,overture,40058531-aed2-41d3-816c-d8be1ada0c6e,Sequence match,False,False,,1278979390,40058531-aed2-41d3-816c-d8be1ada0c6e,7J5V2Q75+3HHQ
+C83,17,C,Provisional footprint,overture,9bf9fbb3-8664-4ef3-88b0-9c78ad6f9d94,Sequence match,False,False,,1278979387,9bf9fbb3-8664-4ef3-88b0-9c78ad6f9d94,
+C84,17,C,Provisional footprint,overture,467641be-ae56-48f6-a25d-db295e53760e,Sequence match,False,False,,1278979386,467641be-ae56-48f6-a25d-db295e53760e,
+C85,17,C,Provisional footprint,overture,9dbb54ba-f843-4bf9-ae1b-71fa3120a503,Sequence match,False,False,,1278979383,9dbb54ba-f843-4bf9-ae1b-71fa3120a503,7J5V2Q65+WGF4
+C86,18,C,Provisional footprint,overture,0b57e15a-1f4e-43b3-b97f-6c9b4e7a66e4,Sequence match,False,False,,1278979384,0b57e15a-1f4e-43b3-b97f-6c9b4e7a66e4,7J5V2Q65+WH22
+C87,18,C,Provisional footprint,overture,c902e434-deaf-4121-8e25-42520b0cece2,Sequence match,False,False,,1278979385,c902e434-deaf-4121-8e25-42520b0cece2,7J5V2Q65+WHVF
+C88,18,C,Provisional footprint,overture,205e9f42-4641-41fc-bca4-4535342b67ce,Sequence match,False,False,,1278979388,205e9f42-4641-41fc-bca4-4535342b67ce,7J5V2Q65+XJRM
+C89,18,C,Provisional footprint,overture,4a595517-8a39-4d8d-81cd-614045a5f1dd,Sequence match,False,False,,1278979389,4a595517-8a39-4d8d-81cd-614045a5f1dd,7J5V2Q75+3J5C
+C90,18,C,Provisional footprint,overture,315739d4-69d2-4ac2-b406-3d72f73c9400,Sequence match,False,False,,1278979392,315739d4-69d2-4ac2-b406-3d72f73c9400,7J5V2Q75+3MRH
+C91,18,C,Provisional footprint,overture,f74e33eb-0090-4ca1-a224-3a922360d462,Sequence match,False,False,,1278979393,f74e33eb-0090-4ca1-a224-3a922360d462,7J5V2Q75+5M53
+C92,18,C,Provisional footprint,overture,3eb5f726-70e6-41d0-abce-04e29e40218c,Sequence match,False,False,,1278979396,3eb5f726-70e6-41d0-abce-04e29e40218c,7J5V2Q75+5PMV
+C93,18,C,Provisional footprint,overture,1d1027bc-1997-4a39-a480-bdbe65eef806,Sequence match,False,False,,1278979397,1d1027bc-1997-4a39-a480-bdbe65eef806,
+C94,18,C,Estimated plot,,,,False,False,,,,7J5V2Q75+6PXP
+C95,18,C,Provisional footprint,overture,54693422-21b9-405f-b06b-8bab41a0b88e,Sequence match,False,False,,1278979401,54693422-21b9-405f-b06b-8bab41a0b88e,7J5V2Q75+7QV4
+C96,18,C,Provisional footprint,overture,a594f78d-0ba5-435c-90c8-8bb1dadb9c5d,Sequence match,False,False,,1278979404,a594f78d-0ba5-435c-90c8-8bb1dadb9c5d,7J5V2Q75+8RRM
+C97,18,C,Provisional footprint,overture,b31b81b4-a6c4-4ec9-a603-6ad2c0d6235e,Sequence match,False,False,,1278979405,b31b81b4-a6c4-4ec9-a603-6ad2c0d6235e,7J5V2Q75+9RPJ
+C98,02,C,Provisional footprint,overture,da72f76d-15e9-45cc-bc22-4fcc26bc6123,Sequence match,False,False,,1278979364,da72f76d-15e9-45cc-bc22-4fcc26bc6123,7J5V2Q65+HFF5
+C99,02,C,Provisional footprint,overture,22aecf31-70d8-4d7a-abc1-298936be053c,Sequence match,False,False,,,22aecf31-70d8-4d7a-abc1-298936be053c,
+C100,02,C,Provisional footprint,overture,f9b7b685-b27e-47e5-8dd9-ee36368bf8a3,Sequence match,False,False,,1278979363,f9b7b685-b27e-47e5-8dd9-ee36368bf8a3,7J5V2Q65+GC9Q
+C101,02,C,Provisional footprint,osm,1278979366,OSM fallback,False,False,,1278979366,ce0e91cc-a375-4674-849a-eba3e7579293,7J5V2Q65+G895
+C102,02,C,Estimated plot,,,,False,False,,,c673f0d2-d3c6-4890-8a38-6269356d8974,7J5V2Q65+GCJM
+C103,02,C,Provisional footprint,overture,164a6957-a809-4d4c-93d2-fcd483ed411a,Sequence match,False,False,,1278979365,164a6957-a809-4d4c-93d2-fcd483ed411a,7J5V2Q65+HCQF
+C104,06,C,Estimated plot,,,,False,False,,,04795ce4-76d2-4789-9a91-e63fef460746,
+C105,06,C,Provisional footprint,overture,14258054-fd03-4ade-9d77-c99dc3e198c5,Sequence match,False,False,,,14258054-fd03-4ade-9d77-c99dc3e198c5,7J5V2Q64+GPF9
+C106,06,C,Estimated plot,,,,False,False,,,873dfd55-7cba-4155-8b2e-f4741a475800,
+C107,06,C,Provisional footprint,overture,c6c81d25-392a-4a56-bc1a-ca849025b46e,Sequence match,False,False,,,c6c81d25-392a-4a56-bc1a-ca849025b46e,7J5V2Q64+JJW5
+C108,06,C,Estimated plot,,,,False,False,,,,7J5V2Q64+GJP6
+C109,06,C,Provisional footprint,overture,2156f21c-0a8a-4f9a-9633-6600acaf667c,Sequence match,False,False,,,2156f21c-0a8a-4f9a-9633-6600acaf667c,7J5V2Q64+CJMW
+C110,06,C,Provisional footprint,overture,1b91fc60-bda9-4eb0-8e55-076120acc79f,Sequence match,False,False,,,1b91fc60-bda9-4eb0-8e55-076120acc79f,7J5V2Q64+CHJV
+C111,07,C,Provisional footprint,overture,a1bcba42-8c0e-44e6-8afd-a6ac23cb7867,Sequence match,False,False,,,a1bcba42-8c0e-44e6-8afd-a6ac23cb7867,7J5V2Q64+FHR9
+C112,07,C,Estimated plot,,,,False,False,,,,
+C113,07,C,Provisional footprint,overture,a71d1bde-1b5a-45c8-8547-b410b92fe775,Sequence match,False,False,,,a71d1bde-1b5a-45c8-8547-b410b92fe775,7J5V2Q64+MH3G
+C114,07,C,Estimated plot,,,,False,False,,,,7J5V2Q64+PH8C
+C115,07,C,Estimated plot,,,,False,False,,,,
+C116,07,C,Provisional footprint,overture,10787dd1-aea7-40e0-b0bf-18731a6439f5,Sequence match,False,False,,,10787dd1-aea7-40e0-b0bf-18731a6439f5,7J5V2Q64+JH38
+C117,06,C,Estimated plot,,,,False,False,,,a102000c-b60a-4450-a0df-ea61b23f9397,
+C118,06,C,Estimated plot,,,,False,False,,,,7J5V2Q64+JJ4J
+C119,06,C,Estimated plot,,,,False,False,,,,7J5V2Q64+JP84
+C120,02,C,Provisional footprint,overture,dc90e061-ff01-4519-8210-dcfb5e1b962b,Sequence match,False,False,,1278979362,dc90e061-ff01-4519-8210-dcfb5e1b962b,7J5V2Q65+JFM7
+C121,02,C,Provisional footprint,overture,801691fb-86d0-4f3a-a08c-f2fa3b99a80c,Sequence match,False,False,,1278979361,801691fb-86d0-4f3a-a08c-f2fa3b99a80c,7J5V2Q65+JF9Q
+C122,08,C,Unplaced,,,,False,False,"Road, landmark or boundary conflict removes most of the plot",,,
+C123,08,C,Estimated plot,,,,False,False,,,,
+C124,Main drive,C,Provisional footprint,overture,5db7b79f-59dd-482d-90c5-20d9fa7071dd,Sequence match,False,False,,1431895775,5db7b79f-59dd-482d-90c5-20d9fa7071dd,
+D1,18,D,Provisional footprint,overture,26f45a20-945e-47d3-b6e3-54ef78b79a18,Sequence match,False,False,,1278979371,26f45a20-945e-47d3-b6e3-54ef78b79a18,7J5V2Q65+RMF7

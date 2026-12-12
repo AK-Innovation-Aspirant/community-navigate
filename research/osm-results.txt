@@ -1,0 +1,15 @@
+Water 251483868 center [(28.463678169413768, -43.23991088206042)]
+Barrier 6143956948 77.7601343 13.0112435 private inside False in graph False
+Barrier 6753244888 77.7595380 13.0112977 private inside True in graph True
+Barrier 11171843916 77.7595930 13.0113813 private inside True in graph True
+Barrier 11409445539 77.7592486 13.0104619 private inside False in graph False
+Barrier 11409445541 77.7592113 13.0103871 private inside False in graph False
+SHA-256 f0c31fbceb454e76a468faf61e901ef219672f30ba5e70588745816fe95f17a9
+Snapshot elements {'bounds': 1, 'node': 4726, 'way': 459, 'relation': 13}
+Boundary 121107487 2026-09-08T08:50:24Z centroid local metres [(65.74192920082525, -39.56031756221992)] hectares 16.63
+Mapped {'highway=footway': 3, 'highway=residential': 31, 'node:barrier': 2} building rings 202 highway metres inside 4108 road tags {'access=private': 31, 'oneway=yes': 3}
+OSM highway edit years inside [('2024', 11), ('2025', 20), ('2026', 3)] outside (within 55m search) [('2020', 2), ('2023', 9), ('2024', 5), ('2025', 9), ('2026', 2)]
+Directed graph nodes 143 edges 289 weak components [143]
+Nodes reachable from barrier 6753244888 143
+Nodes reachable from barrier 11171843916 2
+Route metres 658.7 nodes ['6753244888', '6753219941', '6753244887', '6753219943', '6753219945', '6753219966', '6753219967', '6753219939', '6753219968', '6753219940', '11873377558', '6753219969', '6753219947', '7097646047', '6753219970', '6753219953', '6753219971', '6758999893', '6753219972', '6753219946', '6753219973', '6753219974', '7097646036', '7097646035', '7097646033', '7097646032', '7398254865']

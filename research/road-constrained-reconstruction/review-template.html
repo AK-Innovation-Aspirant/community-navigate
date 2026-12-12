@@ -1,0 +1,76 @@
+<!doctype html><html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sterling Villa Grande · road-constrained review</title>
+<style>
+body{margin:1rem;font:16px system-ui;background:#fcfbf5;color:#273b31}
+h1{font-size:1.5rem} .layout{display:grid;grid-template-columns:minmax(16rem,21rem) minmax(0,1fr);gap:1rem}
+fieldset{display:grid;gap:.25rem;margin:1rem 0;border:1px solid #86978d}
+#viewport{overflow:auto;max-height:88vh;border:1px solid #86978d}
+svg{width:100%;height:auto;display:block}
+output{display:block;min-height:3rem;margin-top:.5rem}
+input[type=search]{width:9rem} button,input[type=search]{padding:.4rem}
+.selected path,.selected circle{stroke:#af174a;stroke-width:2}
+@media(max-width:750px){.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>Sterling geographic reconstruction review</h1>
+<div class="layout">
+<aside>
+<form id="find"><label for="villa">Find a villa</label><br>
+<input id="villa" type="search" list="options" autocomplete="off"><datalist id="options">{{OPTIONS}}</datalist>
+<button>Find</button></form>
+<output id="result" aria-live="polite">Select a villa to inspect its match and approach status.</output>
+<fieldset><legend>Map layers</legend>{{LAYERS}}</fieldset>
+<p><button id="increase">Zoom in</button> <button id="decrease">Zoom out</button> <button id="reset">Fit map</button></p>
+<p>* Schematic identifier conflict. ¹ Facility location from schematic or inferred from nearby geography.</p>
+<ul>{{CREDITS}}</ul>
+<p>Provenance and licences for all footprint datasets are documented in the <a href="README.md">research notes</a>. No plot or candidate approach is a field-verified entrance.</p>
+</aside>
+<main id="viewport">{{MAP}}</main>
+</div>
+<script type="application/json" id="records">{{DATA}}</script>
+<script>
+const records = new Map(JSON.parse(document.querySelector('#records').textContent).map(v => [v.id,v]));
+const toggles = [...document.querySelectorAll('input[data-layer]')];
+toggles.forEach(box => box.onchange = () => {
+  document.getElementById(box.dataset.layer).style.display = box.checked ? '' : 'none';
+});
+const svg = document.querySelector('svg');
+let scale = 1;
+function zoom(n) {
+  scale = Math.min(6, Math.max(1, n));
+  svg.style.width = scale * 100 + '%';
+}
+document.querySelector('#increase').onclick = () => zoom(scale * 1.3);
+document.querySelector('#decrease').onclick = () => zoom(scale / 1.3);
+document.querySelector('#reset').onclick = () => zoom(1);
+const result = document.querySelector('#result');
+const input = document.querySelector('#villa');
+function show(id) {
+  svg.querySelectorAll('.selected').forEach(node => node.classList.remove('selected'));
+  const record = records.get(id);
+  if (!record) {
+    result.textContent = 'Villa identifier not found in the source register.';
+    return;
+  }
+  input.value = id;
+  const parts = [id, record.road, record.status];
+  if (record.blocker) parts.push(record.blocker);
+  if (record.plot_confidence === 'Large model disagreement') parts.push('Plot estimate is more than 12 m from the affine projection');
+  if (record.source_id_conflict) parts.push('Source identifier conflict');
+  parts.push(record.candidate_approach ? 'Candidate approach available for review' : 'No candidate approach');
+  result.textContent = parts.join(' · ');
+  const layer = record.osm_way ? 'matched' : record.plot_method ? 'plots' : 'unplaced';
+  const box = toggles.find(toggle => toggle.dataset.layer === layer);
+  box.checked = true;
+  box.onchange();
+  const target = document.querySelector('#'+layer+' [data-villa="'+id+'"]');
+  target.classList.add('selected');
+  target.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+document.querySelector('#find').onsubmit = event => { event.preventDefault(); show(input.value.trim().toUpperCase()); };
+svg.onclick = event => { const target = event.target.closest('[data-villa]'); if (target) show(target.dataset.villa); };
+</script>
+</body></html>
