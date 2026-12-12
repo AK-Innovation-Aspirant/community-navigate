@@ -1,1 +1,1 @@
-declare const __DEFAULT_COMMUNITY__: string;
+declare const __COMMUNITIES__: readonly { id: string; name: string; locality?: string }[];

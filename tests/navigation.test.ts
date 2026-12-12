@@ -51,11 +51,11 @@ test('each published Sterling approach is reachable and the route ends on its co
 });
 
 test('community routes resolve under the Pages base and local development root',()=>{
-  assert.equal(resolveCommunitySlug('/community-navigate/','/community-navigate/','default-village'),'default-village');
-  assert.equal(resolveCommunitySlug('/community-navigate/future-community/','/community-navigate/','default-village'),'future-community');
-  assert.equal(resolveCommunitySlug('/future-community','/','default-village'),'future-community');
-  assert.equal(resolveCommunitySlug('/community-navigate-other/future-community/','/community-navigate/','default-village'),'');
-  assert.equal(resolveCommunitySlug('/community-navigate/a/b/','/community-navigate/','default-village'),'');
+  assert.equal(resolveCommunitySlug('/community-navigate/','/community-navigate/'),null);
+  assert.equal(resolveCommunitySlug('/community-navigate/future-community/','/community-navigate/'),'future-community');
+  assert.equal(resolveCommunitySlug('/future-community','/'),'future-community');
+  assert.equal(resolveCommunitySlug('/community-navigate-other/future-community/','/community-navigate/'),'');
+  assert.equal(resolveCommunitySlug('/community-navigate/a/b/','/community-navigate/'),'');
 });
 
 test('villa search finds exact, formatted and unresolved villa IDs',()=>{

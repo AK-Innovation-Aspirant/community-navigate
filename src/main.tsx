@@ -10,17 +10,40 @@ import './style.css';
 const MapView=lazy(()=>import('./MapView.tsx'));
 
 function Application() {
+  const base = import.meta.env.BASE_URL;
+  const slug = resolveCommunitySlug(window.location.pathname, base);
+  if (slug !== null) return <CommunityNavigation slug={slug} base={base}/>;
+
+  return <main className="community-directory">
+    <header>
+      <span className="brand-mark" aria-hidden="true">↗</span>
+      <h1>Community Navigate</h1>
+    </header>
+    <h2>Available communities</h2>
+    {__COMMUNITIES__.length ? <ul className="community-list">
+      {__COMMUNITIES__.map(community => <li key={community.id}>
+        <a href={`${base}${community.id}/`}>
+          <span>
+            <strong>{community.name}</strong>
+            {community.locality && <small>{community.locality}</small>}
+          </span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </li>)}
+    </ul> : <p>No communities available.</p>}
+  </main>;
+}
+
+function CommunityNavigation({slug,base}:{slug:string; base:string}) {
   const [community,setCommunity] = useState<Community>();
   const [error,setError] = useState('');
   useEffect(()=>{
-    const base=import.meta.env.BASE_URL;
-    const slug=resolveCommunitySlug(window.location.pathname,base,__DEFAULT_COMMUNITY__);
     const request=new AbortController();
     loadCommunity(slug,base,request.signal).then(setCommunity).catch(error=>{
       if (!request.signal.aborted) setError(String(error.message));
     });
     return ()=>request.abort();
-  },[]);
+  },[slug,base]);
   if (!community) return <main className="loading"><strong>Community Navigate</strong><p role={error?'alert':undefined}>
     {error || 'Loading community map…'}</p></main>;
   return <NavigationPage community={community}/>;

@@ -1,16 +1,26 @@
 import {test,expect} from '@playwright/test';
 
-test('production homepage and deep link load static community data',async({page,request})=>{
+test('production homepage lists communities and opens a refreshable navigation page',async({page,request})=>{
   const root='/community-navigate/';
   const community=root+'sterling-villa-grande/';
   const manifest=root+'communities/sterling-villa-grande/';
-  for (const url of [root, community]) {
-    const response=await page.goto(url);
-    expect(response?.ok()).toBeTruthy();
-    await expect(page.getByRole('heading',{name:'Sterling Villa Grande'})).toBeVisible();
-  }
+  const packageRequests:string[]=[];
+  page.on('request',req=>{
+    if (new URL(req.url()).pathname.startsWith(manifest)) packageRequests.push(req.url());
+  });
+  expect((await page.goto(root))?.ok()).toBeTruthy();
+  await expect(page.getByRole('heading',{name:'Community Navigate',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Available communities'})).toBeVisible();
+  await expect(page.getByRole('combobox',{name:'Destination'})).toHaveCount(0);
   expect((await page.reload())?.ok()).toBeTruthy();
+  const link=page.getByRole('link',{name:/Sterling Villa Grande/});
+  await expect(link).toHaveAttribute('href',community);
+  expect(packageRequests).toEqual([]);
+  await link.click();
   await expect(page.getByRole('heading',{name:'Sterling Villa Grande'})).toBeVisible();
+  expect(new URL(page.url()).pathname).toBe(community);
+  expect((await page.reload())?.ok()).toBeTruthy();
+  await expect(page.getByRole('combobox',{name:'Destination'})).toBeVisible();
   expect((await request.get(root+'missing-community/')).status()).toBe(404);
   expect((await (await request.get(manifest+'community.json')).json()).id).toBe('sterling-villa-grande');
   const map=await request.get(manifest+'map.geojson');

@@ -30,7 +30,7 @@ npm run dev
 
 If a WSL terminal has not initialized Conda's shell support, first run `source "$(conda info --base)/etc/profile.d/conda.sh"`.
 
-Open [the Sterling community URL](http://localhost:5173/sterling-villa-grande/). The root loads the default community. The app sends no GPS requests to a mapping provider. Location is used in memory while live navigation is running and cleared when you stop or switch destinations. It is paused while the page is hidden.
+Open [the Sterling community URL](http://localhost:5173/sterling-villa-grande/). The root lists available communities. The app sends no GPS requests to a mapping provider. Location is used in memory while live navigation is running and cleared when you stop or switch destinations. It is paused while the page is hidden.
 
 To regenerate the geographic package, use the same activated environment:
 
@@ -63,7 +63,7 @@ Each version-1 package under `public/communities/<id>/` consists of:
 
 An optional `signage` array supports a stable ID, coordinates, road or junction reference, displayed destination labels or ranges, direction, photograph reference and verification status. Sterling’s array is empty. No signs were invented. Candidate points were checked against the current geometry for eligible road segment, road side, offset and reachability. Sterling has 246 searchable IDs, 184 provisional footprint associations, 60 plot fallbacks and 232 admitted-visitor approach previews. A19 and C122 remain unplaced. B63/B83 are searchable, but the layout conflict prevents routing. There are zero field-verified villa entrances.
 
-Add a community by writing another version-1 package at `public/communities/<slug>/`. Its manifest ID must equal the directory name. Development URLs use `/<slug>/` and GitHub Pages uses `/community-navigate/<slug>/`. Vite generates a static entry page for each package. The homepage uses the alphabetically first community unless `VITE_DEFAULT_COMMUNITY` selects another package at build time.
+Add a community by writing another version-1 package at `public/communities/<slug>/`. Its manifest ID must equal the directory name. Development URLs use `/<slug>/` and GitHub Pages uses `/community-navigate/<slug>/`. Vite generates a static entry page for each package. The homepage lists the community names found in the package manifests at build time.
 
 ## Validation and deployment
 

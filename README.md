@@ -13,7 +13,7 @@ npm ci --include=dev                    # first install or lockfile change
 npm run dev
 ```
 
-Open [the local Sterling map](http://localhost:5173/sterling-villa-grande/). Live GPS uses browser permission and requires HTTPS or localhost. See [setup and validation](docs/navigation-poc.md) and the [field-testing checklist](docs/field-testing.md).
+Open [the local community directory](http://localhost:5173/) or go directly to [the Sterling map](http://localhost:5173/sterling-villa-grande/). Live GPS uses browser permission and requires HTTPS or localhost. See [setup and validation](docs/navigation-poc.md) and the [field-testing checklist](docs/field-testing.md).
 
 ## Architecture and data
 

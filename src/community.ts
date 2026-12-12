@@ -26,10 +26,10 @@ export function searchVillas(villas: Villa[], query: string, limit = 8) {
     a.id.localeCompare(b.id, 'en', {numeric:true})).slice(0,limit);
 }
 
-export function resolveCommunitySlug(pathname: string, base: string, defaultSlug: string) {
+export function resolveCommunitySlug(pathname: string, base: string) {
   const path = pathname.replace(/\/$/, '');
   const prefix = base.replace(/\/$/, '');
-  if (path === prefix) return defaultSlug;
+  if (path === prefix) return null;
   if (!path.startsWith(prefix + '/')) return '';
   const slug = path.slice(prefix.length + 1);
   return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ? slug : '';

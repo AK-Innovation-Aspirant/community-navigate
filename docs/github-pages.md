@@ -8,7 +8,7 @@ The production build uses the project base path `/community-navigate/`. It gener
 | Sterling | [ak-innovation-aspirant.github.io/community-navigate/sterling-villa-grande/](https://ak-innovation-aspirant.github.io/community-navigate/sterling-villa-grande/) |
 | Future communities | `/community-navigate/<community-slug>/` |
 
-Adding a package generates its entry page on the next build. The optional build-time `VITE_DEFAULT_COMMUNITY` selects the homepage package. Without it, the alphabetically first package is used.
+Adding a package generates its entry page on the next build. The homepage lists the community names found in the package manifests at build time.
 
 ## Review before publishing
 

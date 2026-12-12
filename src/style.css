@@ -87,3 +87,12 @@ summary{cursor:pointer;font-weight:700;color:#2e5144}
  .map-controls{top:10px;right:10px}
  .map-key{bottom:37px;left:10px}
 }
+
+.community-directory{width:min(100%,600px);margin:0 auto;padding:clamp(24px,8vw,64px) 20px}
+.community-directory header{display:flex;align-items:center;gap:12px;margin-bottom:32px}
+.community-directory h1{margin:0}
+.community-directory h2{margin-bottom:12px}
+.community-list{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.community-list a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:14px 16px;border:1px solid #c5d0bf;border-radius:10px;background:#fffdf5;text-decoration:none}
+.community-list a:hover{background:#e8eedf}
+.community-list small{display:block;margin-top:2px;color:#587065}
