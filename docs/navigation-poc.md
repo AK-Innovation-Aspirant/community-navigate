@@ -65,17 +65,30 @@ An optional `signage` array supports a stable ID, coordinates, road or junction 
 
 Add a community by writing another version-1 package at `public/communities/<slug>/`. Its manifest ID must equal the directory name. Development URLs use `/<slug>/` and GitHub Pages uses `/community-navigate/<slug>/`. Vite generates a static entry page for each package. The homepage lists the community names found in the package manifests at build time.
 
+## Sterling route eligibility audit
+
+All 232 villas with a published provisional approach produce a route from the main gate using the admitted-visitor road profile. The remaining 14 are searchable and have no published approach.
+
+| Reason | Villas |
+| --- | --- |
+| No inherited candidate point for the current export | A2, A3, A7, B9, B67, C21, C123, C124, D1 |
+| Inherited approach fails the current export checks | A4 |
+| Villa position unresolved | A19, C122 |
+| Conflicting source labels | B63, B83 |
+
+D1 has a provisional Overture footprint assigned to Lane 18. The original reconstruction placed its candidate chainage at −1.58 m relative to the start of the mapped lane, outside the interval that produces an approach point. The preferred footprint spans the lane start when projected along the road, so it cannot establish a visitor entrance by itself. The admitted, bidirectional Lane 18 edge `759785472:6` already carries routes to A21, A22 and C86. D1 needs confirmation of the roadside approach before it can be routed.
+
 ## Validation and deployment
 
 ```sh
 npm test
-npx playwright install chromium
+npx playwright install chromium webkit
 npm run test:mobile
 npm run build
 npm run preview
 ```
 
-Unit and integration tests cover dataset integrity, all Sterling route endpoints, admitted access, one-way routing, villa search, simulated arrivals, jumps, ambiguous locations and deviation-triggered reroutes. The browser suite uses phone-sized Chromium viewports and exercises direct URLs, rendering, Enter and suggestion-based search, gate preview without GPS, denial, poor accuracy, an off-gate start, rerouting, ending navigation and developer simulation. It does not validate handset sensors or physical road conditions.
+Unit and integration tests cover dataset integrity, all Sterling route endpoints, admitted access, one-way routing, villa search, simulated arrivals, jumps, ambiguous locations and deviation-triggered reroutes. The browser suite uses two phone-sized Chromium viewports and Playwright WebKit with an iPhone 13 profile and exercises direct URLs, rendering, Enter and touch-based search including focus loss before a tap, gate preview without GPS, denial, poor accuracy, an off-gate start, rerouting, ending navigation and developer simulation. It does not validate handset sensors or physical road conditions.
 
 Production preview uses `http://localhost:4173/community-navigate/`, with community pages at `/community-navigate/<slug>/`. The production preview has SPA fallback disabled to exercise the generated directory index pages. See [the deployment guide](github-pages.md) for publication steps, the data review and the exact QR command.
 

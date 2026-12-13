@@ -184,3 +184,39 @@ test('live arrival reports proximity and stops watching',async({page})=>{
   await expect(page.getByRole('status')).toHaveText("You're near your destination.");
   await expect(page.locator('html')).toHaveAttribute('data-clear-count','1');
 });
+
+test('villa suggestions select by touch and after input focus is lost',async({page})=>{
+  await page.goto(communityPath);
+  const input=page.getByRole('combobox',{name:'Destination'});
+  const suggest=()=>page.getByRole('option',{name:/B73/});
+  const expectPreview=async()=>{
+    await expect(page.getByRole('heading',{name:'Villa B73'})).toBeVisible();
+    await expect(page.locator('.distance strong')).toHaveText('128 m');
+    await expect(page.getByRole('button',{name:'Fit route'})).toBeEnabled();
+    await expect(page.getByRole('listbox')).toHaveCount(0);
+    await expect(input).not.toBeFocused();
+  };
+  await input.fill('B73');
+  await suggest().tap();
+  await expectPreview();
+  await page.getByRole('button',{name:'Clear destination'}).tap();
+  await input.fill('B73');
+  // An iOS keyboard may dismiss and blur the input before the tap activates.
+  await input.blur();
+  await suggest().tap();
+  await expectPreview();
+});
+
+test('D1 is selectable but an earlier route is cleared because its approach is unconfirmed',async({page})=>{
+  await page.goto(communityPath);
+  const input=page.getByRole('combobox',{name:'Destination'});
+  await input.fill('A21');
+  await input.press('Enter');
+  await expect(page.locator('.distance strong')).toHaveText('281 m');
+  await input.fill('D1');
+  await page.getByRole('option',{name:/D1/}).tap();
+  await expect(page.getByRole('heading',{name:'Villa D1'})).toBeVisible();
+  await expect(page.getByText('No reviewed road approach is available.')).toBeVisible();
+  await expect(page.getByRole('button',{name:'Start navigation'})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Fit route'})).toBeDisabled();
+});

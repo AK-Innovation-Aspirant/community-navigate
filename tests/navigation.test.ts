@@ -151,3 +151,19 @@ test('live acquisition waits for a usable fix and starts the route at the matche
   assert.equal(session.nav?.route.length,50);
   assert.deepEqual(session.nav?.route.coordinates[0],xy(20,0));
 });
+
+test('routing audit accounts for all 246 villas and retains D1 as an unrouted Lane 18 footprint',()=>{
+  const unrouted=community.villas.filter(v=>!v.approach);
+  assert.deepEqual(unrouted.map(v=>v.id),[
+    'A2','A3','A4','A7','A19','B9','B63','B67','B83','C21','C122','C123','C124','D1',
+  ]);
+  assert.equal(approaches.length,232);
+  const d1=unrouted.find(v=>v.id==='D1')!;
+  assert.equal(d1.road,'18');
+  assert.equal(d1.category,'D');
+  assert.ok(read<FeatureCollection>('footprints.geojson').features.some(f=>f.properties?.id==='D1'));
+  assert.ok(!approaches.some(f=>f.properties.id==='D1'));
+  const a21=approaches.find(f=>f.properties.id==='A21')!.properties;
+  assert.equal(a21.edge,'759785472:6');
+  assert.ok(calculateRoute(sterling,community.entranceNode,a21,true));
+});

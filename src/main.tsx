@@ -62,6 +62,7 @@ function NavigationPage({community}:{community:Community}) {
   const [activeOption,setActiveOption]=useState(-1);
   const [mode,setMode]=useState<'idle'|'live'|'simulate'>('idle');
   const searchInput=useRef<HTMLInputElement>(null);
+  const searchForm=useRef<HTMLFormElement>(null);
   const [heading,setHeading]=useState(false);
   const [session,setSession]=useState<Session>({});
   const {nav}=session;
@@ -75,6 +76,15 @@ function NavigationPage({community}:{community:Community}) {
   const arrivalCoord=useMemo(()=>edge && arrival ? interpolate(network.nodes[edge.a],network.nodes[edge.b],arrival.fraction)
     : undefined,[edge,arrival,network]);
   const results=useMemo(()=>searchVillas(info.villas,query),[info.villas,query]);
+
+  useEffect(()=>{
+    if (!searchOpen) return;
+    function closeOutside(event:PointerEvent) {
+      if (event.target instanceof Node && !searchForm.current?.contains(event.target)) setSearchOpen(false);
+    }
+    document.addEventListener('pointerdown',closeOutside,true);
+    return ()=>document.removeEventListener('pointerdown',closeOutside,true);
+  },[searchOpen]);
 
   const stop=useCallback(()=>{
     setMode('idle');
@@ -187,7 +197,10 @@ function NavigationPage({community}:{community:Community}) {
         <div className="place">
           <h1>{info.name}</h1>
         </div>
-        <form className="search" onSubmit={event=>{
+        <form ref={searchForm} className="search" onBlur={event=>{
+          // Safari can blur the field without a new focus target before activating a suggestion.
+          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setSearchOpen(false);
+        }} onSubmit={event=>{
           event.preventDefault();
           const option=results[activeOption] ?? results[0];
           if (option && query.trim()) select(option);
@@ -197,7 +210,7 @@ function NavigationPage({community}:{community:Community}) {
             <input ref={searchInput} id="villa-query" placeholder="Search by villa number" value={query} autoComplete="off"
               role="combobox" aria-autocomplete="list" aria-expanded={searchOpen}
               aria-controls={searchOpen ? "villa-options" : undefined} aria-activedescendant={searchOpen && activeOption>=0 ? `villa-option-${activeOption}` : undefined}
-              onFocus={()=>setSearchOpen(true)} onBlur={()=>setSearchOpen(false)}
+              onFocus={()=>setSearchOpen(true)}
               onChange={e=>{setQuery(e.target.value);setSearchOpen(true);setActiveOption(-1);}}
               onKeyDown={e=>{
                 if (e.key==='Escape') {setSearchOpen(false);setActiveOption(-1);}
@@ -211,10 +224,12 @@ function NavigationPage({community}:{community:Community}) {
             }}>×</button>}
           </div>
           {searchOpen && <ul id="villa-options" className="search-results" role="listbox" aria-label="Villa suggestions">
-            {results.length ? results.map((villa,i)=><li key={villa.id} id={`villa-option-${i}`} role="option"
-              aria-selected={i===activeOption} onPointerDown={e=>e.preventDefault()} onClick={()=>select(villa)}>
-              <span><i className={`type-${villa.category}`}/><strong>{villa.id}</strong></span>
-              <small>{readableRoad(villa.road)}</small>
+            {results.length ? results.map((villa,i)=><li key={villa.id} role="presentation">
+              <button type="button" tabIndex={-1} id={`villa-option-${i}`} role="option"
+                aria-selected={i===activeOption} onClick={()=>select(villa)}>
+                <span><i className={`type-${villa.category}`}/><strong>{villa.id}</strong></span>
+                <small>{readableRoad(villa.road)}</small>
+              </button>
             </li>) : <li className="no-results">No villas match that number.</li>}
           </ul>}
         </form>
@@ -229,7 +244,10 @@ function NavigationPage({community}:{community:Community}) {
               <small>{nav ? 'remaining' : 'from main gate'}</small>
             </div>}
           </div>
-          {!preview && <p className="notice">Navigation unavailable for this villa.</p>}
+          {!preview && <div className="notice" role="status">
+              <strong>Navigation unavailable for this villa.</strong>
+              {destination.reason && <p>{destination.reason}</p>}
+            </div>}
           {preview && arrival?.status!=='verified' && <p className="tip">Approximate approach. Confirm the villa on arrival.</p>}
           {preview && mode==='idle' && <>
             <button className="primary" onClick={()=>start('live')}>Start navigation <span aria-hidden="true">↗</span></button>

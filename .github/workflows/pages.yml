@@ -25,7 +25,7 @@ jobs:
           cache: npm
       - run: npm ci --include=dev
       - run: npm test
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
       - name: Build production site
         run: npm run build
       - name: Test production site on mobile viewports
