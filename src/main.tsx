@@ -248,6 +248,7 @@ function NavigationPage({community}:{community:Community}) {
               <strong>Navigation unavailable for this villa.</strong>
               {destination.reason && <p>{destination.reason}</p>}
             </div>}
+          {preview && arrival?.numbering?.status==='inferred' && <p className="tip">Villa numbering inferred from the layout. Check the door number.</p>}
           {preview && arrival?.status!=='verified' && <p className="tip">Approximate approach. Confirm the villa on arrival.</p>}
           {preview && mode==='idle' && <>
             <button className="primary" onClick={()=>start('live')}>Start navigation <span aria-hidden="true">↗</span></button>

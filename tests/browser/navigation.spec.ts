@@ -207,16 +207,32 @@ test('villa suggestions select by touch and after input focus is lost',async({pa
   await expectPreview();
 });
 
-test('D1 is selectable but an earlier route is cleared because its approach is unconfirmed',async({page})=>{
+test('D1 previews a provisional Lane 18 route and selecting A4 clears it',async({page})=>{
   await page.goto(communityPath);
   const input=page.getByRole('combobox',{name:'Destination'});
-  await input.fill('A21');
-  await input.press('Enter');
-  await expect(page.locator('.distance strong')).toHaveText('281 m');
   await input.fill('D1');
   await page.getByRole('option',{name:/D1/}).tap();
   await expect(page.getByRole('heading',{name:'Villa D1'})).toBeVisible();
-  await expect(page.getByText('No reviewed road approach is available.')).toBeVisible();
+  await expect(page.locator('.distance strong')).toHaveText('266 m');
+  await expect(page.getByText('Approximate approach. Confirm the villa on arrival.')).toBeVisible();
+  await expect(page.getByRole('button',{name:'Fit route'})).toBeEnabled();
+  await input.fill('A4');
+  await page.getByRole('option',{name:/^A4\b/}).tap();
+  await expect(page.getByRole('heading',{name:'Villa A4'})).toBeVisible();
+  await expect(page.getByText('The inherited approach does not fit the current road and villa geometry.')).toBeVisible();
   await expect(page.getByRole('button',{name:'Start navigation'})).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Fit route'})).toBeDisabled();
+});
+
+test('Lane 07 inferred numbers have distinct provisional routes and a warning',async({page})=>{
+  await page.goto(communityPath);
+  const input=page.getByRole('combobox',{name:'Destination'});
+  for (const [villa,distance] of [['B63','520 m'],['B83','505 m']]) {
+    await input.fill(villa);
+    await input.press('Enter');
+    await expect(page.getByRole('heading',{name:`Villa ${villa}`})).toBeVisible();
+    await expect(page.locator('.distance strong')).toHaveText(distance);
+    await expect(page.getByText('Villa numbering inferred from the layout. Check the door number.')).toBeVisible();
+    await expect(page.getByRole('button',{name:'Fit route'})).toBeEnabled();
+  }
 });

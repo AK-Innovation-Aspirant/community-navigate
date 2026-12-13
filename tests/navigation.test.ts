@@ -36,7 +36,7 @@ test('Sterling package keeps source geometry, approaches, gates and unresolved v
   assert.equal(community.signage.length,0);
   const ids = new Set(approaches.map(f=>f.properties.id));
   for (const v of community.villas) assert.equal(Boolean(v.approach),ids.has(v.id));
-  for (const id of ['A19','C122','B63','B83']) assert.ok(!ids.has(id));
+  for (const id of ['A19','C122']) assert.ok(!ids.has(id));
   for (const segment of sterling.edges) {
     assert.ok(segment.length > 0 && sterling.nodes[segment.a] && sterling.nodes[segment.b]);
   }
@@ -152,18 +152,28 @@ test('live acquisition waits for a usable fix and starts the route at the matche
   assert.deepEqual(session.nav?.route.coordinates[0],xy(20,0));
 });
 
-test('routing audit accounts for all 246 villas and retains D1 as an unrouted Lane 18 footprint',()=>{
+test('routing audit accounts for all 246 villas and checks recovered approaches and inferred numbering',()=>{
   const unrouted=community.villas.filter(v=>!v.approach);
-  assert.deepEqual(unrouted.map(v=>v.id),[
-    'A2','A3','A4','A7','A19','B9','B63','B67','B83','C21','C122','C123','C124','D1',
-  ]);
-  assert.equal(approaches.length,232);
-  const d1=unrouted.find(v=>v.id==='D1')!;
+  assert.deepEqual(unrouted.map(v=>v.id),['A4','A19','C21','C122','C123','C124']);
+  assert.equal(approaches.length,240);
+  const recovered=approaches.filter(f=>f.properties.source.startsWith('Current villa geometry'));
+  assert.deepEqual(recovered.map(f=>f.properties.id),['A2','A3','A7','B9','B63','B67','B83','D1']);
+  assert.ok(recovered.every(f=>f.properties.status==='provisional'));
+  const b = (id:string) => recovered.find(f=>f.properties.id===id)!.properties;
+  for (const id of ['B63','B83']) {
+    assert.equal(b(id).numbering?.printedLabel,'B83');
+    assert.equal(b(id).numbering?.status,'inferred');
+    assert.equal(b(id).edge,'791378209:0');
+  }
+  assert.ok(b('B83').fraction < b('B63').fraction);
+  const d1=community.villas.find(v=>v.id==='D1')!;
   assert.equal(d1.road,'18');
   assert.equal(d1.category,'D');
   assert.ok(read<FeatureCollection>('footprints.geojson').features.some(f=>f.properties?.id==='D1'));
-  assert.ok(!approaches.some(f=>f.properties.id==='D1'));
+  const d1Approach=recovered.find(f=>f.properties.id==='D1')!.properties;
   const a21=approaches.find(f=>f.properties.id==='A21')!.properties;
-  assert.equal(a21.edge,'759785472:6');
-  assert.ok(calculateRoute(sterling,community.entranceNode,a21,true));
+  assert.equal(d1Approach.edge,'759785472:6');
+  assert.equal(d1Approach.edge,a21.edge);
+  assert.ok(0<d1Approach.fraction && d1Approach.fraction<a21.fraction);
+  assert.ok(calculateRoute(sterling,community.entranceNode,d1Approach,true));
 });

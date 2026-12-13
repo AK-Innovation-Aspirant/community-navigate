@@ -40,3 +40,7 @@ python -B tools/prepare_sterling.py /tmp/community-navigate-sterling-full.osm
 ```
 
 The original OSM snapshot hash is `f0c31fbceb454e76a468faf61e901ef219672f30ba5e70588745816fe95f17a9`. For bit-for-bit research reproduction, retain the original snapshot and pinned upstream inputs outside Git. A fresh download can differ. The released community package and the reproducible experiment outputs remain available in the repository.
+
+The [approach recovery experiment](approach-recovery/README.md) documents the local follow-up on 14 unrouted villas, with same-extent visual comparisons and a 246-villa routing audit.
+
+The [schematic topology review](topology-review/README.md) investigates the eight remaining cases and documents the inferred B63 and B83 numbering and provisional routes.

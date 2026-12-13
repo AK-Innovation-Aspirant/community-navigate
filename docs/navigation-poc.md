@@ -61,22 +61,13 @@ Each version-1 package under `public/communities/<id>/` consists of:
 | `approaches.geojson`, `verified-arrivals.geojson` | Separate candidate and field-verified arrival points with graph edge and fractional position |
 | `SOURCES.md` | Data attribution and evidence boundaries |
 
-An optional `signage` array supports a stable ID, coordinates, road or junction reference, displayed destination labels or ranges, direction, photograph reference and verification status. Sterling’s array is empty. No signs were invented. Candidate points were checked against the current geometry for eligible road segment, road side, offset and reachability. Sterling has 246 searchable IDs, 184 provisional footprint associations, 60 plot fallbacks and 232 admitted-visitor approach previews. A19 and C122 remain unplaced. B63/B83 are searchable, but the layout conflict prevents routing. There are zero field-verified villa entrances.
+An optional `signage` array supports a stable ID, coordinates, road or junction reference, displayed destination labels or ranges, direction, photograph reference and verification status. Sterling’s array is empty. No signs were invented. Candidate points were checked against the current geometry for eligible road segment, road side, offset and reachability. Sterling has 246 searchable IDs, 184 provisional footprint associations, 60 plot fallbacks and 240 admitted-visitor approach previews in the recovery bundle. A19 and C122 remain unplaced. B63 and B83 have provisional routes with an inferred-numbering warning. There are zero field-verified villa entrances.
 
 Add a community by writing another version-1 package at `public/communities/<slug>/`. Its manifest ID must equal the directory name. Development URLs use `/<slug>/` and GitHub Pages uses `/community-navigate/<slug>/`. Vite generates a static entry page for each package. The homepage lists the community names found in the package manifests at build time.
 
 ## Sterling route eligibility audit
 
-All 232 villas with a published provisional approach produce a route from the main gate using the admitted-visitor road profile. The remaining 14 are searchable and have no published approach.
-
-| Reason | Villas |
-| --- | --- |
-| No inherited candidate point for the current export | A2, A3, A7, B9, B67, C21, C123, C124, D1 |
-| Inherited approach fails the current export checks | A4 |
-| Villa position unresolved | A19, C122 |
-| Conflicting source labels | B63, B83 |
-
-D1 has a provisional Overture footprint assigned to Lane 18. The original reconstruction placed its candidate chainage at −1.58 m relative to the start of the mapped lane, outside the interval that produces an approach point. The preferred footprint spans the lane start when projected along the road, so it cannot establish a visitor entrance by itself. The admitted, bidirectional Lane 18 edge `759785472:6` already carries routes to A21, A22 and C86. D1 needs confirmation of the roadside approach before it can be routed.
+The published baseline provided 232 gate routes. The recovery experiment adds eight provisional approaches without changing the earlier routes, roads or geometry. Six villas remain searchable without an approach. See the [approach recovery audit](../research/approach-recovery/README.md) and the [source topology review](../research/topology-review/README.md).
 
 ## Validation and deployment
 

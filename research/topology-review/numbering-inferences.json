@@ -1,0 +1,13 @@
+{
+  "evidence": "Original Sterling layout and road legend. The only duplicate printed identifier is B83 and the only missing identifier is B63. Both legend ranges are assigned to Lane 07. The numbered run descends B67–B61, interrupted by the adjacent B84–B83 pair. These identities are inferred from the schematic and require on-site confirmation.",
+  "rows": [
+    {
+      "road": "07",
+      "roadBranch": "791378209",
+      "side": "Right",
+      "firstSequence": 5,
+      "printed": ["B84", "B83", "B83", "B62"],
+      "inferred": ["B84", "B83", "B63", "B62"]
+    }
+  ]
+}

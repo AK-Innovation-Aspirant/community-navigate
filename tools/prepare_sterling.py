@@ -20,6 +20,7 @@ from run import prepare, geo_geometry
 from osm_audit import LAT0, LON0, tags, refs
 from reconstruct import ANNOTATIONS, geographic
 from geometry import measure
+from recover_approaches import recover_approach, reviewed_numbering
 
 SLUG = "sterling-villa-grande"
 MOTOR_ROADS = {"service", "residential", "unclassified", "living_street", "tertiary"}
@@ -41,9 +42,9 @@ def collection(features):
     return dict(type="FeatureCollection", features=features)
 
 
-def main(snapshot, out):
+def main(snapshot, out, *, baseline_approaches_only=False, without_numbering_inferences=False):
     config = read(PRIOR / "sterling.json")
-    root, _, all_nodes, boundary, lake, clubhouse, _, _, branches, project = prepare(snapshot, config)
+    root, _, all_nodes, boundary, lake, clubhouse, roads, _, branches, project = prepare(snapshot, config)
     entrance = read(RESEARCH / "reconstruction/entrance.json")
     gate, exit_node = [barrier["osm_node"] for barrier in entrance["barriers"]]
     buildings = read(PREFERRED / "preferred-footprints.geojson")["features"]
@@ -125,6 +126,7 @@ def main(snapshot, out):
     line_by_edge = {e["id"]: LineString([all_nodes[e["a"]],all_nodes[e["b"]]]) for e in edges}
     source_points = {f["properties"]["id"]:f for f in old_points}
     villas, candidates, selected_shapes = [], [], []
+    accepted = {}
     for row in rows:
         villa = row["id"]
         display = footprints.get(villa) or plot_shapes.get(villa)
@@ -158,6 +160,7 @@ def main(snapshot, out):
                 fraction = segment.project(point, normalized=True)
                 position = segment.interpolate(fraction, normalized=True)
                 approach_id = villa
+                accepted[villa] = position
                 candidates.append(feature(position, id=villa, edge=edge["id"], fraction=round(fraction,7),
                                           status="provisional", source="Checked for road continuity, distance and road side against current geometry",
                                           geometryOffsetM=round(connector,1)))
@@ -167,6 +170,37 @@ def main(snapshot, out):
                 provider=row["provider"] or "Sterling schematic and OSM roads")))
         villas.append(dict(id=villa, category=row["category"], road=row["road"], approach=approach_id,
                            reason=reason, geometry=row["status"], provider=row["provider"]))
+
+    if not baseline_approaches_only:
+        labeling = {} if without_numbering_inferences else reviewed_numbering(
+            old_register, read(RESEARCH / "topology-review" / "numbering-inferences.json"))
+        shapes = {f["properties"]["id"]:local(f["geometry"]) for f in selected_shapes}
+        eligible_edges = [e for e in edges if e["access"] in {"admitted","allowed"}
+                          and ((e["ab"] and e["a"] in reachable) or (e["ba"] and e["b"] in reachable))]
+        recovered = {}
+        road_lines = [line for line, _ in roads]
+        for record in villas:
+            villa = record["id"]
+            if record["approach"] or villa not in shapes:
+                continue
+            if old_register[villa]["source_id_conflict"] == "True" and villa not in labeling:
+                continue
+            result, reason = recover_approach(villa, shapes[villa], villa in footprints,
+                old_register, branches, accepted | recovered, line_by_edge, eligible_edges, shapes,
+                lake.union(clubhouse), boundary, road_lines)
+            if not result:
+                print(f"{villa}: {reason}")
+                continue
+            edge, position, offset, station = result
+            fraction = line_by_edge[edge].project(position, normalized=True)
+            record.update(approach=villa, reason="")
+            recovered[villa] = position
+            provenance = {"numbering": labeling[villa]} if villa in labeling else {}
+            candidates.append(feature(position, id=villa, edge=edge, fraction=round(fraction,7),
+                                      status="provisional", geometryOffsetM=round(offset,1),
+                                      source="Current villa geometry projected onto schematic-assigned road; checked against road side, neighbours and admitted graph",
+                                      **provenance))
+            print(f"{villa}: recovered on {edge} at branch station {station:.2f} m")
 
     labels = [feature(Point(project([pixel],"Affine")[0]), label=name)
               for name,pixel in ANNOTATIONS.items()]
@@ -199,5 +233,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot",type=Path)
     parser.add_argument("--out",type=Path,default=ROOT/"public"/"communities"/SLUG)
+    parser.add_argument("--baseline-approaches-only", action="store_true",
+                        help="Reproduce the historical export using inherited candidates only.")
+    parser.add_argument("--without-numbering-inferences", action="store_true",
+                        help="Reproduce the 238-route bundle before the topology review.")
     args = parser.parse_args()
-    main(args.snapshot,args.out)
+    main(args.snapshot,args.out,baseline_approaches_only=args.baseline_approaches_only,
+         without_numbering_inferences=args.without_numbering_inferences)

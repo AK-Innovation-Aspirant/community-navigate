@@ -9,7 +9,7 @@ export type Villa = {id: string; category: 'A' | 'B' | 'C' | 'D'; road: string; 
   reason: string; geometry: string; provider: string};
 export type RoadPosition = {edge: string; fraction: number};
 export type Arrival = RoadPosition & {id: string; status: 'provisional' | 'verified'; source: string;
-  geometryOffsetM?: number};
+  geometryOffsetM?: number; numbering?: {status: 'inferred'; printedLabel: string; evidence: string}};
 export type Sign = {id: string; coordinates: Coord; road?: string; junction?: string;
   destinations: string[]; direction?: string; photo?: string; verified: boolean};
 export type Manifest = {schemaVersion: number; id: string; name: string; locality: string; bounds: [Coord,Coord];

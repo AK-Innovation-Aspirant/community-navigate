@@ -18,7 +18,7 @@ Browser tests use simulated positions and fixtures. Record physical observations
 
 - Sample both sides of several lanes, the radial roads, near the lake, the southern plots and the closest parallel roads. Compare the displayed route and each turn against observed signs and legal maneuvers.
 - At each selected approach, record villa ID, observed roadside arrival, actual visitor entrance, side, connector permission and acceptable stopping point. Confirm that arrivals do not direct vehicles onto private plots.
-- Investigate A19 and C122 directly, and resolve the duplicate B83 label before reopening B63/B83 routing.
+- Verify A19 and C122 directly, and check the physical door numbers and frontage at both inferred B63 and B83 cells.
 - Record phone type, browser, reported accuracy and time to first credible fix. Repeat while stationary, under tree cover and where two roads are close. Check that the app pauses rather than issuing an uncertain turn.
 - Deliberately take a different permitted road and check that rerouting waits for a credible new road. Compare approach notification to the observed arrival and verify how it behaves when passing nearby on another lane.
 

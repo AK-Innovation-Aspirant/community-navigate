@@ -1,0 +1,218 @@
+{
+  "labels": {
+    "duplicates": {
+      "B83": 2
+    },
+    "missing": [
+      "B63"
+    ]
+  },
+  "a4": {
+    "shortest": {
+      "distance_m": 33.821,
+      "station_m": 89.128,
+      "crosses": [
+        "A3"
+      ]
+    },
+    "shortest_without_other_plot": {
+      "distance_m": 54.11,
+      "station_m": 51.986,
+      "crosses": []
+    },
+    "within_offset_limit": 0
+  },
+  "a19_source_outline_gaps_px": {
+    "A19": {
+      "B22": 7.28,
+      "B23": 3.94,
+      "B24": 4.0
+    },
+    "A18": {
+      "B22": 3.88,
+      "B23": 6.32,
+      "B24": 27.51
+    }
+  },
+  "a19_geographic_candidates": {
+    "a0851bc3-33bc-4c14-9e43-62fc82d25b65": {
+      "station_and_side_m": [
+        192.59,
+        -16.84
+      ],
+      "distances_to_B_m": {
+        "B22": 30.72,
+        "B23": 25.51,
+        "B24": 23.31
+      }
+    },
+    "f19e18af-2421-400c-a68d-b53d54344312": {
+      "station_and_side_m": [
+        198.47,
+        -21.27
+      ],
+      "distances_to_B_m": {
+        "B22": 22.37,
+        "B23": 19.91,
+        "B24": 24.48
+      }
+    },
+    "abec78b4-f0ed-4def-b8bf-9c059042ec4f": {
+      "station_and_side_m": [
+        207.54,
+        -20.18
+      ],
+      "distances_to_B_m": {
+        "B22": 17.33,
+        "B23": 22.95,
+        "B24": 34.5
+      }
+    }
+  },
+  "hypotheses": {
+    "A19": {
+      "corridor_length_m": 493.29,
+      "published_station_and_side_m": null,
+      "model_station_and_side_m": {
+        "Road-relative": [
+          195.3,
+          -25.47
+        ],
+        "Affine": [
+          193.76,
+          -18.8
+        ],
+        "Regional": [
+          194.13,
+          -18.59
+        ]
+      },
+      "affine_and_regional_conflicts_m2": {
+        "Affine": {
+          "A18": 81.74
+        },
+        "Regional": {
+          "A18": 87.64
+        }
+      },
+      "provider_overlaps": {
+        "overture": 3,
+        "google": 4
+      }
+    },
+    "C21": {
+      "corridor_length_m": 116.76,
+      "published_station_and_side_m": [
+        -2.89,
+        13.08
+      ],
+      "model_station_and_side_m": {
+        "Road-relative": [
+          -2.89,
+          13.08
+        ],
+        "Affine": [
+          4.09,
+          13.23
+        ],
+        "Regional": [
+          0.99,
+          13.54
+        ]
+      },
+      "affine_and_regional_conflicts_m2": {
+        "Affine": {
+          "C22": 119.1
+        },
+        "Regional": {
+          "C22": 80.13
+        }
+      },
+      "provider_overlaps": {
+        "overture": 1,
+        "google": 2
+      }
+    },
+    "C122": {
+      "corridor_length_m": 228.52,
+      "published_station_and_side_m": null,
+      "model_station_and_side_m": {
+        "Road-relative": [
+          13.34,
+          0.69
+        ],
+        "Affine": [
+          22.0,
+          11.86
+        ],
+        "Regional": [
+          22.2,
+          12.12
+        ]
+      },
+      "affine_and_regional_conflicts_m2": {
+        "Affine": {
+          "B51": 16.52
+        },
+        "Regional": {
+          "B51": 19.71
+        }
+      },
+      "provider_overlaps": {}
+    },
+    "C123": {
+      "corridor_length_m": 228.52,
+      "published_station_and_side_m": [
+        -3.68,
+        0.8
+      ],
+      "model_station_and_side_m": {
+        "Road-relative": [
+          -3.35,
+          0.81
+        ],
+        "Affine": [
+          10.6,
+          12.32
+        ],
+        "Regional": [
+          10.56,
+          12.38
+        ]
+      },
+      "affine_and_regional_conflicts_m2": {
+        "Affine": {},
+        "Regional": {}
+      },
+      "provider_overlaps": {}
+    },
+    "C124": {
+      "corridor_length_m": 56.77,
+      "published_station_and_side_m": [
+        67.86,
+        -0.77
+      ],
+      "model_station_and_side_m": {
+        "Road-relative": [
+          69.16,
+          -4.82
+        ],
+        "Affine": [
+          68.32,
+          -2.58
+        ],
+        "Regional": [
+          69.37,
+          -2.56
+        ]
+      },
+      "affine_and_regional_conflicts_m2": {
+        "Affine": {},
+        "Regional": {}
+      },
+      "provider_overlaps": {
+        "overture": 1
+      }
+    }
+  }
+}
