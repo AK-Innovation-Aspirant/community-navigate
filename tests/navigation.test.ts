@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
-import type {FeatureCollection,Point} from 'geojson';
+import type {FeatureCollection,Point,Polygon} from 'geojson';
 import type {Arrival,Coord,Manifest,Network,Road} from '../src/community.ts';
 import {resolveCommunitySlug,searchVillas} from '../src/community.ts';
 import {calculateRoute,distance} from '../src/routing.ts';
@@ -39,7 +39,9 @@ test('Sterling package keeps source geometry, approaches, gates and unresolved v
     const id=marker.properties?.id;
     assert.ok(!visible.some(f=>f.properties?.id===id));
     assert.equal(marker.properties?.confidence,'approximate');
-    assert.ok(distance(marker.geometry.coordinates as Coord,approaches.find(f=>f.properties.id===id)!.geometry.coordinates as Coord)>10);
+    const separation=distance(marker.geometry.coordinates as Coord,approaches.find(f=>f.properties.id===id)!.geometry.coordinates as Coord);
+    assert.ok(separation>0);
+    assert.ok(Math.abs(separation-marker.properties?.roadsideSeparationM)<.1);
   }
   assert.deepEqual(new Set([...visible,...markers].map(f=>f.properties?.id)),new Set(community.villas.map(v=>v.id)));
   assert.equal(read<FeatureCollection>('verified-arrivals.geojson').features.length,0);
@@ -52,6 +54,24 @@ test('Sterling package keeps source geometry, approaches, gates and unresolved v
   for (const segment of sterling.edges) {
     assert.ok(segment.length > 0 && sterling.nodes[segment.a] && sterling.nodes[segment.b]);
   }
+});
+
+test('C122 is on the schematic perimeter side of Lane 08, south of C123 and opposite B51–B52',()=>{
+  const marker=read<FeatureCollection<Point>>('villa-locations.geojson').features.find(f=>f.properties?.id==='C122')!;
+  const c122=approaches.find(f=>f.properties.id==='C122')!;
+  const c123=approaches.find(f=>f.properties.id==='C123')!;
+  assert.equal(c122.properties.edge,c123.properties.edge);
+  const edge=sterling.edges.find(e=>e.id===c122.properties.edge)!;
+  assert.equal(edge.name,'Lane 08');
+  const [x0,y0]=sterling.nodes[edge.a], [x1,y1]=sterling.nodes[edge.b];
+  const side=([x,y]:number[]) => (x1-x0)*(y-y0)-(y1-y0)*(x-x0);
+  const markerSide=side(marker.geometry.coordinates);
+  assert.ok(markerSide<0);
+  const plots=[...read<FeatureCollection<Polygon>>('plots.geojson').features,
+    ...read<FeatureCollection<Polygon>>('footprints.geojson').features];
+  const plot=(id:string)=>plots.find(f=>f.properties?.id===id)!.geometry.coordinates[0];
+  assert.ok(marker.geometry.coordinates[1]<Math.min(...plot('C123').map(([,y])=>y)));
+  for (const id of ['B51','B52']) assert.ok(plot(id).every(point=>side(point)*markerSide<0),id);
 });
 
 test('each published Sterling approach is reachable and the route ends on its coordinate',()=>{

@@ -5,8 +5,9 @@
     "evidence": "The three source projections overlap on the assigned side of Inner radial between A20 and A18. The point avoids occupied geometry, including the disputed A18 footprint. The building and parcel identities remain unresolved."
   },
   "C122": {
-    "models": ["Affine", "Regional"],
+    "models": ["Road-relative"],
     "anchors": ["C123", "B51"],
-    "evidence": "The two broader source transforms agree on the western Lane 08 sector between C123 and B51. The footprint-free point avoids the road buffer and B51. The road-relative polygon intersects the road and cannot establish the parcel."
+    "side_constraint": {"same_side_north": "C123", "opposite": ["B51", "B52"]},
+    "evidence": "The schematic places C122 south of C123 on the western perimeter side of Lane 08, across the road from B51 and B52. The point is inside the west-side remnant of the road-relative projection after excluding the mapped road buffer and existing geometry. The parcel and physical entrance remain unresolved."
   }
 }

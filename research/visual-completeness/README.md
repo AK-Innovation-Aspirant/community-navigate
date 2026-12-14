@@ -2,7 +2,7 @@
 
 The local bundle represents **246 villa identifiers** with **184 building polygons, 60 estimated plot polygons and two estimated villa-location markers**. All 246 navigation approaches and routes are unchanged. The markers are dashed, colour-coded villa badges. When selected, a short stem separates the badge from the villa-location dot and from the orange roadside destination. Both badges can be selected directly on the map. The currently selected villa's identifier also appears on polygon-backed villas when the camera zooms out to show the whole route.
 
-[Before/after maps and original source crops](comparison.html) · [Geometry measurements](measurements.json) · [Point provenance](../../public/communities/sterling-villa-grande/villa-locations.geojson)
+[Initial release comparisons and source crops](comparison.html) · [C122 correction comparison](c122-comparison.html) · [Geometry measurements](measurements.json) · [Point provenance](../../public/communities/sterling-villa-grande/villa-locations.geojson)
 
 ## A19
 
@@ -12,13 +12,19 @@ The representative point of that common remainder falls at station 194.31 m. It 
 
 ## C122
 
-The schematic places C122 below C123 and before B51 in the western Lane 08 cluster. The existing C123 and B51 roadside points bracket stations 0–34.26 m. The road-relative polygon crosses the mapped road buffer by 57.37 m² and leaves disconnected 27.27 m² and 47.87 m² pieces. Affine and regional models place the cell on the source-assigned side, but overlap the existing B51 estimate by 16.52 m² and 19.71 m². The two broader fits share controls, and they have no clear polygon intersection with the road-relative model. Clipping their shared outline to B51 would derive a new boundary from an existing estimate.
+[Original crop and before-and-after maps](c122-comparison.html)
 
-The marker comes from the representative point of the 100.76 m² area where those broader fits agree after removing mapped geometry and the road buffer. It lies at station 21.86 m, inside the C123–B51 bracket, and **14.54 m from the roadside destination**. It is 4.13 m clear of B51, 9.99 m clear of the road buffer and 23.51 m inside the perimeter on the inner side of the mapped road. Reflecting that point across the mapped lane would place it outside the perimeter and outside all three source projections. The actual relationship between the schematic's western cells, the physical perimeter and the Lane 08 alignment still needs on-site verification.
+The schematic shows C123 then C122 down the western perimeter, on the opposite side of the road corridor from B51 and B52. The earlier marker used the area where affine and regional projections agreed. Both fits share control points and both put C122 east of mapped Lane 08. The previous check read the inherited `corridor_side` column, which assigned the same side to C122, C123, B51 and B52. It checked consistency with that model output and missed the contradiction in the image. Reflecting the old marker straight across the road also put it outside the mapped perimeter.
+
+The road-relative C122 projection straddles Lane 08. It intersects 57.37 m² of the road buffer and leaves 27.27 m² west of the road and 47.87 m² east. The west piece is inside the mapped perimeter and avoids the existing villa polygons. The correction searches only that schematic-consistent side and uses the point with the most clearance from the remaining area's edges. It publishes a point only. The whole parcel outline remains unresolved.
+
+The old marker was **11.99 m east** of the Lane 08 centreline at station 21.86 m. The corrected marker moves **15.62 m** to a position **3.16 m west** of Lane 08 at station 18.07 m, between C123’s roadside point at station 0 and B51’s at 34.26 m. It lies south of the full existing C123 polygon, 1.16 m clear of the modelled road buffer and 8.26 m inside the perimeter. The representative points for B51 and B52 lie on the opposite side. The existing C123 polygon is also approximate and sits across the extended road line near the terminal. Its representative point is 0.80 m east of that line. We preserved it and used C123’s roadside point to constrain the north-to-south order. On-site verification should check both C-type frontages and the Lane 08 termination.
+
+C122’s roadside destination is on the admitted, connected Lane 08 centreline at station 13.65 m. It stays in the C123–B51 station interval and is 5.43 m from the corrected display point. The old marker and the roadside destination came from different models. The side error affected the marker, and the existing destination remains a defensible approximate stopping point. No entrance, driveway or road crossing is inferred.
 
 ## Geometry and route checks
 
-- The two points lie within the perimeter and outside every existing villa shape and the mapped road and landmark buffer. Each is on the source-assigned side and inside its neighbouring roadside station bracket.
+- The two points lie within the perimeter and outside every existing villa shape and the mapped road and landmark buffer. Each is inside its neighbouring roadside station bracket. For C122, the schematic side is enforced independently of the inherited corridor-side column.
 - The 244 existing polygons are byte-identical. Using a 0.05 m² reporting threshold, 41 existing pairs already overlap and zero existing polygons intersect the experiment's road or landmark buffer above that threshold. This work adds no polygon, overlap or road encroachment.
 - The existing network, access, destination coordinates and route results match the released bundle. New data is a separate optional `villa-locations.geojson` file. Communities using the same schema can enable it with `villaLocationMarkers`. Existing polygons supersede any coincident visual fallback for the same ID.
 
@@ -29,11 +35,11 @@ Use the same Conda environment and documented OSM extract from the [endpoint rev
 ```sh
 before=$(mktemp -d)
 out=$(mktemp -d)
-git archive 6448533 public/communities/sterling-villa-grande | tar -x -C "$before"
+git archive 438e7ac public/communities/sterling-villa-grande | tar -x -C "$before"
 before="$before/public/communities/sterling-villa-grande"
 cp "$before"/* "$out"/
 python -B research/visual-completeness/reconstruct.py /tmp/community-navigate-endpoint.osm "$before" "$out"
-python -B research/approach-recovery/exhibit.py /tmp/community-navigate-endpoint.osm "$before" "$out" --visual
+python -B research/approach-recovery/exhibit.py /tmp/community-navigate-endpoint.osm "$before" "$out" --marker-review
 node research/approach-recovery/audit.mjs "$before" public/communities/sterling-villa-grande
 ```
 

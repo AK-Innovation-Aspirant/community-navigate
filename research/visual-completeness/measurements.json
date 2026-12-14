@@ -60,26 +60,34 @@
     }
   },
   "C122": {
-    "station_m": 21.86,
-    "side_offset_m": 11.99,
-    "roadside_separation_m": 14.54,
+    "schematic_same_side_north": "C123",
+    "opposite_side_offsets_m": {
+      "B51": 15.12,
+      "B52": 9.58
+    },
+    "existing_c123_plot_side_offset_m": 0.8,
+    "marker_station_minus_roadside_station_m": 4.41,
+    "station_m": 18.07,
+    "side_offset_m": -3.16,
+    "roadside_separation_m": 5.43,
     "anchor_station_interval_m": [
       0.0,
       34.26
     ],
-    "reflected_point_inside_perimeter": false,
-    "reflected_point_supported_by_models": [],
-    "road_buffer_clearance_m": 9.99,
-    "perimeter_clearance_m": 23.51,
+    "reflected_point_inside_perimeter": true,
+    "reflected_point_supported_by_models": [
+      "Road-relative"
+    ],
+    "road_buffer_clearance_m": 1.16,
+    "perimeter_clearance_m": 8.26,
     "nearest_villa_outline": {
       "id": "B51",
-      "distance_m": 4.13
+      "distance_m": 16.38
     },
     "reviewed_models": [
-      "Affine",
-      "Regional"
+      "Road-relative"
     ],
-    "reviewed_clear_consensus_area_m2": 100.76,
+    "reviewed_clear_consensus_area_m2": 27.27,
     "all_models_clear_consensus_area_m2": 0.0,
     "polygons": {
       "Affine": {

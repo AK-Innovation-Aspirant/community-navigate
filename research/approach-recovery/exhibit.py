@@ -98,7 +98,7 @@ def panel(centre, roads, villas, approaches, key, probe, alternates, road_level=
     return "".join(shapes)
 
 
-def main(snapshot, baseline, recovered, topology=False, destination=False, endpoint=False, visual=False):
+def main(snapshot, baseline, recovered, topology=False, destination=False, endpoint=False, visual=False, marker_review=False):
     _, _, _, _, _, _, _, _, branches, project = prepare(snapshot,read(PRIOR/"sterling.json"))
     villas = extract(ROOT/"data/sterling.png")
     original = {v["id"]:v for v in villas}
@@ -124,8 +124,12 @@ def main(snapshot, baseline, recovered, topology=False, destination=False, endpo
         ids=["C21","C123","C124"]
     if visual:
         ids=["A19","C122"]
+    if marker_review:
+        ids=["C122"]
     locations={f["properties"]["id"]:local(f["geometry"]) for f in
-               read(recovered/"villa-locations.geojson")["features"]} if visual else {}
+               read(recovered/"villa-locations.geojson")["features"]} if visual or marker_review else {}
+    prior_locations={f["properties"]["id"]:local(f["geometry"]) for f in
+                     read(baseline/"villa-locations.geojson")["features"]} if marker_review else {}
     previous_fallback={f["properties"]["id"] for f in read(baseline/"approaches.geojson")["features"]
                        if f["properties"]["status"]=="road-level"}
     fallback={f["properties"]["id"] for f in read(recovered/"approaches.geojson")["features"]
@@ -151,6 +155,9 @@ def main(snapshot, baseline, recovered, topology=False, destination=False, endpo
                 centre = centre.union(points[1][name]).centroid
         if name in locations:
             centre = locations[name].union(points[1][name]).centroid
+        if marker_review:
+            centre = centre.union(prior_locations[name]).centroid
+            probe = None
         candidates = alternatives if name=="A19" else []
         diagnostics = []
         if topology and name in {"C21","C122","C123"}:
@@ -161,7 +168,7 @@ def main(snapshot, baseline, recovered, topology=False, destination=False, endpo
             branch = next(b for b in branches[row["road"]] if b.key==row["road_branch"])
             diagnostic = branch.ground.interpolate(branch.ground.project(centre))
             diagnostics = [LineString([centre,diagnostic])]
-        maps = [panel(centre,roads,geometry,points[0],name,probe,[] if topology else candidates,name in previous_fallback),
+        maps = [panel(centre,roads,geometry,points[0],name,probe,[] if topology else candidates,name in previous_fallback,prior_locations.get(name)),
                 panel(centre,roads,geometry,points[1],name,probe,candidates+diagnostics,name in fallback,locations.get(name))]
         outcome = "Provisional approach recovered" if name in points[1] else "Still unresolved"
         before = "238-route baseline" if topology else "Published baseline"
@@ -175,6 +182,9 @@ def main(snapshot, baseline, recovered, topology=False, destination=False, endpo
         if visual:
             before,after="Published map and roadside approach","Local map with estimated villa location"
             outcome="Labelled map point in addition to the same roadside approach"
+        if marker_review:
+            before,after="Published marker on the B51 side","Local marker on the schematic perimeter side"
+            outcome="C122 south of C123 and across Lane 08 from B51 and B52"
         cards.append(f'<section id="{name}"><h2>{name} · {escape(row["road"])}</h2><p>{outcome}</p><div class="panels">'
                      f'<figure><figcaption>Original Sterling layout</figcaption><img src="data:image/png;base64,{url}" alt="Source layout centred on {name}"></figure>'
                      f'<figure><figcaption>{before}</figcaption>{maps[0]}</figure>'
@@ -192,7 +202,11 @@ def main(snapshot, baseline, recovered, topology=False, destination=False, endpo
     if visual:
         directory=HERE.parent/"visual-completeness"
         legend="The larger colour-coded point is the estimated villa location. The blue navigation destination stays at its original road point."
-    (directory/"comparison.html").write_text(f'''<!doctype html>
+    if marker_review:
+        directory=HERE.parent/"visual-completeness"
+        legend="The outlined blue point represents the estimated villa location. The solid blue point on Lane 08 is the unchanged roadside destination."
+    filename="c122-comparison.html" if marker_review else "comparison.html"
+    (directory/filename).write_text(f'''<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sterling route recovery comparisons</title><style>
 body{{max-width:1220px;margin:auto;padding:18px;background:#f0eee3;color:#25423a;font:16px/1.5 system-ui}}
@@ -216,4 +230,5 @@ if __name__ == "__main__":
     parser.add_argument("--destination",action="store_true",help="Render the six road-relative destination cases.")
     parser.add_argument("--endpoint",action="store_true",help="Render the three endpoint-review cases.")
     parser.add_argument("--visual",action="store_true",help="Render before-and-after maps for A19 and C122.")
+    parser.add_argument("--marker-review",action="store_true",help="Compare the published and corrected C122 locations.")
     main(**vars(parser.parse_args()))

@@ -7,12 +7,13 @@ from pathlib import Path
 import sys
 
 from shapely.geometry import Point, Polygon
+from shapely.ops import polylabel
 from shapely.ops import unary_union
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent/"approach-recovery"))
 from exhibit import ROOT, PRIOR, local, prepare, extract, pixel_shapes, transform_plot, read
-from geometry import measure
+from geometry import measure, vector
 from prepare_sterling import feature
 
 
@@ -49,10 +50,44 @@ def main(snapshot,bundle,out):
         for name in r["models"][1:]:
             reviewed=reviewed.intersection(models[name])
         remaining=reviewed.intersection(clear)
-        target=max(parts(remaining),key=lambda part:part.area).representative_point()
-        station,side=measure(branch.ground,target.coords[0])
         lower,upper=sorted(branch.ground.project(approaches[anchor]) for anchor in r["anchors"])
-        assert lower < station < upper and (side<0)==(row["corridor_side"]=="Right")
+        topology=r.get("side_constraint")
+        topology_report={}
+        if topology:
+            same=topology["same_side_north"]
+            opposite=topology["opposite"]
+            # The schematic establishes the relationship. The existing
+            # C123 outline is itself an estimate at a lane end and cannot set the side.
+            assert cells[same]["image_y"] < cell["image_y"]
+            assert all(max(cells[same]["image_x"],cell["image_x"]) < cells[key]["image_x"] for key in opposite)
+            sides={key:measure(branch.ground,existing[key].representative_point().coords[0])[1] for key in opposite}
+            assert all(side*sides[opposite[0]]>0 for side in sides.values())
+            direction=vector(branch.ground,(lower+upper)/2)
+            start,end=(branch.ground.interpolate(s) for s in (lower,upper))
+            assert end.distance(Point(start.x+direction[0]*(upper-lower),start.y+direction[1]*(upper-lower))) < .01
+            normal=(-direction[1],direction[0])
+            width=sum(remaining.bounds[2+i]-remaining.bounds[i] for i in range(2))
+            if sides[opposite[0]]>0:
+                width=-width
+            half_corridor=Polygon([(start.x,start.y),(end.x,end.y),
+                (end.x+normal[0]*width,end.y+normal[1]*width),(start.x+normal[0]*width,start.y+normal[1]*width)])
+            remaining=remaining.intersection(half_corridor)
+            target=polylabel(max(parts(remaining),key=lambda part:part.area),tolerance=.01)
+            topology_report=dict(
+                schematic_same_side_north=same,
+                opposite_side_offsets_m={key:round(value,2) for key,value in sides.items()},
+                existing_c123_plot_side_offset_m=round(measure(branch.ground,existing[same].representative_point().coords[0])[1],2),
+                marker_station_minus_roadside_station_m=round(branch.ground.project(target)-branch.ground.project(approaches[id]),2),
+            )
+        else:
+            target=max(parts(remaining),key=lambda part:part.area).representative_point()
+        station,side=measure(branch.ground,target.coords[0])
+        assert lower < station < upper
+        if topology:
+            assert all(side*value<0 for value in sides.values())
+            assert target.y < existing[same].centroid.y
+        else:
+            assert (side<0)==(row["corridor_side"]=="Right")
         assert boundary.covers(target) and not road_space.intersects(target)
         assert not any(g.intersects(target) for g in existing.values())
         centreline=branch.ground.interpolate(station)
@@ -64,6 +99,7 @@ def main(snapshot,bundle,out):
                                sourcePixel=list(pixel),roadsideSeparationM=round(separate,2)))
         all_models=models["Affine"].intersection(models["Regional"]).intersection(models["Road-relative"])
         report[id]=dict(
+            **topology_report,
             station_m=round(station,2),side_offset_m=round(side,2),roadside_separation_m=round(separate,2),
             anchor_station_interval_m=[round(lower,2),round(upper,2)],
             reflected_point_inside_perimeter=boundary.covers(other_side),
