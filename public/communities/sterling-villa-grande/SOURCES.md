@@ -14,3 +14,5 @@ The [manifest](community.json), [road network](network.json), [map context](map.
 The 240 provisional approaches are road-centreline points checked for geometric fit. Eight were recovered by projecting current villa geometry onto the schematic-assigned road and checking road side, neighbour order and graph access. B63 and B83 have inferred numbering from the original layout and legend. The owner confirmed a single physical entrance. Its mapped barrier roles, actual villa arrivals and signs await field verification. The verified-arrival layer is empty.
 
 The local road-relative experiment adds six approximate villa-specific roadside points. It uses the existing schematic, admitted OSM road graph, and published approaches as anchors. No footprint or parcel was added.
+
+[Estimated villa map locations](villa-locations.geojson) contains display-only points for A19 and C122, with the contributing schematic models and neighbour anchors recorded per feature. The points are separate from the roadside destinations and represent approximate locations. No building or parcel boundaries were added.

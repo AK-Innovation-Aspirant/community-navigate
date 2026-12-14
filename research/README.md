@@ -48,3 +48,5 @@ The [schematic topology review](topology-review/README.md) investigates the eigh
 The [road-relative destination study](destination-estimation/README.md) estimates the remaining roadside locations independently of footprint placement and distinguishes villa-specific estimates from directions to a lane end or junction.
 
 The [endpoint review](endpoint-recovery/README.md) tests constrained, villa-specific destinations for C21, C123 and C124 and compares them against the earlier road-only previews.
+
+The [visual completeness study](visual-completeness/README.md) compares polygon hypotheses for A19 and C122 and documents separate estimated map markers without changing the routes.

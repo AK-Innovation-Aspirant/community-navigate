@@ -11,7 +11,7 @@ export async function renderReports(out,ids,results,metadata) {
   const statuses=rows=>Object.entries(Object.groupBy(rows,kind)).map(([k,v])=>`${k} ${v.length}`).join('; ');
   const headers=['Villa ID','Deployed routing result','Local routing result','Chromium dropdown result','Chromium Enter result',
     'WebKit dropdown result','WebKit Enter result','Route visibility','Route distance','Destination correctness','Map framing',
-    'Destination confidence','Failure category','Root cause'];
+    'Map identification','Destination confidence','Failure category','Root cause'];
   const matrix=ids.map(id=>{
     const rows=results.filter(r=>r.id===id);
     const perTarget=target=>statuses(rows.filter(r=>r.target===target));
@@ -29,10 +29,10 @@ export async function renderReports(out,ids,results,metadata) {
       perBrowser('webkit','dropdown'),perBrowser('webkit','enter'),`${visibility}/${trialCount} trials painted blue`,
       ['deployed','local'].map(target=>`${target}: ${list(rows.filter(r=>r.target===target),'distance')||'—'}`).join(' | '),
       `${rows.filter(r=>r.destination && r.selected===id).length}/${trialCount} correct or correctly unavailable`,
-      `${rows.filter(r=>r.frame).length}/${trialCount} in frame`, list(rows,'confidence'),list(rows,'category'),list(rows,'cause')];
+      `${rows.filter(r=>r.frame).length}/${trialCount} in frame`, list(rows,'identified'),list(rows,'confidence'),list(rows,'category'),list(rows,'cause')];
   });
   await writeFile(join(out,'villa-audit.csv'),[headers,...matrix].map(row=>row.map(cell).join(',')).join('\n')+'\n');
-  const trials=['id','target','engine','method','mode','result','category','cause','expectedApproach','confidence','distance','selected',
+  const trials=['id','target','engine','method','mode','result','category','cause','expectedApproach','confidence','distance','selected','identified',
     'destination','frame','blue','painted','samples','orange','stray','routePoints','appAsset','screenshot'];
   await writeFile(join(out,'trials.csv'),[trials,...results.map(r=>trials.map(field=>r[field]))].map(row=>row.map(cell).join(',')).join('\n')+'\n');
   const data={};

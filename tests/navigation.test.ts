@@ -31,6 +31,17 @@ test('Sterling package keeps source geometry, approaches, gates and unresolved v
   assert.equal(new Set(community.villas.map(v=>v.road)).size,17);
   assert.equal(read<FeatureCollection>('footprints.geojson').features.length,184);
   assert.equal(read<FeatureCollection>('plots.geojson').features.length,60);
+  const visible=read<FeatureCollection>('footprints.geojson').features.concat(read<FeatureCollection>('plots.geojson').features);
+  const markers=read<FeatureCollection<Point>>('villa-locations.geojson').features;
+  assert.equal(community.villaLocationMarkers,true);
+  assert.deepEqual(markers.map(f=>f.properties?.id),['A19','C122']);
+  for(const marker of markers) {
+    const id=marker.properties?.id;
+    assert.ok(!visible.some(f=>f.properties?.id===id));
+    assert.equal(marker.properties?.confidence,'approximate');
+    assert.ok(distance(marker.geometry.coordinates as Coord,approaches.find(f=>f.properties.id===id)!.geometry.coordinates as Coord)>10);
+  }
+  assert.deepEqual(new Set([...visible,...markers].map(f=>f.properties?.id)),new Set(community.villas.map(v=>v.id)));
   assert.equal(read<FeatureCollection>('verified-arrivals.geojson').features.length,0);
   assert.ok(approaches.length > 200);
   assert.equal(community.signage.length,0);

@@ -237,3 +237,22 @@ test('Lane 07 inferred numbers have distinct provisional routes and a warning',a
     await expect(page.getByRole('button',{name:'Fit route'})).toBeEnabled();
   }
 });
+
+test('both estimated location badges are labelled and can select a villa from the map',async({page})=>{
+  await page.goto(communityPath);
+  const input=page.getByRole('combobox',{name:'Destination'});
+  for (const [id,distance] of [['A19','351 m'],['C122','750 m']]) {
+    const marker=page.getByRole('button',{name:`Villa ${id}, estimated map location`,exact:true});
+    await expect(marker).toBeVisible();
+    await input.fill(id);
+    await input.press('Enter');
+    await expect(marker).toHaveAttribute('aria-pressed','true');
+    await expect(page.locator('.distance strong')).toHaveText(distance);
+    await page.getByRole('button',{name:'Clear destination'}).click();
+    await expect(marker).toHaveAttribute('aria-pressed','false');
+    await marker.tap();
+    await expect(page.getByRole('heading',{name:`Villa ${id}`,exact:true})).toBeVisible();
+    await expect(marker).toHaveAttribute('aria-pressed','true');
+    await expect(page.locator('.distance strong')).toHaveText(distance);
+  }
+});

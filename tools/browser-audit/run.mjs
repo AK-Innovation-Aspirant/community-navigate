@@ -48,12 +48,14 @@ for(const name of targetNames) {
     }
   }
   const data={}, hashes={};
-  for(const file of fileNames) {
+  const files=[...fileNames];
+  for(const file of files) {
     const res=await api.get(new URL('communities/sterling-villa-grande/'+file,root).href);
     if(!res.ok()) throw new Error(`${name} ${file}: ${res.status()}`);
     const body=await res.body();
     hashes[file]=sha(body);
     if(file.endsWith('json')) data[file]=JSON.parse(body);
+    if(file==='community.json' && data[file].villaLocationMarkers) files.push('villa-locations.geojson');
   }
   const approachFeatures=[...data['approaches.geojson'].features,...data['verified-arrivals.geojson'].features];
   const approaches=Object.fromEntries(approachFeatures.map(feature=>[feature.properties.id,feature.geometry.coordinates]));
@@ -67,7 +69,8 @@ for(const name of targetNames) {
     const g=f.geometry;
     return [f.properties.id,g.type==='Polygon'?g.coordinates[0]:g.type==='MultiPolygon'?g.coordinates.flatMap(p=>p[0]):[g.coordinates]];
   }));
-  targets[name]={url,approaches,confidence,distances,villas,shapes,assets,hashes,headers:response.headers(),htmlHash:sha(Buffer.from(html))};
+  const markers=Object.fromEntries((data['villa-locations.geojson']?.features ?? []).map(f=>[f.properties.id,f.geometry.coordinates]));
+  targets[name]={url,approaches,confidence,distances,villas,shapes,markers,checkIdentification:!!data['community.json'].villaLocationMarkers,assets,hashes,headers:response.headers(),htmlHash:sha(Buffer.from(html))};
 }
 let deployment={};
 if(targets.deployed) {
@@ -172,11 +175,14 @@ async function run(group) {
         if(await page.getByRole('listbox').isVisible()) throw new Error('Suggestion list remained open');
         previous=id;
         stage='render';
-        const score=()=>page.evaluate(inspectMap,{expected,shape:bundle.shapes[id] ?? []});
+        const marker=bundle.markers[id];
+        const shape=bundle.shapes[id] ?? (marker ? [marker] : []);
+        const expectedIdentification=bundle.checkIdentification ? (marker && !bundle.shapes[id] ? 'marker' : 'polygon') : null;
+        const score=()=>page.evaluate(inspectMap,{expected,shape});
         // Let the automatic camera fit settle. Never click the manual Fit route control.
         await delay(450);
         let view=await score();
-        if(view.moving || view.selected!==id || !view.destination || (expected && (!view.blue || !view.orange))) {
+        if(view.moving || view.selected!==id || (expectedIdentification && view.identified!==expectedIdentification) || !view.destination || (expected && (!view.blue || !view.orange))) {
           row.firstFrame=view;
           await delay(350);
           view=await score();
@@ -187,6 +193,9 @@ async function run(group) {
         const fit=page.getByRole('button',{name:'Fit route'});
         row.fitEnabled=await fit.isEnabled();
         if(row.selected!==id) throw new Error('Map selection filter differs from the chosen villa');
+        if(expectedIdentification && row.identified!==expectedIdentification) {
+          throw new Error(`Selected map label did not render as ${expectedIdentification}`);
+        }
         if(!row.destination) throw new Error('Route geometry or marker endpoint differs from the registered approach');
         if(!expected) {
           if(row.blue>0 || row.routePoints || row.fitEnabled || row.distance) throw new Error('Previous route retained for unavailable destination');
@@ -201,6 +210,12 @@ async function run(group) {
           }
           if(!row.blue || !row.orange || row.painted<Math.ceil(row.samples*.75)) {
             throw new Error(`Painted blue route coverage ${row.painted}/${row.samples}; arrival marker ${row.orange}`);
+          }
+          if(expectedIdentification==='marker' && !(row.badgeClearance>=6)) {
+            throw new Error('Estimated villa badge obscures the roadside destination');
+          }
+          if(expectedIdentification==='marker' && row.badgeOverlaps) {
+            throw new Error('Estimated villa badge obscures another villa badge');
           }
           if(!row.frame) throw new Error('Automatic frame clipped a route vertex or selected property');
           if(row.stray>Math.max(5,row.blue/60)) throw new Error('Blue pixels outside the new route corridor');

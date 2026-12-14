@@ -68,8 +68,26 @@ export async function inspectMap({expected, shape}) {
           const i=((height-y-1)*width+x)*4;
           if(Math.abs(pixels[i]-210)<=8 && Math.abs(pixels[i+1]-135)<=8 && Math.abs(pixels[i+2]-69)<=8) orange=true;
         }
+        const badge=Array.from(container.querySelectorAll('.villa-location-marker'))
+          .find(el=>el.dataset.villaId===selected && el.getAttribute('aria-pressed')==='true');
+        const glyph=badge?.querySelector('span');
+        const badgeRect=glyph?.getBoundingClientRect();
+        const identified=badgeRect && glyph.textContent===selected && badgeRect.width>0 &&
+          inView({x:(badgeRect.left+badgeRect.right)/2-rect.left,y:(badgeRect.top+badgeRect.bottom)/2-rect.top})
+          ? 'marker'
+          : map.getLayer('villa-selected-label') && map.queryRenderedFeatures({layers:['villa-selected-label']})
+            .some(feature=>feature.properties.id===selected) ? 'polygon' : null;
+        const badgeClearance=badgeRect && marker ? Math.hypot(
+          Math.max(badgeRect.left-rect.left-marker.x,0,marker.x-(badgeRect.right-rect.left)),
+          Math.max(badgeRect.top-rect.top-marker.y,0,marker.y-(badgeRect.bottom-rect.top)),
+        ) : null;
+        const badgeOverlaps=!!badgeRect && [...container.querySelectorAll('.villa-location-marker span')]
+          .filter(node=>node!==glyph).some(node=>{
+            const box=node.getBoundingClientRect();
+            return badgeRect.left<box.right && box.left<badgeRect.right && badgeRect.top<box.bottom && box.top<badgeRect.bottom;
+          });
         const zoom=map.getZoom();
-        resolve({blue:blue.length,painted,samples:samples.length,stray,frame,destination,selected,orange,zoom,
+        resolve({identified,badgeClearance,badgeOverlaps,blue:blue.length,painted,samples:samples.length,stray,frame,destination,selected,orange,zoom,
           routePoints:route.length,moving:map.isMoving(),actualEnd:route.at(-1)});
       } catch(error) {reject(error);}
     });

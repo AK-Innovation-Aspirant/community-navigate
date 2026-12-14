@@ -95,3 +95,11 @@ summary{cursor:pointer;font-weight:650;color:#2e5144;padding:4px 0}
 .community-list small{display:block;margin-top:2px;color:#587065}
 
 .map-controls button[aria-pressed=true]{background:#214b3a;color:white}
+
+.villa-location-marker{display:grid;place-items:center;width:44px;height:44px;padding:0;background:transparent;border:0;color:#18322a}
+.villa-location-marker span{position:relative;z-index:1;white-space:nowrap;padding:2px 4px;border:1px dashed #18322a;border-radius:5px;font:700 11px/1.25 system-ui;box-shadow:0 0 0 1px #fffcf4}
+.villa-location-marker[aria-pressed=true] span{transform:translate(var(--badge-x,0),var(--badge-y,0));border-width:2px;box-shadow:0 0 0 2px #fffcf4}
+.villa-location-marker[aria-pressed=true]::before,.villa-location-marker[aria-pressed=true]::after{content:"";position:absolute;left:50%;top:50%;background:#18322a}
+.villa-location-marker[aria-pressed=true]::before{width:32px;height:1px;transform-origin:left;transform:rotate(var(--badge-angle,0))}
+.villa-location-marker[aria-pressed=true]::after{width:6px;height:6px;border:1px solid #fffcf4;border-radius:50%;transform:translate(-50%,-50%)}
+.location-marker-key i{width:12px;height:12px;border:1px dashed currentColor;border-radius:3px}

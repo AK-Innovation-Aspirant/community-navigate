@@ -62,6 +62,7 @@ function addLabel(map:MapInstance, label:string, villa:boolean):string {
 export default function MapView(props:Props) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapInstance|null>(null);
+  const markers = useRef(new Map<string,maplibre.Marker>());
   const latest = useRef(props);
   latest.current=props;
   const [ready,setReady]=useState(false);
@@ -71,7 +72,7 @@ export default function MapView(props:Props) {
   const fit = (path?:Coord[], villa?:string) => {
     const map=mapRef.current;
     if (!map) return;
-    const feature = villa && [...community.footprints.features,...community.plots.features].find(feature =>
+    const feature = villa && [...community.footprints.features,...community.plots.features,...community.locations.features].find(feature =>
       feature.properties?.id === villa && ['Polygon','MultiPolygon','Point'].includes(feature.geometry.type));
     const shape = feature && feature.geometry;
     const destination = shape && (shape.type==='Polygon' ? shape.coordinates[0]
@@ -84,6 +85,36 @@ export default function MapView(props:Props) {
     map.fitBounds(bounds,{padding:Math.min(64,map.getContainer().clientHeight/5),duration:420,maxZoom:19});
   };
 
+  function separateSelectedBadge(map:MapInstance) {
+    const {selected,arrival}=latest.current;
+    const marker=selected ? markers.current.get(selected) : undefined;
+    if (!marker || !arrival) return;
+    const villa=map.project(marker.getLngLat());
+    const roadside=map.project(arrival);
+    const away=Math.atan2(villa.y-roadside.y,villa.x-roadside.x);
+    const element=marker.getElement();
+    const badge=element.querySelector('span')!;
+    const halfWidth=badge.offsetWidth/2;
+    const halfHeight=badge.offsetHeight/2;
+    const obstacles=[{point:roadside,w:8,h:8}];
+    for (const other of markers.current.values()) {
+      if (other===marker) continue;
+      const label=other.getElement().querySelector('span')!;
+      obstacles.push({point:map.project(other.getLngLat()),w:label.offsetWidth/2+2,h:label.offsetHeight/2+2});
+    }
+    const canvas=map.getCanvas();
+    const radius=32;
+    const angles=[0,1,-1,2,-2,3,-3,4].map(turn=>away+turn*Math.PI/4);
+    const angle=angles.find(candidate=>{
+      const x=villa.x+radius*Math.cos(candidate),y=villa.y+radius*Math.sin(candidate);
+      return x>=halfWidth && y>=halfHeight && x+halfWidth<=canvas.clientWidth && y+halfHeight<=canvas.clientHeight &&
+        obstacles.every(({point,w,h})=>Math.abs(point.x-x)>w+halfWidth || Math.abs(point.y-y)>h+halfHeight);
+    }) ?? away;
+    element.style.setProperty('--badge-x',`${radius*Math.cos(angle)}px`);
+    element.style.setProperty('--badge-y',`${radius*Math.sin(angle)}px`);
+    element.style.setProperty('--badge-angle',`${angle}rad`);
+  }
+
   function update(map:MapInstance, current:Props) {
     const source = (id:string) => map.getSource<GeoJSONSource>(id);
     source('route')?.setData(collection(current.route && current.route.coordinates.length > 1 ? [line(current.route.coordinates)] : []));
@@ -94,7 +125,13 @@ export default function MapView(props:Props) {
     }
     source('fix')?.setData(collection(fixFeatures));
     source('arrival')?.setData(collection(current.arrival ? [point(current.arrival)] : []));
-    if (map.getLayer('selection')) map.setFilter('selection',['==',['get','id'],current.selected ?? '']);
+    const selectedFilter:FilterSpecification=['==',['get','id'],current.selected ?? ''];
+    if (map.getLayer('selection')) map.setFilter('selection',selectedFilter);
+    if (map.getLayer('villa-selected-label')) map.setFilter('villa-selected-label',selectedFilter);
+    for (const [id,marker] of markers.current) {
+      marker.getElement().setAttribute('aria-pressed',String(id===current.selected));
+    }
+    separateSelectedBadge(map);
   }
 
   useEffect(()=>{
@@ -146,7 +183,7 @@ export default function MapView(props:Props) {
         paint:{'circle-color':'#264638','circle-radius':4,'circle-stroke-color':'#fff','circle-stroke-width':1.4}});
       const villaLabels=display.features.flatMap(f=>{
         const coord=labelPosition(f);
-        return coord && f.properties?.id ? [point(coord,{icon:addLabel(map,String(f.properties.id),true)})] : [];
+        return coord && f.properties?.id ? [point(coord,{id:f.properties.id,icon:addLabel(map,String(f.properties.id),true)})] : [];
       });
       const otherLabels=community.geography.features.flatMap(f=>{
         if (!f.properties?.label || f.properties.role === 'exit') return [];
@@ -159,6 +196,28 @@ export default function MapView(props:Props) {
       map.addLayer({id:'places',type:'symbol',source:'features-text',layout:{'icon-image':['get','icon'],'icon-padding':3}});
       map.addLayer({id:'villa-labels',type:'symbol',source:'villa-text',minzoom:17,
         layout:{'icon-image':['get','icon'],'icon-padding':1}});
+      map.addLayer({id:'villa-selected-label',type:'symbol',source:'villa-text',filter:['==',['get','id'],''],
+        layout:{'icon-image':['get','icon'],'icon-allow-overlap':true,'icon-ignore-placement':true}});
+      const polygonIds=new Set(display.features.map(f=>f.properties?.id));
+      for (const {geometry,properties} of community.locations.features) {
+        const {id,category}=properties;
+        if (polygonIds.has(id) || markers.current.has(id)) continue;
+        const button=document.createElement('button');
+        button.type='button';
+        button.className='villa-location-marker';
+        button.dataset.villaId=id;
+        button.setAttribute('aria-label',`Villa ${id}, estimated map location`);
+        const badge=document.createElement('span');
+        badge.className=`type-${category}`;
+        badge.textContent=id;
+        button.append(badge);
+        button.addEventListener('click',event=>{
+          event.stopPropagation();
+          latest.current.onSelect(id);
+        });
+        const [lng,lat]=geometry.coordinates;
+        markers.current.set(id,new maplibre.Marker({element:button}).setLngLat([lng,lat]).addTo(map));
+      }
       map.addLayer({id:'accuracy',type:'fill',source:'fix',filter:['==',['geometry-type'],'Polygon'],
         paint:{'fill-color':'#3067bf','fill-opacity':.15,'fill-outline-color':'#3067bf'}});
       map.addLayer({id:'location',type:'circle',source:'fix',filter:['==',['geometry-type'],'Point'],
@@ -174,10 +233,17 @@ export default function MapView(props:Props) {
       update(map,latest.current);
       setReady(true);
     });
+    map.on('move',()=>separateSelectedBadge(map));
     map.on('webglcontextlost',()=>{setReady(false);setFailed(true);});
     const observer=new ResizeObserver(()=>map.resize());
     observer.observe(container.current);
-    return ()=>{observer.disconnect();map.remove();mapRef.current=null;};
+    return ()=>{
+      observer.disconnect();
+      for (const marker of markers.current.values()) marker.remove();
+      markers.current.clear();
+      map.remove();
+      mapRef.current=null;
+    };
   },[community]);
 
   useEffect(()=>{if (ready && mapRef.current) update(mapRef.current,latest.current);},[ready,selected,route,fix,arrival]);
@@ -202,6 +268,7 @@ export default function MapView(props:Props) {
     </div>
     <div className="map-key" aria-label="Villa categories">
       {['A','B','C','D'].map(letter=><span key={letter}><i className={`type-${letter}`}/>{letter}</span>)}
+      {community.locations.features.length>0 && <span className="location-marker-key"><i/>Estimated location</span>}
     </div>
   </section>;
 }

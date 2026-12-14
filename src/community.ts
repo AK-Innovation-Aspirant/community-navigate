@@ -16,9 +16,11 @@ export type Sign = {id: string; coordinates: Coord; road?: string; junction?: st
 export type Manifest = {schemaVersion: number; id: string; name: string; locality: string; bounds: [Coord,Coord];
   entranceNode: string; exitNode: string; villas: Villa[]; physicalEntrances: number; routingProfile: string;
   provenance: {osmSnapshotSha256: string; footprintExperiment: string; fieldVerifiedEntrances: number};
-  signage: Sign[]};
+  signage: Sign[]; villaLocationMarkers?: boolean};
+export type VillaLocation = {id: string; category: Villa['category']; kind: 'estimated-location';
+  confidence: 'approximate'; source: string};
 export type Community = { info: Manifest; network: Network; arrivals: Record<string, Arrival>;
-  geography: FeatureCollection; footprints: FeatureCollection; plots: FeatureCollection };
+  geography: FeatureCollection; footprints: FeatureCollection; plots: FeatureCollection; locations: FeatureCollection<Point,VillaLocation> };
 
 export function searchVillas(villas: Villa[], query: string, limit = 8) {
   const id = query.trim().toUpperCase().replace(/^VILLA[\s-]*/,'').replace(/[\s-]/g,'');
@@ -43,13 +45,17 @@ export async function loadCommunity(slug: string, base: string, signal?: AbortSi
     if (!response.ok) throw Error('Community data could not be loaded.');
     return response.json();
   }
-  const [info, network, geography, footprints, plots, provisional, verified] = await Promise.all([
-    file<Manifest>('community.json'), file<Network>('network.json'), file<FeatureCollection>('map.geojson'),
+  const manifest=file<Manifest>('community.json');
+  const estimatedLocations=manifest.then(info=>info.villaLocationMarkers
+    ? file<FeatureCollection<Point,VillaLocation>>('villa-locations.geojson')
+    : {type:'FeatureCollection' as const,features:[]});
+  const [info, network, geography, footprints, plots, provisional, verified, locations] = await Promise.all([
+    manifest, file<Network>('network.json'), file<FeatureCollection>('map.geojson'),
     file<FeatureCollection>('footprints.geojson'), file<FeatureCollection>('plots.geojson'),
     file<FeatureCollection<Point,Arrival>>('approaches.geojson'),
-    file<FeatureCollection<Point,Arrival>>('verified-arrivals.geojson'),
+    file<FeatureCollection<Point,Arrival>>('verified-arrivals.geojson'), estimatedLocations,
   ]);
   if (info.schemaVersion !== 1 || info.id !== slug) throw Error('Unsupported community data.');
-  return {info, network, geography, footprints, plots,
+  return {info, network, geography, footprints, plots, locations,
     arrivals: Object.fromEntries([...provisional.features,...verified.features].map(f => [f.properties.id,f.properties]))};
 }
