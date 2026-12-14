@@ -25,7 +25,11 @@ jobs:
           cache: npm
       - run: npm ci --include=dev
       - run: npm test
-      - run: npx playwright install --with-deps chromium webkit
+      - name: Install Playwright browsers and Linux dependencies
+        run: |
+          # The Ubuntu runner's Microsoft product feed is unrelated to Playwright.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          npx playwright install --with-deps chromium webkit
       - name: Build production site
         run: npm run build
       - name: Test production site on mobile viewports
