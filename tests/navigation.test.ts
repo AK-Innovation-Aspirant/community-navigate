@@ -36,7 +36,8 @@ test('Sterling package keeps source geometry, approaches, gates and unresolved v
   assert.equal(community.signage.length,0);
   const ids = new Set(approaches.map(f=>f.properties.id));
   for (const v of community.villas) assert.equal(Boolean(v.approach),ids.has(v.id));
-  for (const id of ['A19','C122']) assert.ok(!ids.has(id));
+  assert.equal(ids.size,246);
+  for (const id of ['A19','C122']) assert.equal(community.villas.find(v=>v.id===id)?.geometry,'Unplaced');
   for (const segment of sterling.edges) {
     assert.ok(segment.length > 0 && sterling.nodes[segment.a] && sterling.nodes[segment.b]);
   }
@@ -59,9 +60,9 @@ test('community routes resolve under the Pages base and local development root',
   assert.equal(resolveCommunitySlug('/community-navigate/a/b/','/community-navigate/'),'');
 });
 
-test('villa search finds exact, formatted and unresolved villa IDs',()=>{
+test('villa search finds exact, formatted and unplaced villa IDs',()=>{
   assert.equal(searchVillas(community.villas,' villa a-19 ')[0]?.id,'A19');
-  assert.equal(searchVillas(community.villas,'c122')[0]?.approach,null);
+  assert.equal(searchVillas(community.villas,'c122')[0]?.geometry,'Unplaced');
   assert.deepEqual(searchVillas(community.villas,'invalid'),[]);
 });
 
@@ -154,11 +155,24 @@ test('live acquisition waits for a usable fix and starts the route at the matche
 
 test('routing audit accounts for all 246 villas and checks recovered approaches and inferred numbering',()=>{
   const unrouted=community.villas.filter(v=>!v.approach);
-  assert.deepEqual(unrouted.map(v=>v.id),['A4','A19','C21','C122','C123','C124']);
-  assert.equal(approaches.length,240);
+  assert.deepEqual(unrouted,[]);
+  assert.equal(approaches.length,246);
+  for (const [status,ids] of [
+    ['approximate',['A4','A19','C21','C122','C123','C124']],['road-level',[]],
+  ] as const) {
+    assert.deepEqual(approaches.filter(f=>f.properties.status===status).map(f=>f.properties.id),ids);
+  }
   const recovered=approaches.filter(f=>f.properties.source.startsWith('Current villa geometry'));
   assert.deepEqual(recovered.map(f=>f.properties.id),['A2','A3','A7','B9','B63','B67','B83','D1']);
   assert.ok(recovered.every(f=>f.properties.status==='provisional'));
+  for (const [id,edge,fraction] of [
+    ['C21','759785461:0',0],['C123','791378207:0',0],['C124','1278979349:0',1],
+  ] as const) {
+    const endpoint=approaches.find(f=>f.properties.id===id)!.properties;
+    assert.equal(endpoint.edge,edge);
+    assert.equal(endpoint.fraction,fraction);
+    assert.ok(endpoint.endpointLabel);
+  }
   const b = (id:string) => recovered.find(f=>f.properties.id===id)!.properties;
   for (const id of ['B63','B83']) {
     assert.equal(b(id).numbering?.printedLabel,'B83');

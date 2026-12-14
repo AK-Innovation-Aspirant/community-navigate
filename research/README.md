@@ -44,3 +44,7 @@ The original OSM snapshot hash is `f0c31fbceb454e76a468faf61e901ef219672f30ba5e7
 The [approach recovery experiment](approach-recovery/README.md) documents the local follow-up on 14 unrouted villas, with same-extent visual comparisons and a 246-villa routing audit.
 
 The [schematic topology review](topology-review/README.md) investigates the eight remaining cases and documents the inferred B63 and B83 numbering and provisional routes.
+
+The [road-relative destination study](destination-estimation/README.md) estimates the remaining roadside locations independently of footprint placement and distinguishes villa-specific estimates from directions to a lane end or junction.
+
+The [endpoint review](endpoint-recovery/README.md) tests constrained, villa-specific destinations for C21, C123 and C124 and compares them against the earlier road-only previews.

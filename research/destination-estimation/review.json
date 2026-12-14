@@ -1,0 +1,8 @@
+{
+  "A4": {"method":"same_side","confidence":"approximate","label":"Inner radial near A4","evidence":"A5–A3 schematic spacing on the same road side. Estimated roadside location only."},
+  "A19": {"method":"same_side","confidence":"approximate","label":"Inner radial near A19","evidence":"A20–A18 spacing and order. The A18 anchor is provisional and the A19 roof identity remains unresolved."},
+  "C21": {"method":"start","confidence":"road-level","label":"Lane 12 at Outer radial","evidence":"C22 and C23 extrapolate past Lane 12. The schematic identifies the Lane 12 entrance junction; C20 belongs to nearby Lane 11."},
+  "C122": {"method":"same_side_with_endpoints","confidence":"approximate","label":"Lane 08 near C122","evidence":"Lane 08 end and B51 bracket the source position. B51–B52 extrapolation also lands on the same mapped segment. C122's parcel remains unplaced."},
+  "C123": {"method":"start","confidence":"road-level","label":"Northern end of Lane 08","evidence":"Endpoint-constrained and B51–B52 fits disagree on whether the inferred station lies on the mapped lane."},
+  "C124": {"method":"end","confidence":"road-level","label":"Western Main drive junction","evidence":"The source assigns Main drive, but places the villa beyond its western end. This shared junction is labelled as the destination."}
+}

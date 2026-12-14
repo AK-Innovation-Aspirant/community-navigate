@@ -57,6 +57,7 @@ for(const name of targetNames) {
   }
   const approachFeatures=[...data['approaches.geojson'].features,...data['verified-arrivals.geojson'].features];
   const approaches=Object.fromEntries(approachFeatures.map(feature=>[feature.properties.id,feature.geometry.coordinates]));
+  const confidence=Object.fromEntries(approachFeatures.map(f=>[f.properties.id,f.properties.status]));
   const distances=Object.fromEntries(approachFeatures.map(feature=>{
     const route=calculateRoute(data['network.json'],data['community.json'].entranceNode,feature.properties,true);
     return [feature.properties.id,route ? `${Math.round(route.length)} m` : null];
@@ -66,7 +67,7 @@ for(const name of targetNames) {
     const g=f.geometry;
     return [f.properties.id,g.type==='Polygon'?g.coordinates[0]:g.type==='MultiPolygon'?g.coordinates.flatMap(p=>p[0]):[g.coordinates]];
   }));
-  targets[name]={url,approaches,distances,villas,shapes,assets,hashes,headers:response.headers(),htmlHash:sha(Buffer.from(html))};
+  targets[name]={url,approaches,confidence,distances,villas,shapes,assets,hashes,headers:response.headers(),htmlHash:sha(Buffer.from(html))};
 }
 let deployment={};
 if(targets.deployed) {
@@ -143,9 +144,13 @@ async function run(group) {
   try {
     let completed=0;
     for(const id of pending) {
+      if(page.isClosed() || !browser.isConnected()) {
+        await writeFile(checkpoint,JSON.stringify(rows));
+        throw new Error(`Browser closed during ${label}; resume from its checkpoint`);
+      }
       diagnostics=[];
       const expected=bundle.approaches[id];
-      const row={...group,id,expectedApproach:!!expected,expectedDistance:bundle.distances[id]};
+      const row={...group,id,expectedApproach:!!expected,expectedDistance:bundle.distances[id],confidence:bundle.confidence[id]};
       let stage='open';
       try {
         if(mode==='fresh' || !previous) await open(mode==='fresh');
@@ -199,6 +204,16 @@ async function run(group) {
           }
           if(!row.frame) throw new Error('Automatic frame clipped a route vertex or selected property');
           if(row.stray>Math.max(5,row.blue/60)) throw new Error('Blue pixels outside the new route corridor');
+          if(row.confidence==='road-level') {
+            if(!row.message?.includes('Road directions only. Villa entrance unknown.') ||
+                await page.getByRole('button',{name:'Start navigation'}).isVisible()) {
+              throw new Error('Road-level preview implies a villa-specific arrival');
+            }
+          }
+          if(row.confidence==='approximate' &&
+              !await page.getByText('Estimated roadside location. Check the villa number.').isVisible()) {
+            throw new Error('Estimated roadside approach has no uncertainty warning');
+          }
           row.result='visible';
           row.category='';
           row.cause='';

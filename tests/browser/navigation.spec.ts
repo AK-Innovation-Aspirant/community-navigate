@@ -94,7 +94,7 @@ test('direct community URL shows the map, and search previews a route without GP
   const input=page.getByRole('combobox',{name:'Destination'});
   await input.fill('C122');
   await page.getByRole('option',{name:/C122/}).click();
-  await expect(page.getByText('Navigation unavailable for this villa.')).toBeVisible();
+  await expect(page.getByText('Estimated roadside location. Check the villa number.')).toBeVisible();
   await input.fill('B7');
   await page.getByRole('option',{name:/B73/}).click();
   await expect(page.getByRole('heading',{name:'Villa B73'})).toBeVisible();
@@ -207,7 +207,7 @@ test('villa suggestions select by touch and after input focus is lost',async({pa
   await expectPreview();
 });
 
-test('D1 previews a provisional Lane 18 route and selecting A4 clears it',async({page})=>{
+test('D1 previews a provisional route and C124 names its estimated junction destination',async({page})=>{
   await page.goto(communityPath);
   const input=page.getByRole('combobox',{name:'Destination'});
   await input.fill('D1');
@@ -216,12 +216,13 @@ test('D1 previews a provisional Lane 18 route and selecting A4 clears it',async(
   await expect(page.locator('.distance strong')).toHaveText('266 m');
   await expect(page.getByText('Approximate approach. Confirm the villa on arrival.')).toBeVisible();
   await expect(page.getByRole('button',{name:'Fit route'})).toBeEnabled();
-  await input.fill('A4');
-  await page.getByRole('option',{name:/^A4\b/}).tap();
-  await expect(page.getByRole('heading',{name:'Villa A4'})).toBeVisible();
-  await expect(page.getByText('The inherited approach does not fit the current road and villa geometry.')).toBeVisible();
-  await expect(page.getByRole('button',{name:'Start navigation'})).toHaveCount(0);
-  await expect(page.getByRole('button',{name:'Fit route'})).toBeDisabled();
+  await input.fill('C124');
+  await page.getByRole('option',{name:/^C124\b/}).tap();
+  await expect(page.getByRole('heading',{name:'Villa C124'})).toBeVisible();
+  await expect(page.getByText('Western Main drive junction',{exact:true})).toBeVisible();
+  await expect(page.getByText(/Estimated roadside location\. Check the villa number\./)).toBeVisible();
+  await expect(page.getByRole('button',{name:'Start navigation'})).toBeEnabled();
+  await expect(page.getByRole('button',{name:'Fit route'})).toBeEnabled();
 });
 
 test('Lane 07 inferred numbers have distinct provisional routes and a warning',async({page})=>{

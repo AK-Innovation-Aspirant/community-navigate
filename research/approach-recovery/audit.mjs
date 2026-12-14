@@ -19,7 +19,7 @@ function load(dir) {
     const point=points.get(villa.id);
     assert.equal(Boolean(villa.approach),Boolean(point),villa.id);
     if (!point) continue;
-    assert.equal(point.properties.status,'provisional');
+    assert.ok(['provisional','verified','approximate','road-level'].includes(point.properties.status),villa.id);
     assert.ok(point.properties.fraction>=0 && point.properties.fraction<=1);
     const route=calculateRoute(network,manifest.entranceNode,point.properties,true);
     assert.ok(route,villa.id);
@@ -35,7 +35,7 @@ for(const name of ['map.geojson','network.json','plots.geojson','footprints.geoj
 const baseline=load(beforeDirectory);
 const recovered=load(afterDirectory);
 assert.deepEqual([...baseline.villas.keys()],[...recovered.villas.keys()]);
-const rows=['villa,road,result,edge,fraction,approach_offset_m,gate_route_m'];
+const rows=['villa,road,result,confidence,edge,fraction,approach_offset_m,gate_route_m'];
 for (const [id,villa] of recovered.villas) {
   const point=recovered.points.get(id)?.properties;
   const prior=baseline.points.get(id);
@@ -45,7 +45,7 @@ for (const [id,villa] of recovered.villas) {
     assert.deepEqual(recovered.points.get(id),prior,id);
     assert.deepEqual(route,baseline.routes.get(id),id);
   }
-  rows.push([id,villa.road,result,point?.edge,point?.fraction,point?.geometryOffsetM,route?.length.toFixed(2)].join(','));
+  rows.push([id,villa.road,result,point?.status,point?.edge,point?.fraction,point?.geometryOffsetM,route?.length.toFixed(2)].join(','));
 }
 writeFileSync(output ?? new URL('routing-audit.csv',import.meta.url),rows.join('\n')+'\n');
 console.log(`${baseline.routes.size} → ${recovered.routes.size} routes; ${246-recovered.routes.size} unresolved; all existing routes and geometry identical.`);

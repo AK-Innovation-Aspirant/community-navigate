@@ -39,7 +39,7 @@ def elements(g):
         yield g
 
 
-def panel(centre, roads, villas, approaches, key, probe, alternates):
+def panel(centre, roads, villas, approaches, key, probe, alternates, road_level=False):
     radius = 43
     extents = box(centre.x-radius,centre.y-radius,centre.x+radius,centre.y+radius)
     xy = lambda x, y: (round((x-centre.x+radius)*4.4,2), round((centre.y+radius-y)*4.4,2))
@@ -90,12 +90,12 @@ def panel(centre, roads, villas, approaches, key, probe, alternates):
         if name!=key:
             draw(point,"#7d9688","#ffffff",1)
     if key in approaches:
-        draw(approaches[key],"#2462b7","#ffffff",1.5)
+        draw(approaches[key],"#963d6d" if road_level else "#2462b7","#ffffff",1.5)
     shapes.append('<path d="M 21 351 v 10 h 44 v -10" fill="none" stroke="#263c34"/><text x="43" y="347" text-anchor="middle">10 m</text></svg>')
     return "".join(shapes)
 
 
-def main(snapshot, baseline, recovered, topology=False):
+def main(snapshot, baseline, recovered, topology=False, destination=False, endpoint=False):
     _, _, _, _, _, _, _, _, branches, project = prepare(snapshot,read(PRIOR/"sterling.json"))
     villas = extract(ROOT/"data/sterling.png")
     original = {v["id"]:v for v in villas}
@@ -115,6 +115,14 @@ def main(snapshot, baseline, recovered, topology=False):
                         "f19e18af-2421-400c-a68d-b53d54344312"}]
     cards = []
     ids = [name for name in IDS if name not in {"A2","A3","A7","B9","B67","D1"}] if topology else IDS
+    if destination:
+        ids=["A4","A19","C21","C122","C123","C124"]
+    if endpoint:
+        ids=["C21","C123","C124"]
+    previous_fallback={f["properties"]["id"] for f in read(baseline/"approaches.geojson")["features"]
+                       if f["properties"]["status"]=="road-level"}
+    fallback={f["properties"]["id"] for f in read(recovered/"approaches.geojson")["features"]
+              if f["properties"]["status"]=="road-level"}
     for name in ids:
         v, row = original[name],register[name]
         x,y = v["image_x"],v["image_y"]
@@ -132,6 +140,8 @@ def main(snapshot, baseline, recovered, topology=False):
             branch = next(b for b in branches[row["road"]] if b.key==row["road_branch"])
             probe = transform_plot(pixels[name],(x,y),branch)
             centre = probe.representative_point()
+            if name in points[1]:
+                centre = centre.union(points[1][name]).centroid
         candidates = alternatives if name=="A19" else []
         diagnostics = []
         if topology and name in {"C21","C122","C123"}:
@@ -142,11 +152,17 @@ def main(snapshot, baseline, recovered, topology=False):
             branch = next(b for b in branches[row["road"]] if b.key==row["road_branch"])
             diagnostic = branch.ground.interpolate(branch.ground.project(centre))
             diagnostics = [LineString([centre,diagnostic])]
-        maps = [panel(centre,roads,geometry,points[0],name,probe,[] if topology else candidates),
-                panel(centre,roads,geometry,points[1],name,probe,candidates+diagnostics)]
+        maps = [panel(centre,roads,geometry,points[0],name,probe,[] if topology else candidates,name in previous_fallback),
+                panel(centre,roads,geometry,points[1],name,probe,candidates+diagnostics,name in fallback)]
         outcome = "Provisional approach recovered" if name in points[1] else "Still unresolved"
         before = "238-route baseline" if topology else "Published baseline"
         after = "Topology review" if topology else "Local recovery"
+        if destination:
+            before,after="240-route baseline","Road-relative destination"
+            outcome="Road-level directions only" if name in fallback else "Estimated villa roadside point"
+        if endpoint:
+            before,after="Road-only preview","Estimated villa roadside point"
+            outcome="Mapped endpoint selected from the assigned road and villa evidence"
         cards.append(f'<section id="{name}"><h2>{name} · {escape(row["road"])}</h2><p>{outcome}</p><div class="panels">'
                      f'<figure><figcaption>Original Sterling layout</figcaption><img src="data:image/png;base64,{url}" alt="Source layout centred on {name}"></figure>'
                      f'<figure><figcaption>{before}</figcaption>{maps[0]}</figure>'
@@ -155,6 +171,12 @@ def main(snapshot, baseline, recovered, topology=False):
     directory = HERE.parent/"topology-review" if topology else HERE
     legend = ("Amber marks rejected affine/regional probes, connector trials or competing footprints." if topology
               else "Amber outlines show selected competing A19 footprint evidence.")
+    if destination:
+        directory=HERE.parent/"destination-estimation"
+        legend="Magenta marks a road-level junction or lane end with no villa entrance claim. Amber outlines show competing A19 footprint evidence."
+    if endpoint:
+        directory=HERE.parent/"endpoint-recovery"
+        legend="The prior magenta preview and new blue roadside marker share the same mapped endpoint. No villa geometry or road was moved."
     (directory/"comparison.html").write_text(f'''<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sterling route recovery comparisons</title><style>
@@ -176,4 +198,6 @@ if __name__ == "__main__":
     for name in ["snapshot","baseline","recovered"]:
         parser.add_argument(name,type=Path)
     parser.add_argument("--topology",action="store_true",help="Render the eight-villa topology follow-up.")
+    parser.add_argument("--destination",action="store_true",help="Render the six road-relative destination cases.")
+    parser.add_argument("--endpoint",action="store_true",help="Render the three endpoint-review cases.")
     main(**vars(parser.parse_args()))

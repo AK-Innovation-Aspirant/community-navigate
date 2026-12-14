@@ -71,6 +71,7 @@ function NavigationPage({community}:{community:Community}) {
   const [startedAt,setStartedAt]=useState(0);
   const [simSpeed,setSimSpeed]=useState(1);
   const arrival=destination ? arrivals[destination.approach ?? destination.id] : undefined;
+  const roadOnly=arrival?.status==='road-level';
   const edge=arrival && network.edges.find(e=>e.id===arrival.edge);
   const preview=useMemo(()=>arrival ? calculateRoute(network,info.entranceNode,arrival,true) : null,[arrival,network,info]);
   const arrivalCoord=useMemo(()=>edge && arrival ? interpolate(network.nodes[edge.a],network.nodes[edge.b],arrival.fraction)
@@ -163,7 +164,7 @@ function NavigationPage({community}:{community:Community}) {
   },[mode,preview,arrival,network,stop,simSpeed,finished]);
 
   function start(next:'live'|'simulate') {
-    if (!preview) return;
+    if (!preview || roadOnly) return;
     setGpsError('');
     setSession(next==='simulate' ? {nav:startNavigation(preview)} : {});
     setStartedAt(Date.now());
@@ -179,7 +180,9 @@ function NavigationPage({community}:{community:Community}) {
   const currentLeg=confident && nav.route.legs.find(leg=>leg.start+leg.length>nav.progress);
   const guidance=upcoming ? `${upcoming.text} in ${formatDistance(upcoming.at-(nav?.progress ?? 0))}`
     : currentLeg ? `Follow ${currentLeg.edge.name}` : '';
-  const status=finished ? "You're near your destination."
+  const status=finished ? (arrival?.status==='approximate'
+    ? "You're near the estimated roadside point. Check the villa number."
+    : "You're near your destination.")
     : session.status==='uncertain' || nav?.status==='uncertain' || (stale && !!nav?.last)
       ? 'Location uncertain. Move to an open area.'
       : session.status==='unavailable' ? 'No route from your location.'
@@ -249,8 +252,14 @@ function NavigationPage({community}:{community:Community}) {
               {destination.reason && <p>{destination.reason}</p>}
             </div>}
           {preview && arrival?.numbering?.status==='inferred' && <p className="tip">Villa numbering inferred from the layout. Check the door number.</p>}
-          {preview && arrival?.status!=='verified' && <p className="tip">Approximate approach. Confirm the villa on arrival.</p>}
-          {preview && mode==='idle' && <>
+          {preview && roadOnly && <p className="notice"><strong>{arrival?.label}</strong><br/>
+            Road directions only. Villa entrance unknown.</p>}
+          {preview && arrival?.status==='approximate' && <p className="tip">
+            {arrival.endpointLabel && <><strong>{arrival.endpointLabel}</strong><br/></>}
+            Estimated roadside location. Check the villa number.
+          </p>}
+          {preview && arrival?.status==='provisional' && <p className="tip">Approximate approach. Confirm the villa on arrival.</p>}
+          {preview && !roadOnly && mode==='idle' && <>
             <button className="primary" onClick={()=>start('live')}>Start navigation <span aria-hidden="true">↗</span></button>
             {developerMode && <button className="secondary" onClick={()=>start('simulate')}>Simulate GPS</button>}
           </>}
@@ -265,7 +274,7 @@ function NavigationPage({community}:{community:Community}) {
         </section>}
         <details className="map-info"><summary>Map and route details</summary>
           {preview && mode==='idle' && <ol className="steps">{preview.instructions.map((step,i)=>
-            <li key={i}>{step.text} <small>{formatDistance(step.at)}</small></li>)}</ol>}
+            <li key={i}>{roadOnly && step.kind==='arrival' ? `Reach ${arrival?.label}` : step.text} <small>{formatDistance(step.at)}</small></li>)}</ol>}
           <p>{info.routingProfile}. The gate and access rules need on-site confirmation. Villa geometry and road approaches are provisional unless marked verified.</p>
           <p>Roads © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Footprints from <a href="https://docs.overturemaps.org/attribution/">Overture Maps Foundation</a> and OSM.</p>
           <p><a href={`${import.meta.env.BASE_URL}communities/${info.id}/SOURCES.md`}>Dataset credits, licences and downloads</a></p>

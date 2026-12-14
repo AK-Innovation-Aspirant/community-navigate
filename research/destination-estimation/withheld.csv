@@ -1,0 +1,235 @@
+id,road,side,method,anchors,predicted,reference,along_error,geographic_error,outside,reachable,order_violation,road_label_violation,side_label_violation
+A1,Inner radial,Right,interpolation,A2/A33,118.83,122.622,3.792,3.791,False,True,False,False,False
+A5,Inner radial,Right,extrapolation,A3/A2,51.228,43.0,8.228,8.228,False,True,False,False,False
+A6,Inner radial,Right,extrapolation,A8/A7,441.013,453.235,12.223,12.223,False,True,False,False,False
+A8,Inner radial,Right,interpolation,A9/A7,391.035,394.378,3.343,3.342,False,True,False,False,False
+A9,Inner radial,Right,interpolation,A10/A8,380.171,379.894,0.277,0.277,False,True,False,False,False
+A10,Inner radial,Right,interpolation,A11/A9,370.346,370.202,0.144,0.144,False,True,False,False,False
+A11,Inner radial,Right,interpolation,A12/A10,316.117,314.314,1.803,1.803,False,True,False,False,False
+A12,Inner radial,Right,interpolation,A13/A11,289.31,289.308,0.002,0.003,False,True,False,False,False
+A13,Inner radial,Right,interpolation,A14/A12,284.265,284.368,0.103,0.103,False,True,False,False,False
+A14,Inner radial,Right,interpolation,A15/A13,265.297,265.301,0.004,0.005,False,True,False,False,False
+A15,Inner radial,Right,interpolation,A16/A14,248.225,248.259,0.034,0.034,False,True,False,False,False
+A16,Inner radial,Right,interpolation,A17/A15,237.743,237.784,0.041,0.041,False,True,False,False,False
+A17,Inner radial,Right,interpolation,A18/A16,220.129,220.125,0.004,0.004,False,True,False,False,False
+A18,Inner radial,Right,interpolation,A20/A17,201.598,200.774,0.824,0.824,False,True,False,False,False
+A20,Inner radial,Right,interpolation,A32/A18,174.862,174.857,0.005,0.005,False,True,False,False,False
+A21,18,Right,interpolation,D1/A22,18.687,17.044,1.643,1.643,False,True,False,False,False
+A22,18,Right,interpolation,A21/A23,30.613,30.606,0.007,0.007,False,True,False,False,False
+A23,18,Right,interpolation,A22/A24,45.788,45.795,0.007,0.008,False,True,False,False,False
+A24,18,Right,interpolation,A23/A25,59.678,59.678,0.0,0.0,False,True,False,False,False
+A25,18,Right,interpolation,A24/A26,74.859,74.853,0.006,0.007,False,True,False,False,False
+A26,18,Right,interpolation,A25/A27,89.795,89.8,0.006,0.007,False,True,False,False,False
+A27,18,Right,interpolation,A26/A28,105.315,105.311,0.004,0.006,False,True,False,False,False
+A28,18,Right,interpolation,A27/A29,119.107,119.114,0.007,0.007,False,True,False,False,False
+A29,18,Right,interpolation,A28/A30,134.714,134.708,0.006,0.007,False,True,False,False,False
+A30,18,Right,interpolation,A29/A31,148.25,148.251,0.0,0.002,False,True,False,False,False
+A31,18,Right,extrapolation,A29/A30,163.83,163.829,0.001,0.004,False,True,False,False,False
+A32,Inner radial,Right,interpolation,A33/A20,168.651,168.557,0.094,0.094,False,True,False,False,False
+A33,Inner radial,Right,interpolation,A1/A32,147.758,150.361,2.603,2.603,False,True,False,False,False
+B3,Outer radial,Right,extrapolation,B4/B5,17.211,17.573,0.363,0.363,False,True,False,False,False
+B4,Outer radial,Right,interpolation,B3/B5,32.144,31.901,0.243,0.243,False,True,False,False,False
+B5,Outer radial,Right,interpolation,B4/B6,61.914,61.683,0.232,0.232,False,True,False,False,False
+B6,Outer radial,Right,interpolation,B5/B7,76.592,76.597,0.005,0.005,False,True,False,False,False
+B7,Outer radial,Right,interpolation,B6/B8,94.17,94.459,0.289,0.289,False,True,False,False,False
+B8,Outer radial,Right,interpolation,B7/B9,205.562,203.685,1.876,1.876,False,True,False,False,False
+B10,Outer radial,Right,interpolation,B9/B11,247.717,246.843,0.874,0.874,False,True,False,False,False
+B11,Outer radial,Right,interpolation,B10/B12,262.026,262.019,0.007,0.008,False,True,False,False,False
+B12,Outer radial,Right,interpolation,B11/B13,276.277,276.025,0.252,0.252,False,True,False,False,False
+B13,Outer radial,Right,interpolation,B12/B14,294.066,294.072,0.006,0.006,False,True,False,False,False
+B14,Outer radial,Right,extrapolation,B12/B13,308.826,308.816,0.01,0.01,False,True,False,False,False
+B15,Outer radial,Left,extrapolation,B17/B16,280.125,281.144,1.019,1.016,False,True,False,False,False
+B16,Outer radial,Left,interpolation,B17/B15,255.631,255.162,0.469,0.469,False,True,False,False,False
+B17,Outer radial,Left,interpolation,B18/B16,234.019,233.901,0.118,0.118,False,True,False,False,False
+B18,Outer radial,Left,interpolation,B19/B17,215.654,215.652,0.002,0.002,False,True,False,False,False
+B19,Outer radial,Left,interpolation,B20/B18,200.627,200.614,0.013,0.013,False,True,False,False,False
+B20,Outer radial,Left,interpolation,B21/B19,179.463,179.455,0.009,0.009,False,True,False,False,False
+B21,Outer radial,Left,interpolation,B22/B20,164.575,164.57,0.004,0.005,False,True,False,False,False
+B22,Outer radial,Left,interpolation,B23/B21,149.138,149.056,0.082,0.082,False,True,False,False,False
+B23,Outer radial,Left,interpolation,B24/B22,123.246,123.146,0.1,0.101,False,True,False,False,False
+B24,Outer radial,Left,interpolation,B25/B23,106.509,106.441,0.068,0.068,False,True,False,False,False
+B25,Outer radial,Left,interpolation,B26/B24,84.118,84.069,0.048,0.049,False,True,False,False,False
+B26,Outer radial,Left,interpolation,B87/B25,66.533,66.465,0.067,0.067,False,True,False,False,False
+B27,13,Right,extrapolation,B28/B29,12.019,12.015,0.004,0.006,False,True,False,False,False
+B28,13,Right,interpolation,B27/B29,29.448,29.45,0.002,0.006,False,True,False,False,False
+B29,13,Right,interpolation,B28/B30,44.586,44.584,0.003,0.005,False,True,False,False,False
+B30,13,Right,interpolation,B29/B31,60.719,60.724,0.005,0.007,False,True,False,False,False
+B31,13,Right,interpolation,B30/B32,75.557,75.552,0.005,0.005,False,True,False,False,False
+B32,13,Right,extrapolation,B30/B31,91.761,91.772,0.011,0.012,False,True,False,False,False
+B33,14,Left,extrapolation,B35/B34,83.909,83.893,0.016,0.016,False,True,False,False,False
+B34,14,Left,interpolation,B35/B33,66.525,66.532,0.007,0.008,False,True,False,False,False
+B35,14,Left,interpolation,B36/B34,51.094,51.088,0.006,0.007,False,True,False,False,False
+B36,14,Left,interpolation,B37/B35,35.434,35.439,0.005,0.006,False,True,False,False,False
+B37,14,Left,interpolation,B38/B36,20.976,20.974,0.002,0.003,False,True,False,False,False
+B38,14,Left,extrapolation,B37/B36,4.513,4.517,0.004,0.004,False,True,False,False,False
+B39,14,Right,extrapolation,B40/B41,4.295,4.3,0.005,0.005,False,True,False,False,False
+B40,14,Right,interpolation,B39/B41,21.228,21.226,0.002,0.003,False,True,False,False,False
+B41,14,Right,interpolation,B40/B42,35.994,35.996,0.002,0.002,False,True,False,False,False
+B42,14,Right,interpolation,B41/B43,52.626,52.626,0.001,0.001,False,True,False,False,False
+B43,14,Right,interpolation,B42/B44,67.79,67.794,0.004,0.005,False,True,False,False,False
+B44,14,Right,extrapolation,B42/B43,84.364,84.356,0.007,0.008,False,True,False,False,False
+B45,15,Left,extrapolation,B47/B46,91.313,91.307,0.006,0.006,False,True,False,False,False
+B46,15,Left,interpolation,B47/B45,73.834,73.837,0.003,0.005,False,True,False,False,False
+B47,15,Left,interpolation,B48/B46,58.985,58.982,0.003,0.003,False,True,False,False,False
+B48,15,Left,interpolation,B49/B47,42.757,42.759,0.002,0.004,False,True,False,False,False
+B49,15,Left,interpolation,B50/B48,27.455,27.452,0.003,0.004,False,True,False,False,False
+B50,15,Left,extrapolation,B49/B48,10.634,10.641,0.006,0.008,False,True,False,False,False
+B51,08,Left,extrapolation,B52/B53,39.32,34.258,5.062,4.969,False,True,False,False,False
+B52,08,Left,interpolation,B51/B53,52.071,54.6,2.529,2.529,False,True,False,False,False
+B53,08,Left,interpolation,B52/B54,69.854,69.857,0.003,0.004,False,True,False,False,False
+B54,08,Left,interpolation,B53/B55,84.304,84.303,0.001,0.004,False,True,False,False,False
+B55,08,Left,interpolation,B54/B56,100.184,100.183,0.001,0.005,False,True,False,False,False
+B56,08,Left,interpolation,B55/B86,114.408,114.406,0.002,0.002,False,True,False,False,False
+B57,08,Left,interpolation,B85/B58,161.394,161.4,0.006,0.007,False,True,False,False,False
+B58,08,Left,interpolation,B57/B59,175.011,175.002,0.009,0.009,False,True,False,False,False
+B59,08,Left,interpolation,B58/B60,190.965,190.971,0.006,0.006,False,True,False,False,False
+B60,08,Left,extrapolation,B58/B59,206.384,206.373,0.012,0.012,False,True,False,False,False
+B61,07,Right,extrapolation,B63/B62,112.559,113.977,1.418,1.418,False,True,False,False,False
+B62,07,Right,interpolation,B63/B61,99.591,98.944,0.647,0.647,False,True,False,False,False
+B64,07,Right,interpolation,B65/B84,40.138,40.131,0.007,0.008,False,True,False,False,False
+B65,07,Right,interpolation,B66/B64,26.535,26.543,0.008,0.008,False,True,False,False,False
+B66,07,Right,interpolation,B67/B65,14.734,11.875,2.858,2.858,False,True,False,False,False
+B68,03,Left,extrapolation,B69/B70,3.057,3.045,0.013,0.013,False,True,False,False,False
+B69,03,Left,interpolation,B68/B70,16.551,16.557,0.007,0.007,False,True,False,False,False
+B70,03,Left,interpolation,B69/B71,30.981,30.978,0.003,0.005,False,True,False,False,False
+B71,03,Left,interpolation,B70/B72,44.823,44.82,0.003,0.003,False,True,False,False,False
+B72,03,Left,extrapolation,B70/B71,58.676,58.681,0.005,0.007,False,True,False,False,False
+B73,Main drive,Right,extrapolation,B75/B74,77.502,77.507,0.005,0.005,False,True,False,False,False
+B74,Main drive,Right,interpolation,B75/B73,62.755,62.753,0.003,0.005,False,True,False,False,False
+B75,Main drive,Right,interpolation,B76/B74,48.923,48.927,0.004,0.005,False,True,False,False,False
+B76,Main drive,Right,interpolation,B77/B75,34.588,34.587,0.001,0.006,False,True,False,False,False
+B77,Main drive,Right,extrapolation,B76/B75,21.191,21.193,0.002,0.003,False,True,False,False,False
+B80,05,Right,extrapolation,B82/B81,31.401,31.396,0.005,0.007,False,True,False,False,False
+B81,05,Right,interpolation,B82/B80,20.013,20.016,0.003,0.004,False,True,False,False,False
+B82,05,Right,extrapolation,B81/B80,7.474,7.469,0.006,0.006,False,True,False,False,False
+B84,07,Right,interpolation,B64/B83,55.863,55.799,0.064,0.064,False,True,False,False,False
+B85,08,Left,interpolation,B86/B57,146.411,146.41,0.001,0.001,False,True,False,False,False
+B86,08,Left,interpolation,B56/B85,130.118,130.12,0.002,0.005,False,True,False,False,False
+B87,Outer radial,Left,interpolation,B88/B26,43.859,43.832,0.027,0.027,False,True,False,False,False
+B88,Outer radial,Left,extrapolation,B87/B26,25.725,25.773,0.048,0.048,False,True,False,False,False
+C3,11,Left,extrapolation,C4/C5,7.507,7.496,0.011,0.011,False,True,False,False,False
+C4,11,Left,interpolation,C3/C5,22.892,22.897,0.005,0.005,False,True,False,False,False
+C5,11,Left,interpolation,C4/C6,36.363,36.355,0.008,0.008,False,True,False,False,False
+C6,11,Left,interpolation,C5/C7,49.785,49.789,0.004,0.005,False,True,False,False,False
+C7,11,Left,interpolation,C6/C8,65.176,65.18,0.004,0.005,False,True,False,False,False
+C8,11,Left,interpolation,C7/C9,79.224,79.22,0.004,0.004,False,True,False,False,False
+C9,11,Left,interpolation,C8/C10,94.525,94.523,0.001,0.005,False,True,False,False,False
+C10,11,Left,interpolation,C9/C11,107.711,107.715,0.004,0.005,False,True,False,False,False
+C11,11,Left,extrapolation,C9/C10,123.772,123.762,0.01,0.01,False,True,False,False,False
+C12,11,Right,extrapolation,C14/C13,126.299,126.287,0.012,0.013,False,True,False,False,False
+C13,11,Right,interpolation,C14/C12,111.324,111.33,0.006,0.006,False,True,False,False,False
+C14,11,Right,interpolation,C15/C13,96.534,96.525,0.009,0.009,False,True,False,False,False
+C15,11,Right,interpolation,C16/C14,81.725,81.73,0.005,0.007,False,True,False,False,False
+C16,11,Right,interpolation,C17/C15,67.06,67.059,0.001,0.006,False,True,False,False,False
+C17,11,Right,interpolation,C18/C16,52.081,52.077,0.003,0.006,False,True,False,False,False
+C18,11,Right,interpolation,C19/C17,38.813,38.816,0.003,0.005,False,True,False,False,False
+C19,11,Right,interpolation,C20/C18,24.993,24.993,0.0,0.005,False,True,False,False,False
+C20,11,Right,extrapolation,C19/C18,9.893,9.893,0.001,0.004,False,True,False,False,False
+C22,12,Left,extrapolation,C23/C24,13.164,13.162,0.002,0.003,False,True,False,False,False
+C23,12,Left,interpolation,C22/C24,27.708,27.709,0.001,0.001,False,True,False,False,False
+C24,12,Left,interpolation,C23/C25,43.949,43.942,0.007,0.007,False,True,False,False,False
+C25,12,Left,interpolation,C24/C26,59.028,59.035,0.008,0.008,False,True,False,False,False
+C26,12,Left,interpolation,C25/C27,75.902,75.899,0.003,0.003,False,True,False,False,False
+C27,12,Left,interpolation,C26/C28,90.446,90.448,0.002,0.003,False,True,False,False,False
+C28,12,Left,extrapolation,C26/C27,108.745,108.741,0.004,0.004,False,True,False,False,False
+C29,12,Right,extrapolation,C31/C30,113.056,113.049,0.008,0.008,False,True,False,False,False
+C30,12,Right,interpolation,C31/C29,95.552,95.556,0.004,0.005,False,True,False,False,False
+C31,12,Right,interpolation,C32/C30,80.184,80.183,0.002,0.005,False,True,False,False,False
+C32,12,Right,interpolation,C33/C31,64.185,64.188,0.003,0.004,False,True,False,False,False
+C33,12,Right,interpolation,C34/C32,48.718,48.715,0.003,0.004,False,True,False,False,False
+C34,12,Right,extrapolation,C33/C32,31.01,31.016,0.006,0.006,False,True,False,False,False
+C35,13,Left,extrapolation,C36/C37,7.484,7.486,0.001,0.004,False,True,False,False,False
+C36,13,Left,interpolation,C35/C37,24.917,24.916,0.001,0.001,False,True,False,False,False
+C37,13,Left,interpolation,C36/C38,40.114,40.109,0.005,0.005,False,True,False,False,False
+C38,13,Left,interpolation,C37/C39,56.012,56.017,0.005,0.007,False,True,False,False,False
+C39,13,Left,interpolation,C38/C40,70.771,70.771,0.001,0.001,False,True,False,False,False
+C40,13,Left,extrapolation,C38/C39,87.498,87.499,0.001,0.003,False,True,False,False,False
+C41,15,Right,extrapolation,C43/C42,98.75,98.764,0.014,0.014,False,True,False,False,False
+C42,15,Right,interpolation,C43/C41,82.09,82.084,0.007,0.007,False,True,False,False,False
+C43,15,Right,interpolation,C44/C42,67.074,67.08,0.006,0.006,False,True,False,False,False
+C44,15,Right,interpolation,C45/C43,49.875,49.869,0.006,0.006,False,True,False,False,False
+C45,15,Right,interpolation,C46/C44,34.683,34.686,0.003,0.004,False,True,False,False,False
+C46,15,Right,interpolation,C47/C45,18.599,18.596,0.003,0.004,False,True,False,False,False
+C47,15,Right,extrapolation,C46/C45,2.971,2.978,0.007,0.007,False,True,False,False,False
+C48,16,Left,extrapolation,C49/C50,31.353,31.344,0.009,0.009,False,True,False,False,False
+C49,16,Left,interpolation,C48/C50,46.484,46.488,0.005,0.005,False,True,False,False,False
+C50,16,Left,interpolation,C49/C51,61.787,61.786,0.001,0.002,False,True,False,False,False
+C51,16,Left,interpolation,C50/C52,76.18,76.177,0.003,0.003,False,True,False,False,False
+C52,16,Left,interpolation,C51/C53,91.834,91.839,0.006,0.006,False,True,False,False,False
+C53,16,Left,interpolation,C52/C54,105.956,105.949,0.008,0.008,False,True,False,False,False
+C54,16,Left,extrapolation,C52/C53,121.812,121.828,0.016,0.016,False,True,False,False,False
+C55,16,Right,extrapolation,C57/C56,126.488,126.497,0.009,0.009,False,True,False,False,False
+C56,16,Right,interpolation,C57/C55,110.4,110.396,0.004,0.006,False,True,False,False,False
+C57,16,Right,interpolation,C58/C56,96.052,96.054,0.003,0.003,False,True,False,False,False
+C58,16,Right,interpolation,C59/C57,80.807,80.806,0.001,0.004,False,True,False,False,False
+C59,16,Right,interpolation,C60/C58,66.058,66.056,0.003,0.005,False,True,False,False,False
+C60,16,Right,interpolation,C61/C59,50.957,50.96,0.003,0.005,False,True,False,False,False
+C61,16,Right,interpolation,C62/C60,36.896,36.895,0.002,0.006,False,True,False,False,False
+C62,16,Right,interpolation,C63/C61,20.93,20.932,0.002,0.002,False,True,False,False,False
+C63,16,Right,extrapolation,C62/C61,6.373,6.37,0.003,0.003,False,True,False,False,False
+C64,17,Left,extrapolation,C65/C66,49.488,49.48,0.008,0.008,False,True,False,False,False
+C65,17,Left,interpolation,C64/C66,64.73,64.734,0.004,0.005,False,True,False,False,False
+C66,17,Left,interpolation,C65/C67,78.261,78.262,0.001,0.005,False,True,False,False,False
+C67,17,Left,interpolation,C66/C68,92.954,92.949,0.005,0.007,False,True,False,False,False
+C68,17,Left,interpolation,C67/C69,105.895,105.9,0.005,0.007,False,True,False,False,False
+C69,17,Left,interpolation,C68/C70,120.179,120.173,0.006,0.006,False,True,False,False,False
+C70,17,Left,interpolation,C69/C71,133.529,133.534,0.004,0.004,False,True,False,False,False
+C71,17,Left,interpolation,C70/C72,148.421,148.422,0.001,0.002,False,True,False,False,False
+C72,17,Left,interpolation,C71/C73,161.566,161.566,0.0,0.002,False,True,False,False,False
+C73,17,Left,extrapolation,C71/C72,177.076,177.076,0.001,0.003,False,True,False,False,False
+C74,17,Right,extrapolation,C76/C75,181.684,181.696,0.012,0.012,False,True,False,False,False
+C75,17,Right,interpolation,C76/C74,166.926,166.92,0.006,0.006,False,True,False,False,False
+C76,17,Right,interpolation,C77/C75,153.643,153.648,0.005,0.006,False,True,False,False,False
+C77,17,Right,interpolation,C78/C76,139.212,139.213,0.0,0.005,False,True,False,False,False
+C78,17,Right,interpolation,C79/C77,125.83,125.828,0.003,0.005,False,True,False,False,False
+C79,17,Right,interpolation,C80/C78,110.96,110.963,0.004,0.007,False,True,False,False,False
+C80,17,Right,interpolation,C81/C79,97.617,97.618,0.001,0.002,False,True,False,False,False
+C81,17,Right,interpolation,C82/C80,83.578,83.577,0.001,0.002,False,True,False,False,False
+C82,17,Right,interpolation,C83/C81,70.696,70.694,0.002,0.003,False,True,False,False,False
+C83,17,Right,interpolation,C84/C82,55.997,55.998,0.0,0.003,False,True,False,False,False
+C84,17,Right,interpolation,C85/C83,42.512,42.509,0.003,0.004,False,True,False,False,False
+C85,17,Right,extrapolation,C84/C83,26.666,26.673,0.007,0.007,False,True,False,False,False
+C86,18,Left,extrapolation,C87/C88,1.868,1.879,0.011,0.011,False,True,False,False,False
+C87,18,Left,interpolation,C86/C88,17.888,17.882,0.005,0.008,False,True,False,False,False
+C88,18,Left,interpolation,C87/C89,32.562,32.564,0.002,0.006,False,True,False,False,False
+C89,18,Left,interpolation,C88/C90,47.749,47.748,0.001,0.003,False,True,False,False,False
+C90,18,Left,interpolation,C89/C91,62.116,62.114,0.002,0.002,False,True,False,False,False
+C91,18,Left,interpolation,C90/C92,77.249,77.249,0.001,0.006,False,True,False,False,False
+C92,18,Left,interpolation,C91/C93,90.952,90.954,0.003,0.006,False,True,False,False,False
+C93,18,Left,interpolation,C92/C94,106.021,106.021,0.0,0.003,False,True,False,False,False
+C94,18,Left,interpolation,C93/C95,120.325,120.323,0.003,0.005,False,True,False,False,False
+C95,18,Left,interpolation,C94/C96,135.953,135.956,0.003,0.005,False,True,False,False,False
+C96,18,Left,interpolation,C95/C97,149.94,149.937,0.003,0.003,False,True,False,False,False
+C97,18,Left,extrapolation,C95/C96,166.023,166.029,0.006,0.008,False,True,False,False,False
+C98,02,Right,interpolation,C121/C99,30.311,30.31,0.001,0.004,False,True,False,False,False
+C99,02,Right,interpolation,C98/C100,43.017,43.018,0.001,0.001,False,True,False,False,False
+C100,02,Right,extrapolation,C98/C99,53.992,53.991,0.002,0.003,False,True,False,False,False
+C101,02,Left,extrapolation,C103/C102,55.054,55.055,0.001,0.004,False,True,False,False,False
+C102,02,Left,interpolation,C103/C101,44.748,44.747,0.001,0.002,False,True,False,False,False
+C103,02,Left,interpolation,C120/C102,30.742,30.746,0.004,0.004,False,True,False,False,False
+C104,06,Left,extrapolation,C106/C105,56.274,56.282,0.008,0.009,False,True,False,False,False
+C105,06,Left,interpolation,C106/C104,43.701,43.696,0.004,0.005,False,True,False,False,False
+C106,06,Left,interpolation,C119/C105,29.061,29.064,0.003,0.005,False,True,False,False,False
+C107,06,Right,extrapolation,C118/C117,10.543,10.537,0.006,0.006,False,True,False,False,False
+C108,06,Right,interpolation,C117/C109,48.044,48.047,0.003,0.004,False,True,False,False,False
+C109,06,Right,interpolation,C108/C110,62.454,62.446,0.007,0.009,False,True,False,False,False
+C110,06,Right,extrapolation,C108/C109,75.05,75.064,0.014,0.014,False,True,False,False,False
+C111,07,Left,extrapolation,C116/C112,97.375,97.376,0.0,0.0,False,True,False,False,False
+C112,07,Left,interpolation,C116/C111,83.043,83.043,0.0,0.004,False,True,False,False,False
+C113,07,Left,interpolation,C114/C115,39.412,39.409,0.003,0.005,False,True,False,False,False
+C114,07,Left,extrapolation,C113/C115,23.69,23.696,0.006,0.008,False,True,False,False,False
+C115,07,Left,interpolation,C113/C116,53.187,53.186,0.001,0.002,False,True,False,False,False
+C116,07,Left,interpolation,C115/C112,67.985,67.987,0.002,0.005,False,True,False,False,False
+C117,06,Right,interpolation,C118/C108,35.618,35.618,0.0,0.003,False,True,False,False,False
+C118,06,Right,interpolation,C107/C117,22.885,22.888,0.003,0.005,False,True,False,False,False
+C119,06,Left,extrapolation,C106/C105,14.961,14.955,0.006,0.006,False,True,False,False,False
+C120,02,Left,extrapolation,C103/C102,18.09,18.081,0.008,0.009,False,True,False,False,False
+C121,02,Right,extrapolation,C98/C99,18.215,18.217,0.002,0.002,False,True,False,False,False
+A2,Inner radial,Right,interpolation,A3/A1,113.57,106.22,7.35,7.34,False,True,False,False,False
+A3,Inner radial,Right,interpolation,A5/A2,88.522,90.825,2.303,2.303,False,True,False,False,False
+A7,Inner radial,Right,interpolation,A8/A6,409.997,406.754,3.244,3.244,False,True,False,False,False
+B9,Outer radial,Right,interpolation,B8/B10,220.768,223.159,2.391,2.391,False,True,False,False,False
+B63,07,Right,interpolation,B83/B62,86.391,87.523,1.132,1.132,False,True,False,False,False
+B67,07,Right,extrapolation,B66/B65,-2.584,3.092,5.676,3.092,True,True,False,False,False
+B83,07,Right,interpolation,B84/B63,72.978,72.467,0.511,0.511,False,True,False,False,False
+D1,18,Right,extrapolation,A21/A22,-1.56,2.338,3.898,2.338,True,True,False,False,False

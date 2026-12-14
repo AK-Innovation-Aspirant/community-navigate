@@ -12,3 +12,5 @@ The files linked below are the complete machine-readable community package used 
 The [manifest](community.json), [road network](network.json), [map context](map.geojson), [building footprints](footprints.geojson), [estimated plots](plots.geojson), [approaches](approaches.geojson) and [verified arrivals](verified-arrivals.geojson) are available for download as JSON or GeoJSON.
 
 The 240 provisional approaches are road-centreline points checked for geometric fit. Eight were recovered by projecting current villa geometry onto the schematic-assigned road and checking road side, neighbour order and graph access. B63 and B83 have inferred numbering from the original layout and legend. The owner confirmed a single physical entrance. Its mapped barrier roles, actual villa arrivals and signs await field verification. The verified-arrival layer is empty.
+
+The local road-relative experiment adds six approximate villa-specific roadside points. It uses the existing schematic, admitted OSM road graph, and published approaches as anchors. No footprint or parcel was added.

@@ -11,7 +11,7 @@ export async function renderReports(out,ids,results,metadata) {
   const statuses=rows=>Object.entries(Object.groupBy(rows,kind)).map(([k,v])=>`${k} ${v.length}`).join('; ');
   const headers=['Villa ID','Deployed routing result','Local routing result','Chromium dropdown result','Chromium Enter result',
     'WebKit dropdown result','WebKit Enter result','Route visibility','Route distance','Destination correctness','Map framing',
-    'Failure category','Root cause'];
+    'Destination confidence','Failure category','Root cause'];
   const matrix=ids.map(id=>{
     const rows=results.filter(r=>r.id===id);
     const perTarget=target=>statuses(rows.filter(r=>r.target===target));
@@ -29,10 +29,10 @@ export async function renderReports(out,ids,results,metadata) {
       perBrowser('webkit','dropdown'),perBrowser('webkit','enter'),`${visibility}/${trialCount} trials painted blue`,
       ['deployed','local'].map(target=>`${target}: ${list(rows.filter(r=>r.target===target),'distance')||'—'}`).join(' | '),
       `${rows.filter(r=>r.destination && r.selected===id).length}/${trialCount} correct or correctly unavailable`,
-      `${rows.filter(r=>r.frame).length}/${trialCount} in frame`, list(rows,'category'),list(rows,'cause')];
+      `${rows.filter(r=>r.frame).length}/${trialCount} in frame`, list(rows,'confidence'),list(rows,'category'),list(rows,'cause')];
   });
   await writeFile(join(out,'villa-audit.csv'),[headers,...matrix].map(row=>row.map(cell).join(',')).join('\n')+'\n');
-  const trials=['id','target','engine','method','mode','result','category','cause','expectedApproach','distance','selected',
+  const trials=['id','target','engine','method','mode','result','category','cause','expectedApproach','confidence','distance','selected',
     'destination','frame','blue','painted','samples','orange','stray','routePoints','appAsset','screenshot'];
   await writeFile(join(out,'trials.csv'),[trials,...results.map(r=>trials.map(field=>r[field]))].map(row=>row.map(cell).join(',')).join('\n')+'\n');
   const data={};
@@ -42,6 +42,8 @@ export async function renderReports(out,ids,results,metadata) {
     data[target]={trials:rows.length,visibleTrials:rows.filter(r=>r.result==='visible').length,
       unavailableTrials:rows.filter(r=>r.result==='unavailable').length,unexpectedTrials:rows.filter(r=>r.result==='unexpected').length,
       allVisible:Object.entries(byVilla).filter(([,r])=>r.every(x=>x.result==='visible')).map(([id])=>id),
+      villaSpecific:Object.entries(byVilla).filter(([,r])=>r.every(x=>x.result==='visible' && x.confidence!=='road-level')).map(([id])=>id),
+      roadLevel:Object.entries(byVilla).filter(([,r])=>r.every(x=>x.result==='visible' && x.confidence==='road-level')).map(([id])=>id),
       exclusions:Object.entries(byVilla).filter(([,r])=>r.every(x=>x.result==='unavailable')).map(([id])=>id),
       unexpected:[...new Set(rows.filter(r=>r.result==='unexpected').map(r=>r.id))]};
   }
@@ -70,8 +72,8 @@ export async function renderReports(out,ids,results,metadata) {
   <p>${ids.length} villa identifiers and ${results.length} browser trials. Deployed commit ${escape(metadata.deployment.sha || 'unavailable from GitHub API')}.</p>
   <p>Pixel checks read the painted MapLibre WebGL framebuffer, compare blue route coverage and the orange destination marker with the selected villa, and check the camera bounds. Fresh trials reload the document, with an initial cache-busting URL for each browser session. Sequential trials keep the previous destination selected.</p>
   <p><a href="villa-audit.csv">Villa audit CSV</a> · <a href="trials.csv">Trial CSV</a> · <a href="results.json">Raw results</a> · <a href="deployment.json">Commit, asset and data hashes</a></p>
-  ${table(['Target','Trials','Visible trials','All trials visible by villa','Expected exclusions','Unexpected trials'],Object.entries(data).map(([k,v])=>
-    [k,v.trials,v.visibleTrials,v.allVisible.length,v.exclusions.join(', '),v.unexpectedTrials]))}
+  ${table(['Target','Trials','Visible trials','Villa-specific routes','Road-level previews','Expected exclusions','Unexpected trials'],Object.entries(data).map(([k,v])=>
+    [k,v.trials,v.visibleTrials,v.villaSpecific.length,v.roadLevel.length,v.exclusions.join(', '),v.unexpectedTrials]))}
   <h2>Deployment comparison</h2>
   <p>Deployed-only exclusions recovered by the local bundle: ${escape(releaseGaps.join(', ') || 'none')}.</p>
   <p>Community package files with different hashes: ${escape(differences.join(', ') || 'none')}.</p>

@@ -61,13 +61,13 @@ Each version-1 package under `public/communities/<id>/` consists of:
 | `approaches.geojson`, `verified-arrivals.geojson` | Separate candidate and field-verified arrival points with graph edge and fractional position |
 | `SOURCES.md` | Data attribution and evidence boundaries |
 
-An optional `signage` array supports a stable ID, coordinates, road or junction reference, displayed destination labels or ranges, direction, photograph reference and verification status. Sterling’s array is empty. No signs were invented. Candidate points were checked against the current geometry for eligible road segment, road side, offset and reachability. Sterling has 246 searchable IDs, 184 provisional footprint associations, 60 plot fallbacks and 240 admitted-visitor approach previews in the recovery bundle. A19 and C122 remain unplaced. B63 and B83 have provisional routes with an inferred-numbering warning. There are zero field-verified villa entrances.
+An optional `signage` array supports a stable ID, coordinates, road or junction reference, displayed destination labels or ranges, direction, photograph reference and verification status. Sterling’s array is empty. No signs were invented. Provisional points were checked for road side, offset and reachability. The road-relative additions use the mapped road graph, schematic order and neighbouring approaches. Sterling has 246 searchable IDs, 184 provisional footprint associations, 60 plot fallbacks and 240 provisional approaches, and six local estimated roadside destinations. A19 and C122 remain unplaced. B63 and B83 have provisional routes with an inferred-numbering warning. There are zero field-verified villa entrances.
 
 Add a community by writing another version-1 package at `public/communities/<slug>/`. Its manifest ID must equal the directory name. Development URLs use `/<slug>/` and GitHub Pages uses `/community-navigate/<slug>/`. Vite generates a static entry page for each package. The homepage lists the community names found in the package manifests at build time.
 
 ## Sterling route eligibility audit
 
-The published baseline provided 232 gate routes. The recovery experiment adds eight provisional approaches without changing the earlier routes, roads or geometry. Six villas remain searchable without an approach. See the [approach recovery audit](../research/approach-recovery/README.md) and the [source topology review](../research/topology-review/README.md).
+The published baseline provided 232 gate routes. The recovery experiment adds eight provisional approaches without changing the earlier routes, roads or geometry. The local roadside experiment adds six approximate villa destinations for the remaining villas. See the [roadside estimation study](../research/destination-estimation/README.md), the [approach recovery audit](../research/approach-recovery/README.md), the [endpoint recovery review](../research/endpoint-recovery/README.md), and the [source topology review](../research/topology-review/README.md).
 
 ## Validation and deployment
 
