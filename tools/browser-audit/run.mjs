@@ -3,7 +3,7 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {parseArgs} from 'node:util';
 import {chromium,devices,request,webkit} from 'playwright';
-import {calculateRoute} from '../../src/routing.ts';
+import {calculateRoute,interpolate} from '../../src/routing.ts';
 import {inspectMap} from './map.mjs';
 import {renderReports} from './report.mjs';
 
@@ -16,8 +16,6 @@ const {values:options}=parseArgs({options:{
   methods:{type:'string',default:'dropdown,enter'}, groups:{type:'string'},
 }});
 const ids=['A','B','C','D'].flatMap((prefix,i)=>Array.from({length:[33,88,124,1][i]},(_,n)=>prefix+(n+1)));
-const tested=options.villas ? options.villas.split(',') : ids;
-if(tested.some(id=>!ids.includes(id))) throw new Error('Unknown villa in --villas');
 const out=resolve(options.output);
 await mkdir(join(out,'screenshots'),{recursive:true});
 const fileNames=['community.json','network.json','map.geojson','footprints.geojson','plots.geojson','approaches.geojson','verified-arrivals.geojson','SOURCES.md'];
@@ -65,13 +63,30 @@ for(const name of targetNames) {
     return [feature.properties.id,route ? `${Math.round(route.length)} m` : null];
   }));
   const villas=Object.fromEntries(data['community.json'].villas.map(v=>[v.id,v]));
+  const places=Object.fromEntries((data['community.json'].places ?? []).map(place=>[place.id,place]));
   const shapes=Object.fromEntries([...data['footprints.geojson'].features,...data['plots.geojson'].features].map(f=>{
     const g=f.geometry;
     return [f.properties.id,g.type==='Polygon'?g.coordinates[0]:g.type==='MultiPolygon'?g.coordinates.flatMap(p=>p[0]):[g.coordinates]];
   }));
   const markers=Object.fromEntries((data['villa-locations.geojson']?.features ?? []).map(f=>[f.properties.id,f.geometry.coordinates]));
-  targets[name]={url,approaches,confidence,distances,villas,shapes,markers,checkIdentification:!!data['community.json'].villaLocationMarkers,assets,hashes,headers:response.headers(),htmlHash:sha(Buffer.from(html))};
+  for (const place of Object.values(places)) {
+    const {id,arrival,mapFeatureLabel}=place;
+    const network=data['network.json'];
+    const edge=network.edges.find(edge=>edge.id===arrival.edge);
+    const geometry=data['map.geojson'].features.find(feature=>feature.properties.label===mapFeatureLabel)?.geometry;
+    if (!edge || !geometry || villas[id]) throw new Error(`Invalid place registration: ${id}`);
+    approaches[id]=interpolate(network.nodes[edge.a],network.nodes[edge.b],arrival.fraction);
+    confidence[id]=arrival.status;
+    const route=calculateRoute(network,data['community.json'].entranceNode,arrival,true);
+    distances[id]=route ? `${Math.round(route.length)} m` : null;
+    shapes[id]=geometry.type==='Polygon' ? geometry.coordinates[0] : geometry.type==='MultiPolygon'
+      ? geometry.coordinates.flatMap(polygon=>polygon[0]) : [geometry.coordinates];
+  }
+  targets[name]={url,approaches,confidence,distances,villas,shapes,markers,places,checkIdentification:!!data['community.json'].villaLocationMarkers,assets,hashes,headers:response.headers(),htmlHash:sha(Buffer.from(html))};
 }
+const catalogue=[...ids,...new Set(Object.values(targets).flatMap(target=>Object.keys(target.places)))];
+const tested=options.villas ? options.villas.split(',') : catalogue;
+if(tested.some(id=>!catalogue.includes(id))) throw new Error('Unknown destination in --villas');
 let deployment={};
 if(targets.deployed) {
   try {
@@ -114,14 +129,15 @@ const results=[];
 async function run(group) {
   const {target,engine,method,mode}=group;
   const bundle=targets[target];
+  const destinationIds=tested.filter(id=>ids.includes(id)||Object.hasOwn(bundle.places,id));
   const label=[target,engine,method,mode].join('-');
   const checkpoint=join(out,label+'.json');
   const rows=options.resume ? await readFile(checkpoint,'utf8').then(JSON.parse).catch(error=>{
     if(error.code==='ENOENT') return [];
     throw error;
   }) : [];
-  if(rows.some((row,i)=>row.id!==tested[i])) throw new Error('Resume requires the same villa list and order');
-  const pending=tested.filter((_,i)=>!rows[i] || (options['retry-failures'] && rows[i].result==='unexpected'));
+  if(rows.some((row,i)=>row.id!==destinationIds[i])) throw new Error('Resume requires the same villa list and order');
+  const pending=destinationIds.filter((_,i)=>!rows[i] || (options['retry-failures'] && rows[i].result==='unexpected'));
   if(!pending.length) return rows;
   const {browser:driver,profile,launch}=engines[engine];
   const browser=await driver.launch(launch);
@@ -153,7 +169,8 @@ async function run(group) {
       }
       diagnostics=[];
       const expected=bundle.approaches[id];
-      const row={...group,id,expectedApproach:!!expected,expectedDistance:bundle.distances[id],confidence:bundle.confidence[id]};
+      const place=bundle.places[id];
+      const row={...group,id,destinationKind:place?.kind ?? 'villa',expectedApproach:!!expected,expectedDistance:bundle.distances[id],confidence:bundle.confidence[id]};
       let stage='open';
       try {
         if(mode==='fresh' || !previous) await open(mode==='fresh');
@@ -164,21 +181,22 @@ async function run(group) {
         }
         stage='search';
         const input=page.getByRole('combobox',{name:'Destination'});
-        await input.fill(id);
-        const option=page.getByRole('option',{name:new RegExp(`^${id}(?:\\s|$)`)});
+        const query=place?.name ?? id;
+        await input.fill(query);
+        const option=page.getByRole('option',{name:new RegExp(`^${query.replace(/[.*+?^\${}()|[\]\\]/g,'\\$&')}(?:\\s|$)`)});
         await option.waitFor({state:'visible'});
         stage='selection';
         if(method==='dropdown') await option.tap();
         else await input.press('Enter');
         const selection=page.getByRole('region',{name:'Selected destination'});
-        await selection.getByRole('heading',{name:'Villa '+id,exact:true}).waitFor();
+        await selection.getByRole('heading',{name:place?.name ?? 'Villa '+id,exact:true}).waitFor();
         if(await page.getByRole('listbox').isVisible()) throw new Error('Suggestion list remained open');
         previous=id;
         stage='render';
         const marker=bundle.markers[id];
         const shape=bundle.shapes[id] ?? (marker ? [marker] : []);
-        const expectedIdentification=bundle.checkIdentification ? (marker && !bundle.shapes[id] ? 'marker' : 'polygon') : null;
-        const score=()=>page.evaluate(inspectMap,{expected,shape});
+        const expectedIdentification=place ? 'place' : bundle.checkIdentification ? (marker && !bundle.shapes[id] ? 'marker' : 'polygon') : null;
+        const score=()=>page.evaluate(inspectMap,{expected,shape,place});
         // Let the automatic camera fit settle. Never click the manual Fit route control.
         await delay(450);
         let view=await score();
@@ -192,7 +210,7 @@ async function run(group) {
         row.message=await selection.evaluate(el=>el.querySelector('.notice')?.textContent ?? null);
         const fit=page.getByRole('button',{name:'Fit route'});
         row.fitEnabled=await fit.isEnabled();
-        if(row.selected!==id) throw new Error('Map selection filter differs from the chosen villa');
+        if(row.selected!==id) throw new Error('Map selection filter differs from the chosen destination');
         if(expectedIdentification && row.identified!==expectedIdentification) {
           throw new Error(`Selected map label did not render as ${expectedIdentification}`);
         }
@@ -226,7 +244,7 @@ async function run(group) {
             }
           }
           if(row.confidence==='approximate' &&
-              !await page.getByText('Estimated roadside location. Check the villa number.').isVisible()) {
+              !await page.getByText(place ? 'Estimated roadside approach. The entrance has not been verified.' : 'Estimated roadside location. Check the villa number.').isVisible()) {
             throw new Error('Estimated roadside approach has no uncertainty warning');
           }
           row.result='visible';
@@ -242,18 +260,18 @@ async function run(group) {
           stage==='cache'?'Deployment or caching discrepancy':stage==='open'?'Other identified cause':stage==='route'?'Routing algorithm failure':
           !row.destination && row.routePoints?'Incorrect destination':
           /retained|outside the new route|selection filter/.test(row.cause)?'Stale application state':'Map rendering failure';
-        const attempt=(rows[tested.indexOf(id)]?.priorAttempts?.length ?? -1)+1;
-        row.screenshot=`screenshots/${label}-${id}${rows[tested.indexOf(id)] ? '-retry-'+(attempt+1) : ''}.png`;
+        const attempt=(rows[destinationIds.indexOf(id)]?.priorAttempts?.length ?? -1)+1;
+        row.screenshot=`screenshots/${label}-${id}${rows[destinationIds.indexOf(id)] ? '-retry-'+(attempt+1) : ''}.png`;
         await page.screenshot({path:join(out,row.screenshot),timeout:4500}).catch(()=>{delete row.screenshot;});
         // A bad navigation must not invalidate all later sequential cases.
         if(stage==='open' || stage==='search' || stage==='selection') previous=null;
       }
       row.diagnostics=diagnostics;
-      if(['A1','A2','A3'].includes(id) && mode==='sequential' && !row.screenshot) {
+      if((place || ['A1','A2','A3'].includes(id)) && mode==='sequential' && !row.screenshot) {
         row.screenshot=`screenshots/${label}-${id}.png`;
         await page.screenshot({path:join(out,row.screenshot),timeout:4500}).catch(()=>{delete row.screenshot;});
       }
-      const index=tested.indexOf(id);
+      const index=destinationIds.indexOf(id);
       if(rows[index]) {
         const {priorAttempts=[],...prior}=rows[index];
         row.priorAttempts=[...priorAttempts,prior];

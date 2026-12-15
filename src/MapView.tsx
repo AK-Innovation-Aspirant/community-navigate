@@ -63,6 +63,7 @@ export default function MapView(props:Props) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapInstance|null>(null);
   const markers = useRef(new Map<string,maplibre.Marker>());
+  const placeMarkers = useRef(new Map<string,maplibre.Marker>());
   const latest = useRef(props);
   latest.current=props;
   const [ready,setReady]=useState(false);
@@ -72,7 +73,9 @@ export default function MapView(props:Props) {
   const fit = (path?:Coord[], villa?:string) => {
     const map=mapRef.current;
     if (!map) return;
-    const feature = villa && [...community.footprints.features,...community.plots.features,...community.locations.features].find(feature =>
+    const place=community.info.places?.find(place=>place.id===villa);
+    const feature = place ? community.geography.features.find(f=>f.properties?.label===place.mapFeatureLabel)
+      : villa && [...community.footprints.features,...community.plots.features,...community.locations.features].find(feature =>
       feature.properties?.id === villa && ['Polygon','MultiPolygon','Point'].includes(feature.geometry.type));
     const shape = feature && feature.geometry;
     const destination = shape && (shape.type==='Polygon' ? shape.coordinates[0]
@@ -128,7 +131,9 @@ export default function MapView(props:Props) {
     const selectedFilter:FilterSpecification=['==',['get','id'],current.selected ?? ''];
     if (map.getLayer('selection')) map.setFilter('selection',selectedFilter);
     if (map.getLayer('villa-selected-label')) map.setFilter('villa-selected-label',selectedFilter);
-    for (const [id,marker] of markers.current) {
+    const place=community.info.places?.find(place=>place.id===current.selected);
+    if (map.getLayer('place-selection')) map.setFilter('place-selection',['==',['get','label'],place?.mapFeatureLabel ?? '']);
+    for (const [id,marker] of [...markers.current,...placeMarkers.current]) {
       marker.getElement().setAttribute('aria-pressed',String(id===current.selected));
     }
     separateSelectedBadge(map);
@@ -175,6 +180,8 @@ export default function MapView(props:Props) {
       map.addLayer({id:'villa-edges',type:'line',source:'villas',paint:{'line-color':'#526458','line-opacity':.55,'line-width':.8}});
       map.addLayer({id:'selection',type:'line',source:'villas',filter:['==',['get','id'],''],
         paint:{'line-color':'#173d34','line-width':3}});
+      map.addLayer({id:'place-selection',type:'line',source:'geo',filter:['==',['get','label'],''],
+        paint:{'line-color':'#173d34','line-width':3}});
       map.addLayer({id:'route-padding',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},
         paint:{'line-color':'#fff','line-width':9}});
       map.addLayer({id:'route-line',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},
@@ -185,9 +192,28 @@ export default function MapView(props:Props) {
         const coord=labelPosition(f);
         return coord && f.properties?.id ? [point(coord,{id:f.properties.id,icon:addLabel(map,String(f.properties.id),true)})] : [];
       });
+      const placesByLabel=new Map(community.info.places?.map(place=>[place.mapFeatureLabel,place]));
+      map.on('click','club',event=>{
+        const place=placesByLabel.get(event.features?.[0]?.properties?.label);
+        if (place) latest.current.onSelect(place.id);
+      });
       const otherLabels=community.geography.features.flatMap(f=>{
         if (!f.properties?.label || f.properties.role === 'exit') return [];
         const coord=labelPosition(f);
+        const place=placesByLabel.get(f.properties.label);
+        if (coord && place) {
+          const button=document.createElement('button');
+          button.type='button';
+          button.className='place-map-label';
+          button.setAttribute('aria-label',place.name);
+          button.textContent=place.name;
+          button.addEventListener('click',event=>{
+            event.stopPropagation();
+            latest.current.onSelect(place.id);
+          });
+          placeMarkers.current.set(place.id,new maplibre.Marker({element:button}).setLngLat([coord[0],coord[1]]).addTo(map));
+          return [];
+        }
         const label=f.properties.role === 'entry' ? 'Main gate' : String(f.properties.label);
         return coord ? [point(coord,{icon:addLabel(map,label,false)})] : [];
       });
@@ -241,6 +267,8 @@ export default function MapView(props:Props) {
       observer.disconnect();
       for (const marker of markers.current.values()) marker.remove();
       markers.current.clear();
+      for (const marker of placeMarkers.current.values()) marker.remove();
+      placeMarkers.current.clear();
       map.remove();
       mapRef.current=null;
     };

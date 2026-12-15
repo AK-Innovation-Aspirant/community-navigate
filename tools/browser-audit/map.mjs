@@ -1,6 +1,6 @@
 // Runs inside the browser. This adapter only reads the mounted MapLibre instance.
 // The pixel checks below examine the painted WebGL framebuffer.
-export async function inspectMap({expected, shape}) {
+export async function inspectMap({expected, shape, place}) {
   const container=document.querySelector('.map-canvas');
   const key=Object.keys(container ?? {}).find(k=>k.startsWith('__reactFiber$'));
   let map;
@@ -25,7 +25,8 @@ export async function inspectMap({expected, shape}) {
         const pixels=new Uint8Array(width*height*4);
         gl.readPixels(0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
         const ratio=width/canvas.clientWidth;
-        const selected=map.getFilter('selection')?.[2];
+        const selected=place && map.getFilter('place-selection')?.[2]===place.mapFeatureLabel
+          ? place.id : map.getFilter('selection')?.[2];
         const draw=route.map(p=>map.project(p));
         const footprint=shape.map(p=>map.project(p));
         const blue=[];
@@ -72,7 +73,12 @@ export async function inspectMap({expected, shape}) {
           .find(el=>el.dataset.villaId===selected && el.getAttribute('aria-pressed')==='true');
         const glyph=badge?.querySelector('span');
         const badgeRect=glyph?.getBoundingClientRect();
-        const identified=badgeRect && glyph.textContent===selected && badgeRect.width>0 &&
+        const placeLabel=place && Array.from(container.querySelectorAll('.place-map-label[aria-pressed="true"]'))
+          .find(el=>el.textContent===place.name);
+        const placeRect=placeLabel?.getBoundingClientRect();
+        const identified=place && placeRect && placeRect.width>0 &&
+          inView({x:(placeRect.left+placeRect.right)/2-rect.left,y:(placeRect.top+placeRect.bottom)/2-rect.top}) ? 'place'
+          : badgeRect && glyph.textContent===selected && badgeRect.width>0 &&
           inView({x:(badgeRect.left+badgeRect.right)/2-rect.left,y:(badgeRect.top+badgeRect.bottom)/2-rect.top})
           ? 'marker'
           : map.getLayer('villa-selected-label') && map.queryRenderedFeatures({layers:['villa-selected-label']})

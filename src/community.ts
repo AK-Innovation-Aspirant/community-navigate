@@ -11,12 +11,15 @@ export type RoadPosition = {edge: string; fraction: number};
 export type Arrival = RoadPosition & {id: string; status: 'provisional' | 'verified' | 'approximate' | 'road-level'; source: string;
   label?: string; endpointLabel?: string;
   geometryOffsetM?: number; numbering?: {status: 'inferred'; printedLabel: string; evidence: string}};
+export type Place = {id:string; kind:'amenity'|'access-point'; name:string; aliases?:string[];
+  road:string; mapFeatureLabel:string; arrival:Arrival};
+export type Destination = Villa | Place;
 export type Sign = {id: string; coordinates: Coord; road?: string; junction?: string;
   destinations: string[]; direction?: string; photo?: string; verified: boolean};
 export type Manifest = {schemaVersion: number; id: string; name: string; locality: string; bounds: [Coord,Coord];
   entranceNode: string; exitNode: string; villas: Villa[]; physicalEntrances: number; routingProfile: string;
   provenance: {osmSnapshotSha256: string; footprintExperiment: string; fieldVerifiedEntrances: number};
-  signage: Sign[]; villaLocationMarkers?: boolean};
+  signage: Sign[]; villaLocationMarkers?: boolean; places?:Place[]};
 export type VillaLocation = {id: string; category: Villa['category']; kind: 'estimated-location';
   confidence: 'approximate'; source: string};
 export type Community = { info: Manifest; network: Network; arrivals: Record<string, Arrival>;
@@ -27,6 +30,16 @@ export function searchVillas(villas: Villa[], query: string, limit = 8) {
   const results = id ? villas.filter(v => v.id.startsWith(id)) : villas;
   return [...results].sort((a,b) => Number(b.id === id)-Number(a.id === id) ||
     a.id.localeCompare(b.id, 'en', {numeric:true})).slice(0,limit);
+}
+
+export const destinationName = (destination:Destination) =>
+  'category' in destination ? `Villa ${destination.id}` : destination.name;
+
+export function searchDestinations(info:Manifest, query:string, limit=8):Destination[] {
+  const term=query.trim().toLowerCase().replace(/[\s-]+/g,'');
+  const places=term ? (info.places ?? []).filter(place =>
+    [place.name,...(place.aliases ?? [])].some(value=>value.toLowerCase().replace(/[\s-]+/g,'').startsWith(term))) : [];
+  return [...places,...searchVillas(info.villas,query)].slice(0,limit);
 }
 
 export function resolveCommunitySlug(pathname: string, base: string) {

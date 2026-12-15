@@ -3,9 +3,9 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import type {FeatureCollection,Point,Polygon} from 'geojson';
 import type {Arrival,Coord,Manifest,Network,Road} from '../src/community.ts';
-import {resolveCommunitySlug,searchVillas} from '../src/community.ts';
-import {calculateRoute,distance} from '../src/routing.ts';
-import {advance,roadMatch,simulatedFix,startNavigation} from '../src/positioning.ts';
+import {resolveCommunitySlug,searchDestinations,searchVillas} from '../src/community.ts';
+import {calculateRoute,distance,interpolate} from '../src/routing.ts';
+import {advance,assessFix,roadMatch,simulatedFix,startNavigation} from '../src/positioning.ts';
 import {receiveLocation} from '../src/navigation-session.ts';
 
 const bundle = new URL('../public/communities/sterling-villa-grande/',import.meta.url);
@@ -95,6 +95,40 @@ test('villa search finds exact, formatted and unplaced villa IDs',()=>{
   assert.equal(searchVillas(community.villas,' villa a-19 ')[0]?.id,'A19');
   assert.equal(searchVillas(community.villas,'c122')[0]?.geometry,'Unplaced');
   assert.deepEqual(searchVillas(community.villas,'invalid'),[]);
+});
+
+test('the clubhouse is a separate searchable amenity with an admitted roadside approach',()=>{
+  const place=community.places?.[0]!;
+  assert.equal(place.kind,'amenity');
+  assert.deepEqual(searchDestinations(community,'Club house'),[place]);
+  assert.deepEqual(searchDestinations(community,'Villa A19'),searchVillas(community.villas,'Villa A19'));
+  assert.ok(!community.villas.some(v=>v.id===place.id));
+  assert.ok(read<FeatureCollection>('map.geojson').features.some(f=>f.properties?.label===place.mapFeatureLabel));
+  const edge=sterling.edges.find(e=>e.id===place.arrival.edge)!;
+  assert.equal(edge.access,'admitted');
+  assert.equal(edge.name,'Outer radial');
+  assert.equal(place.arrival.status,'approximate');
+  const route=calculateRoute(sterling,community.entranceNode,place.arrival,true)!;
+  assert.equal(Math.round(route.length),346);
+  assert.deepEqual(route.coordinates.at(-1),interpolate(sterling.nodes[edge.a],sterling.nodes[edge.b],place.arrival.fraction));
+});
+
+test('GPS separates poor accuracy, bad timing, jumps and ambiguous stationary fixes',()=>{
+  const first={coord:xy(20,0),accuracy:4,at:15000};
+  const assess=(fix:typeof first,last?:typeof first)=>assessFix(network,fix,last,15000,true);
+  assert.deepEqual(assess({...first,accuracy:22.1}),{kind:'rejected',reason:'accuracy'});
+  assert.deepEqual(assess({...first,at:2000}),{kind:'rejected',reason:'stale'});
+  assert.deepEqual(assess(first,first),{kind:'ignored',reason:'duplicate'});
+  assert.deepEqual(assess({...first,coord:xy(60,40)},{...first,at:14500}),{kind:'rejected',reason:'jump'});
+  assert.equal(assess({...first,accuracy:22}).kind,'matched');
+  const parallel:Network={nodes:{...network.nodes,g:xy(0,12),h:xy(40,12)},edges:[road('road','a','b'),road('parallel','g','h')]};
+  assert.deepEqual(assessFix(parallel,{...first,accuracy:10,coord:xy(20,6)},undefined,15000,true),
+    {kind:'unmatched',reason:'ambiguous'});
+  assert.equal(assessFix(parallel,first,undefined,15000,true).kind,'matched');
+  const uncertain=receiveLocation({},network,destination,{...first,coord:xy(1000,1000),accuracy:60,at:14500},15000);
+  assert.equal(uncertain.last,undefined);
+  assert.equal(uncertain.issue,'accuracy');
+  assert.equal(receiveLocation(uncertain,network,destination,first,15000).nav?.status,'following');
 });
 
 test('directed shortest path accounts for partial edges and access',()=>{

@@ -31,8 +31,12 @@ export async function renderReports(out,ids,results,metadata) {
       `${rows.filter(r=>r.destination && r.selected===id).length}/${trialCount} correct or correctly unavailable`,
       `${rows.filter(r=>r.frame).length}/${trialCount} in frame`, list(rows,'identified'),list(rows,'confidence'),list(rows,'category'),list(rows,'cause')];
   });
-  await writeFile(join(out,'villa-audit.csv'),[headers,...matrix].map(row=>row.map(cell).join(',')).join('\n')+'\n');
-  const trials=['id','target','engine','method','mode','result','category','cause','expectedApproach','confidence','distance','selected','identified',
+  const writeCSV=(file,rows)=>writeFile(join(out,file),rows.map(row=>row.map(cell).join(',')).join('\n')+'\n');
+  const isVilla=id=>results.some(row=>row.id===id && row.destinationKind==='villa');
+  await writeCSV('villa-audit.csv',[headers,...matrix.filter(([id])=>isVilla(id))]);
+  const destinationHeaders=['Destination ID',...headers.slice(1)];
+  await writeCSV('destination-audit.csv',[destinationHeaders,...matrix]);
+  const trials=['id','destinationKind','target','engine','method','mode','result','category','cause','expectedApproach','confidence','distance','selected','identified',
     'destination','frame','blue','painted','samples','orange','stray','routePoints','appAsset','screenshot'];
   await writeFile(join(out,'trials.csv'),[trials,...results.map(r=>trials.map(field=>r[field]))].map(row=>row.map(cell).join(',')).join('\n')+'\n');
   const data={};
@@ -42,7 +46,8 @@ export async function renderReports(out,ids,results,metadata) {
     data[target]={trials:rows.length,visibleTrials:rows.filter(r=>r.result==='visible').length,
       unavailableTrials:rows.filter(r=>r.result==='unavailable').length,unexpectedTrials:rows.filter(r=>r.result==='unexpected').length,
       allVisible:Object.entries(byVilla).filter(([,r])=>r.every(x=>x.result==='visible')).map(([id])=>id),
-      villaSpecific:Object.entries(byVilla).filter(([,r])=>r.every(x=>x.result==='visible' && x.confidence!=='road-level')).map(([id])=>id),
+      villaSpecific:Object.entries(byVilla).filter(([,r])=>r.every(x=>x.destinationKind==='villa' && x.result==='visible' && x.confidence!=='road-level')).map(([id])=>id),
+      places:Object.entries(byVilla).filter(([,r])=>r.every(x=>x.destinationKind!=='villa' && x.result==='visible' && x.confidence!=='road-level')).map(([id])=>id),
       roadLevel:Object.entries(byVilla).filter(([,r])=>r.every(x=>x.result==='visible' && x.confidence==='road-level')).map(([id])=>id),
       exclusions:Object.entries(byVilla).filter(([,r])=>r.every(x=>x.result==='unavailable')).map(([id])=>id),
       unexpected:[...new Set(rows.filter(r=>r.result==='unexpected').map(r=>r.id))]};
@@ -57,7 +62,7 @@ export async function renderReports(out,ids,results,metadata) {
   const mapReplays=replays.filter(({attempt})=>attempt.target==='deployed' && attempt.stage==='render');
   const transient=results.filter(r=>r.firstFrame && !r.firstFrame.destination && r.destination &&
     r.firstFrame.blue>0 && r.firstFrame.orange);
-  const focus=results.filter(r=>r.screenshot && (r.result==='unexpected'||['A1','A2','A3'].includes(r.id)));
+  const focus=results.filter(r=>r.screenshot && (r.result==='unexpected'||(r.destinationKind!=='villa'||['A1','A2','A3'].includes(r.id))));
   const issue=(r)=>`<details><summary>${escape(r.id)} · ${escape(groupName(r))} · ${escape(r.result)}</summary>
   <p>${escape(r.cause || r.distance)}</p><p>Reproduce by opening the ${escape(r.target)} community in ${escape(r.engine)}, searching for ${escape(r.id)} and using ${escape(r.method)} in a ${escape(r.mode)} page flow. The sequential flow visits IDs in catalogue order, restarting the session at any resumed checkpoint.</p>
   <pre>${escape(JSON.stringify(r.diagnostics,null,2))}</pre>${r.screenshot?`<a href="${escape(r.screenshot)}"><img src="${escape(r.screenshot)}" alt="${escape(r.id)} browser capture" loading="lazy"></a>`:''}</details>`;
@@ -69,18 +74,18 @@ export async function renderReports(out,ids,results,metadata) {
   .table{overflow:auto}table{border-collapse:collapse;font-size:13px}td,th{padding:8px;text-align:left;border:1px solid #b7c5ba;min-width:85px}
   th{background:#e6eee3}img{max-width:320px;width:100%}details{margin:8px 0}summary{cursor:pointer}pre{white-space:pre-wrap}
   </style><main><h1>Sterling end-to-end browser audit</h1>
-  <p>${ids.length} villa identifiers and ${results.length} browser trials. Deployed commit ${escape(metadata.deployment.sha || 'unavailable from GitHub API')}.</p>
-  <p>Pixel checks read the painted MapLibre WebGL framebuffer, compare blue route coverage and the orange destination marker with the selected villa, and check the camera bounds. Fresh trials reload the document, with an initial cache-busting URL for each browser session. Sequential trials keep the previous destination selected.</p>
-  <p><a href="villa-audit.csv">Villa audit CSV</a> · <a href="trials.csv">Trial CSV</a> · <a href="results.json">Raw results</a> · <a href="deployment.json">Commit, asset and data hashes</a></p>
-  ${table(['Target','Trials','Visible trials','Villa-specific routes','Road-level previews','Expected exclusions','Unexpected trials'],Object.entries(data).map(([k,v])=>
-    [k,v.trials,v.visibleTrials,v.villaSpecific.length,v.roadLevel.length,v.exclusions.join(', '),v.unexpectedTrials]))}
+  <p>${ids.length} destinations and ${results.length} browser trials. Deployed commit ${escape(metadata.deployment.sha || 'unavailable from GitHub API')}.</p>
+  <p>Pixel checks read the painted MapLibre WebGL framebuffer, compare blue route coverage and the orange destination marker with the selected destination, and check the camera bounds. Fresh trials reload the document, with an initial cache-busting URL for each browser session. Sequential trials keep the previous destination selected.</p>
+  <p><a href="destination-audit.csv">Destination audit CSV</a> · <a href="villa-audit.csv">Villa audit CSV</a> · <a href="trials.csv">Trial CSV</a> · <a href="results.json">Raw results</a> · <a href="deployment.json">Commit, asset and data hashes</a></p>
+  ${table(['Target','Trials','Visible trials','Villa-specific routes','Other specific destinations','Road-level previews','Expected exclusions','Unexpected trials'],Object.entries(data).map(([k,v])=>
+    [k,v.trials,v.visibleTrials,v.villaSpecific.length,v.places.length,v.roadLevel.length,v.exclusions.join(', '),v.unexpectedTrials]))}
   <h2>Deployment comparison</h2>
   <p>Deployed-only exclusions recovered by the local bundle: ${escape(releaseGaps.join(', ') || 'none')}.</p>
   <p>Community package files with different hashes: ${escape(differences.join(', ') || 'none')}.</p>
-  <h2>Failures and A1–A3 evidence</h2><p>${failures.length} unexpected results.</p>
+  <h2>Failures and selected destination evidence</h2><p>${failures.length} unexpected results.</p>
   ${[...new Set([...failures,...focus])].map(issue).join('')}
   <h2>Diagnostic replays</h2>
   <p>${previewRetries.length} local attempts required replay after a preview connection refusal. Raw JSON retains the original attempt, error and screenshot path. ${transient.length} initial frame reads disagreed with already painted blue and orange pixels before the follow-up read confirmed the destination. Both frame readings are retained in the raw results.</p>
   ${mapReplays.map(({attempt,result})=>`<p>Replay result for ${escape(attempt.id)} · ${escape(groupName(attempt))}: ${escape(result)}.</p>${issue(attempt)}`).join('')}
-  <h2>Villa results</h2>${table(headers,matrix)}</main>`);
+  <h2>Destination results</h2>${table(destinationHeaders,matrix)}</main>`);
 }

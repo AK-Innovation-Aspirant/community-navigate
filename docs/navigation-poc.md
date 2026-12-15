@@ -30,7 +30,7 @@ npm run dev
 
 If a WSL terminal has not initialized Conda's shell support, first run `source "$(conda info --base)/etc/profile.d/conda.sh"`.
 
-Open [the Sterling community URL](http://localhost:5173/sterling-villa-grande/). The root lists available communities. Search for a villa and press Enter or select a suggestion to see the route and distance from the main gate. Tap Start navigation to share your location and route from your actual position. End navigation returns to the gate preview. The app sends no GPS requests to a mapping provider. Location is used in memory while live navigation is running and cleared when you stop or switch destinations. It is paused while the page is hidden.
+Open [the Sterling community URL](http://localhost:5173/sterling-villa-grande/). The root lists available communities. Search for a villa or the clubhouse and press Enter or select a suggestion to see the route and distance from the main gate. Tap Start navigation to share your location and route from your actual position. End navigation returns to the gate preview. The app sends no GPS requests to a mapping provider. Live position is cleared when you stop or switch destinations. Tracking pauses while the page is hidden. Opt-in developer diagnostics remain in memory for local export until the next trip or a page reload.
 
 To regenerate the geographic package, use the same activated environment:
 
@@ -46,7 +46,7 @@ React manages search, route preview and live guidance. MapLibre renders the loca
 
 The routing engine in `src/routing.ts` uses ngraph directed A* with metric weights, temporary road positions and a zero heuristic. Only allowed and admitted-visitor edges are eligible. The routes assume the visitor has permission to enter. The import excludes unsupported access tags, conditional restrictions and footways from motor routing. It stops if it sees a relevant OSM turn-restriction relation that needs manual treatment. Named instructions are derived from the road crosswalk and heading changes. [ngraph.path](https://github.com/anvaka/ngraph.path).
 
-The positioning module uses foreground [browser watchPosition](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/watchPosition). It checks accuracy, freshness, plausible movement, road proximity and compatible direction. Live guidance starts from the first reliable road match. If nearby roads cannot be distinguished, the app pauses guidance and shows a short status message. Rerouting takes three consecutive consistent off-route observations. Arrival requires two good observations close to the chosen road approach. Simulation feeds the same state machine with deterministic observations. It is available on the Vite development server or by appending `?dev=1` to a community URL.
+The positioning module uses foreground [browser watchPosition](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/watchPosition). It checks accuracy, freshness, plausible movement, road proximity and compatible direction. Live guidance starts from the first reliable road match. If nearby roads cannot be distinguished, the app pauses guidance and shows a short status message. Rerouting takes three consecutive consistent off-route observations. Arrival requires two good observations close to the chosen road approach. Simulation feeds the same state machine with deterministic observations. It is available on the Vite development server or by appending `?dev=1` to a community URL. The same mode enables local GPS trace export. See the [GPS pipeline audit and handset trial](../research/gps-reliability/README.md).
 
 ## Community package
 
@@ -58,6 +58,7 @@ Each version-1 package under `public/communities/<id>/` consists of:
 | `map.geojson` | Perimeter, road geometry and classification, road labels, landmarks and entrance/exit barrier markers |
 | `network.json` | WGS84 route nodes and directed segment permissions, lengths and names |
 | `footprints.geojson`, `plots.geojson` | Separate provisional Overture/OSM footprints and schematic-derived estimated plots |
+| Manifest `places` | Optional named amenities or access points with a map feature reference and an independently reviewed roadside arrival. |
 | `villa-locations.geojson` | Optional estimated villa display points, enabled by `villaLocationMarkers` in the manifest. Roadside route destinations are loaded separately. |
 | `approaches.geojson`, `verified-arrivals.geojson` | Separate candidate and field-verified arrival points with graph edge and fractional position |
 | `SOURCES.md` | Data attribution and evidence boundaries |

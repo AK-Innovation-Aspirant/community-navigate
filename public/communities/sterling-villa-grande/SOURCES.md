@@ -16,3 +16,5 @@ The 240 provisional approaches are road-centreline points checked for geometric 
 The local road-relative experiment adds six approximate villa-specific roadside points. It uses the existing schematic, admitted OSM road graph, and published approaches as anchors. No footprint or parcel was added.
 
 [Estimated villa map locations](villa-locations.geojson) contains display-only points for A19 and C122, with the contributing schematic models and neighbour anchors recorded per feature. The points are separate from the roadside destinations and represent approximate locations. No building or parcel boundaries were added.
+
+The clubhouse amenity references the existing clubhouse polygon in the map and adds an approximate frontage-based point on the admitted Outer radial centreline. The schematic supports the building identity and its relation to the radial roads. The physical door and stopping location await confirmation.

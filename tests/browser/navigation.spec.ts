@@ -2,7 +2,8 @@ import {test,expect,type Page} from '@playwright/test';
 import {mkdirSync,readFileSync} from 'node:fs';
 import type {Arrival,Manifest,Network} from '../../src/community.ts';
 import {calculateRoute,bearing,interpolate} from '../../src/routing.ts';
-import {roadMatch,simulatedFix,type Fix} from '../../src/positioning.ts';
+import {assessFix,roadMatch,simulatedFix,type Fix} from '../../src/positioning.ts';
+import {inspectMap} from '../../tools/browser-audit/map.mjs';
 
 const communityPath='/community-navigate/sterling-villa-grande/';
 const bundle=new URL('../../public/communities/sterling-villa-grande/',import.meta.url);
@@ -39,7 +40,15 @@ async function mockLocation(page:Page) {
           success({coords:{longitude,latitude,accuracy:fix.accuracy,heading:fix.heading,speed:fix.speed},timestamp:fix.at} as GeolocationPosition);
         });
         window.addEventListener('test-denial',()=>failure({code:1} as GeolocationPositionError),{once:true});
+        window.addEventListener('test-unavailable',()=>failure({code:2} as GeolocationPositionError));
         return 7;
+      }},
+      getCurrentPosition:{value:(success:PositionCallback)=>{
+        document.documentElement.dataset.probe='1';
+        window.addEventListener('test-probe-fix',event=>{
+          const fix=(event as CustomEvent<Fix>).detail;
+          success({coords:{longitude:fix.coord[0],latitude:fix.coord[1],accuracy:fix.accuracy},timestamp:fix.at} as GeolocationPosition);
+        },{once:true});
       }},
       clearWatch:{value:()=>{document.documentElement.dataset.clearCount='1';}},
     });
@@ -167,6 +176,99 @@ test('developer mode retains GPS simulation',async({page})=>{
   await expect(page.getByRole('button',{name:'Simulate GPS'})).toBeVisible();
 });
 
+test('clubhouse search and map tap share a route and support live GPS from inside the community',async({page})=>{
+  const place=read<Manifest>('community.json').places![0];
+  const clubhouse=calculateRoute(network,entrance,place.arrival,true)!;
+  const start=simulatedFix(clubhouse,85,0);
+  const routeFromFix=calculateRoute(network,roadMatch(network,start,true,start.heading)!,place.arrival,true)!;
+  await mockLocation(page);
+  await page.goto(communityPath);
+  const input=page.getByRole('combobox',{name:'Destination'});
+  await input.fill('club h');
+  await page.getByRole('option',{name:/Clubhouse/}).tap();
+  await expect(page.getByRole('heading',{name:'Clubhouse'})).toBeVisible();
+  await expect(page.locator('.distance strong')).toHaveText('346 m');
+  await expect(page.locator('html')).toHaveAttribute('data-watch-count','0');
+  await page.getByRole('button',{name:'Clear destination'}).tap();
+  await page.getByRole('button',{name:'Clubhouse',exact:true}).tap();
+  await expect(page.locator('.distance strong')).toHaveText('346 m');
+  await expect(page.getByRole('button',{name:'Fit route'})).toBeEnabled();
+  const shape=read<{features:{properties:{label?:string};geometry:{coordinates:number[][][]}}[]}>('map.geojson')
+    .features.find(feature=>feature.properties.label===place.mapFeatureLabel)!.geometry.coordinates[0];
+  await expect.poll(async()=>{
+    const frame=await page.evaluate(inspectMap,{expected:clubhouse.coordinates.at(-1),shape});
+    return frame.destination && frame.frame && frame.orange && frame.painted>0 && !frame.moving;
+  }).toBe(true);
+  await page.getByRole('button',{name:'Start navigation'}).tap();
+  await expect(page.locator('html')).toHaveAttribute('data-watch-count','1');
+  await sendFix(page,{...start,at:Date.now()});
+  await expect(page.locator('.distance strong')).toHaveText(`${Math.round(routeFromFix.length)} m`);
+  await expect(page.getByText('remaining')).toBeVisible();
+});
+
+test('GPS keeps the active route through signal loss, probes a quiet watch and exports locally',async({page})=>{
+  await page.clock.install();
+  await mockLocation(page);
+  await page.goto(communityPath+'?dev=1');
+  await selectByEnter(page);
+  await page.getByText('Map and route details').click();
+  const recording=page.getByLabel('Record GPS diagnostics for next trip');
+  await expect(recording).not.toBeChecked();
+  await expect(page.getByRole('button',{name:'Download GPS diagnostics'})).toBeDisabled();
+  await recording.check();
+  await page.getByRole('button',{name:'Start navigation'}).click();
+  const html=page.locator('html');
+  await expect(html).toHaveAttribute('data-watch-count','1');
+  await sendFix(page,{...startFix,accuracy:32,at:Date.now()});
+  await expect(page.getByRole('status')).toHaveText('Location uncertain. Move to an open area.');
+  await expect(page.locator('.live p')).toHaveCount(0);
+  const at=await page.evaluate(()=>Date.now());
+  await sendFix(page,{coord:startFix.coord,accuracy:3,at});
+  await expect(page.getByText('remaining')).toBeVisible();
+  await page.evaluate(()=>window.dispatchEvent(new Event('test-unavailable')));
+  await expect(page.getByRole('status')).toHaveText('Location signal lost. Trying to reconnect...');
+  await expect(page.locator('.live p')).toHaveCount(0);
+  await expect(page.getByText('remaining')).toBeVisible();
+  await page.clock.fastForward(13000);
+  await expect(html).toHaveAttribute('data-probe','1');
+  await page.evaluate(coord=>window.dispatchEvent(new CustomEvent('test-probe-fix',
+    {detail:{coord,accuracy:3,at:Date.now()}})),startFix.coord);
+  await expect(page.getByRole('status')).toContainText(/main drive/i);
+  await page.getByRole('button',{name:'End navigation'}).click();
+  const download=page.waitForEvent('download');
+  await page.getByRole('button',{name:'Download GPS diagnostics'}).click();
+  const report=JSON.parse(readFileSync((await (await download).path())!,'utf8'));
+  expect(report.firstUsableMs).toBeGreaterThanOrEqual(0);
+  expect(report.events).toContainEqual(expect.objectContaining({event:'fix',coordinates:startFix.coord,
+    assessment:{kind:'rejected',reason:'accuracy'}}));
+  expect(report.events).toContainEqual(expect.objectContaining({event:'fix',origin:'probe',
+    candidates:expect.arrayContaining([expect.objectContaining({eligible:true})])}));
+  expect(report.events).toContainEqual(expect.objectContaining({event:'state',message:'Location signal lost. Trying to reconnect...'}));
+});
+
+test('an ambiguous stationary fix offers no turn guidance and a subsequent clear fix can start navigation',async({page})=>{
+  const at=Date.now();
+  const ambiguous=network.edges.map(edge=>({
+    coord:interpolate(network.nodes[edge.a],network.nodes[edge.b],.5),accuracy:22,at,
+  })).find(fix=>{
+    const result=assessFix(network,fix,undefined,at,true);
+    return result.kind==='unmatched' && result.reason==='ambiguous';
+  })!;
+  expect(ambiguous).toBeDefined();
+  await mockLocation(page);
+  await page.goto(communityPath);
+  await selectByEnter(page);
+  await page.getByRole('button',{name:'Start navigation'}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-watch-count','1');
+  const now=Date.now();
+  await sendFix(page,{...ambiguous,at:now-9000});
+  await expect(page.getByRole('status')).toContainText('Checking which road you are on.');
+  await expect(page.locator('.live p')).toHaveCount(0);
+  await expect(page.getByText('from main gate')).toBeVisible();
+  await sendFix(page,{coord:startFix.coord,accuracy:3,at:now});
+  await expect(page.getByText('remaining')).toBeVisible();
+});
+
 test('live arrival reports proximity and stops watching',async({page})=>{
   await mockLocation(page);
   await page.goto(communityPath);
@@ -178,6 +280,9 @@ test('live arrival reports proximity and stops watching',async({page})=>{
   const target=simulatedFix(preview,preview.length,time+1000);
   await sendFix(page,near);
   await expect(page.getByText('remaining')).toBeVisible();
+  await sendFix(page,{...target,accuracy:30,at:time+500});
+  await expect(page.getByRole('status')).toHaveText('Location uncertain. Move to an open area.');
+  await expect(page.locator('.live p')).toHaveCount(0);
   await sendFix(page,target);
   await expect(page.getByText("You're near your destination.")).toHaveCount(0);
   await sendFix(page,{...target,at:time+2000});
